@@ -2,7 +2,8 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Статии от психолог | Аделина Станева, София</title>
 <meta name="description" content="Полезни статии от психолог Аделина Станева за тревожност, прегаряне, взаимоотношения и първата среща с психолог.">
@@ -19,8 +20,8 @@
 <meta property="og:url" content="https://adelina-demo.pages.dev/statii/">
 <meta property="og:image" content="https://adelina-demo.pages.dev/portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/statii.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Статии – Аделина Станева, психолог", "url": "https://adelina-demo.pages.dev/statii/", "inLanguage": "bg", "hasPart": [{"@type": "BlogPosting", "headline": "5 признака, че сте на ръба на прегарянето", "url": "https://adelina-demo.pages.dev/statii/priznatsi-na-pregaryane/"}, {"@type": "BlogPosting", "headline": "Как да помогнете на близък с тревожност", "url": "https://adelina-demo.pages.dev/statii/blizak-s-trevozhnost/"}, {"@type": "BlogPosting", "headline": "Какво да очаквате от първата среща с психолог", "url": "https://adelina-demo.pages.dev/statii/parva-sreshta-s-psiholog/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Начало", "item": "https://adelina-demo.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Статии", "item": "https://adelina-demo.pages.dev/statii/"}]}]}</script>
 </head>
@@ -42,6 +43,6 @@
 </main>
 <footer><div class="wrap"><span>© 2026 Аделина Станева – психолог и психотерапевт</span><span>Сайт: <a href="https://velkoww.com" target="_blank" rel="noopener">velkoww.com</a></span></div></footer>
 <nav class="mbar" aria-label="Бързи връзки"><a href="tel:+359885070842">Обади се</a><a class="v" href="viber://chat?number=%2B359885070842">Viber</a><a class="z" href="https://superdoc.bg" target="_blank" rel="noopener" data-superdoc>Запиши час</a></nav>
-<script>document.getElementById("th").onclick=()=>{const R=document.documentElement,c=R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};</script>
+<script>document.getElementById("th").onclick=()=>{const R=document.documentElement,c=R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";R.dataset.theme=n;document.querySelector('meta[name="color-scheme"]').content=n;try{localStorage.setItem("theme",n)}catch(e){}};</script>
 </body>
 </html>

@@ -2,7 +2,8 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Психолог в София – Аделина Станева | Петте кьошета</title>
 <meta name="description" content="Аделина Станева – психолог и психотерапевт в София, Петте кьошета. Консултации при тревожност, депресия и стрес, на живо и онлайн. Всеки ден 10–22 ч.">
@@ -34,8 +35,8 @@
 {"@type":"Question","name":"Колко струва една консултация?","acceptedAnswer":{"@type":"Answer","text":"Една сесия струва 88 € и продължава 50 минути – на живо или онлайн. Плащането е на място или по банков път."}}]}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>
 /* VOICE: тих, топъл, уверен – като добре подреден кабинет вечер
    IDEA: аркова врата към спокойна стая – човек влиза и сяда
@@ -59,7 +60,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .lead{font-size:19px;color:var(--soft)}
 .demo{font-size:13px;color:var(--soft);font-style:italic}
-:root[data-theme=dark] .st div::before,:root[data-theme=dark] .bkf .btn,:root[data-theme=dark] .days button[aria-pressed=true],:root[data-theme=dark] .slots button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1c2d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st div::before,:root:not([data-theme=light]) .bkf .btn,:root:not([data-theme=light]) .days button[aria-pressed=true],:root:not([data-theme=light]) .slots button[aria-pressed=true]{background:var(--gold);color:#2a1c2d}}
+:root .st div::before,:root .bkf .btn,:root .days button[aria-pressed=true],:root .slots button[aria-pressed=true]{background:light-dark(var(--plum),var(--gold));border-color:light-dark(var(--plum),var(--gold));color:light-dark(#fff,#2a1c2d)}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
@@ -113,7 +114,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
     <div class="cta"><a class="btn a sd" href="https://superdoc.bg" target="_blank" rel="noopener" data-superdoc><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg> Запазете час в Супердок</a><a class="btn b" href="tel:+359885070842"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> 088 507 0842</a><a class="btn vbb" href="viber://chat?number=%2B359885070842"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5 0-8.6 2.6-8.6 8 0 3 1 5 2.9 6.2V21l3.1-2.4c.8.1 1.7.2 2.6.2 5 0 8.6-2.6 8.6-8.2s-3.6-8.1-8.6-8.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 7.6c.3-.2.7-.2.9.1l.9 1.3c.2.3.1.7-.1.9l-.5.4c.4 1 1.2 1.9 2.3 2.4l.4-.5c.2-.3.6-.3.9-.1l1.3.9c.3.2.3.6.1.9-.6.9-1.5 1.2-2.4.8a7.6 7.6 0 0 1-4.2-4.3c-.3-.9 0-1.8.4-2.8z"/></svg> Viber</a></div>
     <ul class="facts"><li><b>5,0 ★</b> от 8 отзива в Google</li><li><b>Всеки ден</b> 10:00–22:00</li><li><b>Петте кьошета</b>, ул. „Свиленица“</li></ul>
   </div>
-  <div class="arch"><span class="halo"></span><div class="ph"><picture><source srcset="portrait.webp" type="image/webp"><img src="portrait.jpg" alt="Аделина Станева – психолог и психотерапевт в София" width="720" height="884" fetchpriority="high"></picture></div>
+  <div class="arch"><span class="halo"></span><div class="ph"><picture><source srcset="portrait.webp" type="image/webp"><picture><source srcset="portrait.webp" type="image/webp"><img src="portrait.jpg" alt="Аделина Станева – психолог и психотерапевт в София" width="720" height="884" fetchpriority="high"></picture></picture></div>
     <div class="note"><b>5,0</b><s>★★★★★</s><br>„Много търпелива и с уникален индивидуален подход.“</div></div>
 </div></section>
 
@@ -123,7 +124,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .t{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px}
 .t .ic{width:52px;height:52px;border-radius:50%;background:var(--rose);display:grid;place-items:center;margin-bottom:16px}
 .t svg{width:26px;height:26px;stroke:var(--plum2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-:root[data-theme=dark] .t svg{stroke:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t svg{stroke:var(--gold)}}
+.t svg{stroke:light-dark(var(--plum2),var(--gold))}
 .t p{color:var(--soft);font-size:16px;margin:0}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style>
@@ -188,7 +189,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .pc ul{list-style:none;padding:0;margin:16px 0 22px;color:var(--soft);font-size:16px;display:grid;gap:8px;flex:1}
 .pc li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
 .pc .btn{justify-content:center;background:var(--plum);color:#fff}
-:root[data-theme=dark] .pc .btn{background:var(--gold);color:#2a1c2d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pc .btn{background:var(--gold);color:#2a1c2d}}
+.pc .btn{background:light-dark(var(--plum),var(--gold));color:light-dark(#fff,#2a1c2d)}
 @media(max-width:880px){.pg{grid-template-columns:1fr;max-width:480px}}
 </style>
 <section class="band prices" id="tseni"><div class="wrap">
@@ -227,7 +228,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 @media(max-width:760px){.me .wrap{grid-template-columns:1fr}.me .pic{max-width:300px}}
 </style>
 <section class="band me" id="za-men"><div class="wrap">
-  <div class="pic rv"><picture><source srcset="portrait.webp" type="image/webp"><img src="portrait.jpg" alt="Аделина Станева в кабинета си" loading="lazy" width="720" height="884"></picture></div>
+  <div class="pic rv"><picture><source srcset="portrait.webp" type="image/webp"><picture><source srcset="portrait.webp" type="image/webp"><img src="portrait.jpg" alt="Аделина Станева в кабинета си" loading="lazy" width="720" height="884"></picture></picture></div>
   <div>
     <h2>Здравейте, аз съм Аделина</h2>
     <p class="lead">Психолог и психотерапевт в София с опит в подпомагането на хора с тревожност, депресия и трудни житейски периоди.</p>
@@ -412,7 +413,7 @@ const run=i=>{const p=ph[i%3];bw.textContent=p[0];bc.style.transitionDuration=(p
 bb.onclick=()=>{if(tm){clearTimeout(tm);tm=null;bc.style.transform='scale(1)';bw.textContent='Готови ли сте?';bb.textContent='Започни упражнението'}else{bb.textContent='Спри';run(0)}};
 
 const th=document.getElementById('th'),R0=document.documentElement;
-th.onclick=()=>{const cur=R0.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';R0.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+th.onclick=()=>{const cur=R0.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';R0.dataset.theme=n;document.querySelector('meta[name="color-scheme"]').content=n;try{localStorage.setItem('theme',n)}catch(e){}};
 const P=[
  ['Първа среща',88,'Запознаване и разговор за това, което ви води.',['50 минути','В кабинета или онлайн','Без ангажимент за следващи срещи'],0],
  ['Индивидуална сесия',88,'Редовна работа в собственото ви темпо.',['50 минути','В кабинета на Петте кьошета','Всеки ден 10:00–22:00'],1],
