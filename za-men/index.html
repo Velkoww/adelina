@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#3d2740">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"||t==="system")document.documentElement.dataset.theme=t;var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#17121a":"#3d2740"}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#17121a":"#3d2740"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>За мен – Аделина Станева | Психолог и психотерапевт в София</title>
 <meta name="description" content="Запознайте се с Аделина Станева – психолог и психотерапевт на Петте кьошета в София. Подход на работа, ценности и реални отзиви от клиенти в Google.">
