@@ -88,9 +88,21 @@
       <div class="map"><iframe title="Карта: кабинетът на ул. „Свиленица“, Петте кьошета" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D0%90%D0%B4%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0+%D0%A1%D1%82%D0%B0%D0%BD%D0%B5%D0%B2%D0%B0+%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3+%D1%83%D0%BB.+%D0%A1%D0%B2%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B0+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&z=16&output=embed"></iframe></div>
     </div>
     <div class="bk rv" id="bk">
-      <h2>Онлайн заявка</h2>
-      <p class="demo">Формата все още не е свързана със защитен канал за изпращане. За да не въвеждате лични данни в демонстрационна форма, използвайте телефона или Viber. Онлайн записването ще бъде активирано след настройка и тест на реална услуга.</p>
-      <p><a class="btn" href="tel:+359885070842">Обадете се: 088 507 0842</a></p>
+      <form id="f" novalidate class="bkf">
+        <div class="fmt" role="radiogroup" aria-label="Вид среща">
+          <label><input type="radio" name="fmt" value="На живо" checked><span>На живо в кабинета</span></label>
+          <label><input type="radio" name="fmt" value="Онлайн"><span>Онлайн</span></label>
+        </div>
+        <div class="two">
+          <label>Име<input id="fn" name="name" autocomplete="name" required></label>
+          <label>Телефон<input id="fp" name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>Удобен ден и час <span style="font-weight:400;color:var(--soft)">(по желание)</span><input id="fdate" name="preferred_time" placeholder="Напр. делничен ден след 17:00"></label>
+        <label>С какво мога да помогна? <span style="font-weight:400;color:var(--soft)">(по желание)</span><textarea id="fm" name="message"></textarea></label>
+        <button class="btn" type="submit" id="fs">Изпратете заявка</button>
+        <div class="ok" id="ok" role="status" aria-live="polite"></div>
+        <p class="priv">Демонстрационна форма: заявката не се изпраща и въведените данни не се записват. За записване се свържете по телефон или Viber.</p>
+      </form>
     </div>
   </div>
 </section>
