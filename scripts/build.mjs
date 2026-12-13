@@ -13,7 +13,7 @@ const SITE = (process.env.SITE_URL || 'https://adelina-demo.pages.dev').replace(
 
 // Какво НЕ се копира в публичния сайт
 const SKIP = new Set(['.git', '.github', 'node_modules', 'dist', 'content', 'scripts', '_templates',
-  'functions', 'lib', 'admin', 'docs', 'package.json', 'package-lock.json', '.gitignore', 'README.md', 'CLAUDE.md']);
+  'functions', 'lib', 'admin', 'docs', 'worker', 'wrangler.jsonc', '.wrangler', '.dev.vars', 'package.json', 'package-lock.json', '.gitignore', 'README.md', 'CLAUDE.md']);
 
 // Цветове на корицата (картичката) – стойностите съвпадат с дизайна на сайта
 const COLORS = {
@@ -179,5 +179,8 @@ if (fs.existsSync(smFile)) {
   sm = sm.replace(/(<url><loc>[^<]*\/statii\/<\/loc>.*?<\/url>)/, `$1${urls}`);
   fs.writeFileSync(smFile, sm);
 }
+
+// Файлове, които Worker-ът не бива да сервира публично (служебни за Pages)
+fs.writeFileSync(path.join(OUT, '.assetsignore'), '_routes.json\n.assetsignore\n');
 
 console.log(`Готово: ${posts.length} статии → dist/`);
