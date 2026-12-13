@@ -31,17 +31,19 @@ async function sendMail(env, { to, subject, text, replyTo }) {
 async function newRequest(req, env, ctx) {
   const d = await body(req);
   if (clip(d.website, 100)) return json({ ok: true });            // honeypot – бот
+  const en = d.lang === 'en';
+  const t = (bg, e) => (en ? e : bg);
   const r = {
     name: clip(d.name, 120), phone: clip(d.phone, 40), email: clip(d.email, 160),
     format: clip(d.format, 40), preferred: clip(d.preferred, 120), message: clip(d.message, 3000),
   };
-  if (!r.name) return json({ error: 'Моля, попълнете вашето име.' }, 422);
-  if (r.phone.replace(/\D/g, '').length < 9) return json({ error: 'Моля, въведете валиден телефон.' }, 422);
-  if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return json({ error: 'Имейлът не изглежда валиден.' }, 422);
-  if (d.consent !== true) return json({ error: 'Моля, отбележете съгласието за обработка на данните.' }, 422);
+  if (!r.name) return json({ error: t('Моля, попълнете вашето име.', 'Please enter your name.') }, 422);
+  if (r.phone.replace(/\D/g, '').length < 9) return json({ error: t('Моля, въведете валиден телефон.', 'Please enter a valid phone number.') }, 422);
+  if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return json({ error: t('Имейлът не изглежда валиден.', 'The email address does not look valid.') }, 422);
+  if (d.consent !== true) return json({ error: t('Моля, отбележете съгласието за обработка на данните.', 'Please tick the consent box.') }, 422);
   const ip = await A.ipHash(req);
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM requests WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')").bind(ip).first();
-  if ((recent?.n || 0) >= 5) return json({ error: 'Изпратихте няколко заявки за кратко време. Моля, обадете се на 088 507 0842.' }, 429);
+  if ((recent?.n || 0) >= 5) return json({ error: t('Изпратихте няколко заявки за кратко време. Моля, обадете се на 088 507 0842.', 'You sent several requests in a short time. Please call +359 88 507 0842.') }, 429);
 
   const ins = await env.DB.prepare('INSERT INTO requests (name, phone, email, format, preferred, message, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(r.name, r.phone, r.email, r.format, r.preferred, r.message, ip).run();
@@ -50,11 +52,11 @@ async function newRequest(req, env, ctx) {
   const text = [
     `Нова заявка за консултация от сайта (${when}).`, '',
     `Име: ${r.name}`, `Телефон: ${r.phone}`, `Имейл: ${r.email || '—'}`, `Вид среща: ${r.format || '—'}`,
-    `Удобен ден и час: ${r.preferred || 'не е посочен'}`, '', 'Съобщение:', r.message || '—', '',
+    `Удобен ден и час: ${r.preferred || 'не е посочен'}`, ...(en ? ['Език: английски (заявката е от английската версия на сайта)'] : []), '', 'Съобщение:', r.message || '—', '',
     `Всички заявки: ${site(env, req)}${PANEL}/`,
   ].join('\n');
   const to = String(env.NOTIFY_EMAILS || '').split(',').map(x => x.trim()).filter(Boolean);
-  ctx.waitUntil(sendMail(env, { to, subject: `Нова заявка: ${r.name} (${r.format || 'консултация'})`, text, replyTo: r.email || undefined })
+  ctx.waitUntil(sendMail(env, { to, subject: `Нова заявка${en ? ' (EN)' : ''}: ${r.name} (${r.format || 'консултация'})`, text, replyTo: r.email || undefined })
     .then(sent => sent && env.DB.prepare('UPDATE requests SET emailed = 1 WHERE id = ?').bind(id).run()));
   return json({ ok: true });
 }
