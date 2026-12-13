@@ -760,3 +760,18 @@ footer .wrap{gap:20px}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Mobile hero repair: prevent the floating review card from covering the headline */
+@media(max-width:760px){
+  .hero .wrap{gap:30px}
+  .hero .big{
+    font-size:clamp(34px,9vw,44px);
+    line-height:1.08;
+    max-width:12ch;
+    letter-spacing:-.03em;
+  }
+  .hero .lead{font-size:16px;line-height:1.65}
+  .arch{width:min(82%,320px);margin-bottom:20px}
+  .arch .note{display:none}
+}
