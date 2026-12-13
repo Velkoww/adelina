@@ -1,7 +1,7 @@
 # Панел за статии
 
-**Адрес (скрит, не се споделя публично):** `https://adelina-demo.pages.dev/vhod-8wsdnx9p44cu3x/`
-(адресът се сменя в `lib/admin-auth.js` → `PANEL` и в името на папката `functions/vhod-…`.)
+**Адрес (скрит – няма връзка към него никъде в сайта, не е в sitemap, страниците са noindex; отваря се само с ръчно въвеждане):** `https://adelina-demo.pages.dev/admin1311/`
+(адресът се сменя в `lib/admin-auth.js` → `PANEL` и в името на папката `functions/admin1311`.)
 
 Потребители (списъкът е в `lib/admin-auth.js` → `USERS`):
 - **Аделина** – влиза с имейла от `ADMIN_EMAIL`. След първия вход системата задължително иска нова парола (поне 10 знака).
@@ -47,3 +47,9 @@ npm run build      # резултатът е в dist/
 # пробен сървър с функциите (по желание):
 npx wrangler pages dev dist --kv ADMIN_KV   # с .dev.vars: ADMIN_EMAIL=..., GITHUB_TOKEN=...
 ```
+
+## Бележки
+- `functions/_middleware.js` + `_routes.json` пазят служебните папки (`lib/`, `content/`, `docs/`, `scripts/` …)
+  от публичен достъп – връщат 404 дори ако Cloudflare сервира хранилището без сборка.
+- `statii/<адрес>/index.html` в хранилището са резервни копия на първите статии (за случай без сборка).
+  При сборка те се генерират наново от `content/statii/*.md` – редактират се само през панела.
