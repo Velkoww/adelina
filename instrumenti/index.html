@@ -1,16 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3d2740">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Инструменти за лично благополучие | Аделина – демо</title>
-  <meta name="description" content="Демо инструменти за лично наблюдение и кратка пауза: дневник на настроението и упражнение за спокойно дишане.">
-  <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <style>
-    .tools-page{min-height:100vh;padding:48px 0 88px;background:var(--bg,#f7f2eb)}
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3d2740">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#17121a":"#3d2740"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инструменти за лично благополучие – Аделина Станева</title>
+<meta name="description" content="Дневник на настроението и кратко упражнение за спокойно дишане. Записите остават само във вашия браузър.">
+<!-- ДЕМО: махнете noindex при пускане на истинския домейн и сменете adelina-demo.velkow.workers.dev с него навсякъде -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://adelina-demo.velkow.workers.dev/instrumenti/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:site_name" content="Аделина Станева – психолог">
+<meta property="og:title" content="Инструменти за лично благополучие – Аделина Станева">
+<meta property="og:description" content="Дневник на настроението и кратко упражнение за спокойно дишане. Записите остават само във вашия браузър.">
+<meta property="og:url" content="https://adelina-demo.velkow.workers.dev/instrumenti/">
+<meta property="og:image" content="https://adelina-demo.velkow.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Аделина Станева – психолог в София">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Инструменти за лично благополучие – Аделина Станева">
+<meta name="twitter:description" content="Дневник на настроението и кратко упражнение за спокойно дишане. Записите остават само във вашия браузър.">
+<meta name="twitter:image" content="https://adelina-demo.velkow.workers.dev/og-image.jpg">
+<meta name="twitter:image:alt" content="Аделина Станева – психолог в София">
+<link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://adelina-demo.velkow.workers.dev/instrumenti/","name":"Инструменти за лично благополучие – Аделина Станева","inLanguage":"bg"}</script>
+<style>
+    
     .tools-wrap{width:min(1080px,calc(100% - 40px));margin:auto}
     .tools-intro{max-width:720px;margin:0 auto 34px;text-align:center}
     .tools-intro h1{font-family:Literata,Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:10px 0 14px;color:var(--ink,#302433)}
@@ -32,24 +56,57 @@
     .entry{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(61,39,64,.08);font-size:.9rem}
     .entry span:last-child{color:var(--muted,#6e626d);text-align:right}
     .breath-area{display:grid;place-items:center;min-height:255px;text-align:center}
-    .breath-orb{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c9b8,#9a6c8c);box-shadow:0 12px 38px rgba(86,58,89,.2);transform:scale(1);transition:transform 4s ease-in-out}
+    .breath-orb{width:128px;height:128px;border-radius:50%;background:#b98da6;box-shadow:0 12px 38px rgba(86,58,89,.2);transform:scale(1);transition:transform 4s ease-in-out}
     .breath-orb.expand{transform:scale(1.45);transition-duration:4s}
     .breath-caption{font-weight:650;margin-top:36px}
     .privacy-note{font-size:.85rem;line-height:1.6;color:var(--muted,#6e626d);margin-top:18px}
-    .back-link{display:inline-block;margin-bottom:20px;color:inherit}
-    @media(max-width:760px){.tools-grid{grid-template-columns:1fr}.tools-page{padding-top:28px}.mood-options{gap:5px}.mood{min-height:72px}}
+    
+    @media(max-width:760px){.tools-grid{grid-template-columns:1fr}.mood-options{gap:5px}.mood{min-height:72px}}
     @media(prefers-reduced-motion:reduce){.breath-orb{transition:none!important}}
   </style>
 </head>
 <body>
-  <main class="tools-page">
-    <div class="tools-wrap">
-      <a class="back-link" href="/">← Към началната страница</a>
-      <header class="tools-intro">
-        <p class="role">ЛИЧНО ПРОСТРАНСТВО · ДЕМО</p>
-        <h1>Малка пауза за себе си</h1>
-        <p>Два прости инструмента за лично наблюдение и кратко отпускане. Те не поставят диагнози и не заместват разговор със специалист.</p>
-      </header>
+<a class="skip" href="#main">Към основното съдържание</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><i>Ψ</i><span>Аделина Станева</span></a>
+    <nav class="links" aria-label="Основна навигация"><a href="/">Начало</a><a href="/uslugi/">С какво помагам</a><a href="/za-men/">За мен</a><a href="/tseni/">Цени</a><a href="/statii/">Статии</a><a href="/instrumenti/" aria-current="page">Инструменти</a><a href="/kontakt/">Записване</a></nav>
+    <div class="acts">
+      <button class="ib th" id="th" type="button" aria-label="Светла или тъмна тема" title="Светла / тъмна тема">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="ib vb" href="viber://chat?number=%2B359885070842" aria-label="Пишете във Viber" title="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5 0-8.6 2.6-8.6 8 0 3 1 5 2.9 6.2V21l3.1-2.4c.8.1 1.7.2 2.6.2 5 0 8.6-2.6 8.6-8.2s-3.6-8.1-8.6-8.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 7.6c.3-.2.7-.2.9.1l.9 1.3c.2.3.1.7-.1.9l-.5.4c.4 1 1.2 1.9 2.3 2.4l.4-.5c.2-.3.6-.3.9-.1l1.3.9c.3.2.3.6.1.9-.6.9-1.5 1.2-2.4.8a7.6 7.6 0 0 1-4.2-4.3c-.3-.9 0-1.8.4-2.8z"/></svg></a>
+      <a class="ib ph" href="tel:+359885070842" aria-label="Обадете се" title="Обадете се"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <button class="ib mn" id="mn" type="button" aria-label="Отвори меню" aria-expanded="false" aria-controls="mnav-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav-wrap" id="mnav-wrap" aria-hidden="true" inert>
+    <div class="mnav-inner">
+      <nav class="mnav" aria-label="Мобилна навигация">
+        <a href="/">Начало</a>
+        <a href="/uslugi/">С какво помагам</a>
+        <a href="/za-men/">За мен</a>
+        <a href="/tseni/">Цени</a>
+        <a href="/statii/">Статии</a>
+        <a href="/instrumenti/" aria-current="page">Инструменти</a>
+        <a href="/kontakt/">Записване</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="/">Начало</a></li><li aria-current="page">Инструменти</li></ol>
+    <h1>Малка пауза за себе си</h1>
+    <p class="lead">Два прости инструмента за лично наблюдение и кратко отпускане. Те не поставят диагнози и не заместват разговор със специалист.</p>
+  </div>
+</section>
+<section class="band light">
+  <div class="tools-wrap">
       <div class="tools-grid">
         <section class="tool-card" aria-labelledby="mood-title">
           <h2 id="mood-title">Дневник на настроението</h2>
@@ -88,10 +145,24 @@
           <p class="privacy-note">Това е общо упражнение за пауза, а не медицинска препоръка. Изберете естествено и ненасилено дишане.</p>
         </section>
       </div>
-      <p class="privacy-note" style="text-align:center;margin:28px auto 0;max-width:760px">Тази страница е демонстрационна функционалност. Не е кризисна услуга и не се наблюдава от специалист. При непосредствена опасност потърсете местна спешна помощ.</p>
-    </div>
-  </main>
-  <script>
+      <p class="privacy-note" style="text-align:center;margin:28px auto 0;max-width:760px">Инструментите са за лична употреба и не заместват консултация. Не са кризисна услуга и не се наблюдават от специалист. При непосредствена опасност се обадете на 112.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Аделина Станева – психолог</span>
+    <nav class="flinks" aria-label="Бърза навигация"><a href="/">Начало</a><a href="/uslugi/">С какво помагам</a><a href="/za-men/">За мен</a><a href="/tseni/">Цени</a><a href="/statii/">Статии</a><a href="/instrumenti/">Инструменти</a><a href="/kontakt/">Записване</a></nav>
+    <span class="flegal"><a href="/poveritelnost/">Поверителност</a> · <a href="/biskvitki/">Бисквитки</a></span>
+    <span>Сайт: <a href="https://velkoww.com" target="_blank" rel="noopener">velkoww.com</a></span>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Бързи връзки">
+  <a href="tel:+359885070842"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Обади се</a>
+  <a class="v" href="viber://chat?number=%2B359885070842"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5 0-8.6 2.6-8.6 8 0 3 1 5 2.9 6.2V21l3.1-2.4c.8.1 1.7.2 2.6.2 5 0 8.6-2.6 8.6-8.2s-3.6-8.1-8.6-8.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 7.6c.3-.2.7-.2.9.1l.9 1.3c.2.3.1.7-.1.9l-.5.4c.4 1 1.2 1.9 2.3 2.4l.4-.5c.2-.3.6-.3.9-.1l1.3.9c.3.2.3.6.1.9-.6.9-1.5 1.2-2.4.8a7.6 7.6 0 0 1-4.2-4.3c-.3-.9 0-1.8.4-2.8z"/></svg> Viber</a>
+  <a class="z" href="/kontakt/">Запиши час</a>
+</nav>
+<script>
     (() => {
       const KEY = 'adelina-mood-journal-v1';
       const labels = {1:'Трудно',2:'Не много добре',3:'Неутрално',4:'Добре',5:'Чудесно'};

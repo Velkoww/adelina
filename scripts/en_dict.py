@@ -318,4 +318,10 @@ TR = {
 "Можете също да изтриете бисквитките от настройките на браузъра си. Повече за обработването на лични данни ще намерите в": "You can also delete cookies in your browser settings. More about how personal data is processed can be found in the",
 "Кой отговаря": "Who is responsible",
 "Аделина Станева – психолог, физическо лице, телефон": "Adelina Staneva – psychologist, private individual, phone",
+"Страницата не беше намерена | Аделина Станева": "Page not found | Adelina Staneva",
+"Търсената страница не съществува или е преместена. Върнете се на началната страница или запишете час за консултация.": "The page you are looking for does not exist or has moved. Go back to the home page or book a session.",
+"Страницата не беше намерена": "Page not found",
+"Възможно е адресът да е променен или да има малка грешка при изписването му.": "The address may have changed or there may be a small typo in it.",
+"Към началото": "Back to home",
+"Записване на час →": "Book a session →",
 }

@@ -7,10 +7,10 @@ ROOT = os.path.dirname(HERE)
 SITE = 'https://adelina-demo.velkow.workers.dev'
 PAGES = {'index.html': 'en/index.html', 'uslugi/index.html': 'en/services/index.html', 'za-men/index.html': 'en/about/index.html',
          'tseni/index.html': 'en/prices/index.html', 'kontakt/index.html': 'en/contact/index.html',
-         'poveritelnost/index.html': 'en/privacy/index.html', 'biskvitki/index.html': 'en/cookies/index.html'}
+         'poveritelnost/index.html': 'en/privacy/index.html', 'biskvitki/index.html': 'en/cookies/index.html', '404.html': 'en/404.html'}
 URLMAP = {'/': '/en/', '/uslugi/': '/en/services/', '/za-men/': '/en/about/', '/tseni/': '/en/prices/', '/kontakt/': '/en/contact/',
           '/poveritelnost/': '/en/privacy/', '/biskvitki/': '/en/cookies/'}
-def bgurl(f): return '/' if f == 'index.html' else '/' + f.replace('index.html', '')
+def bgurl(f): return '/' if f == 'index.html' else '/404.html' if f == '404.html' else '/' + f.replace('index.html', '')
 def tr(t):
     k = t.strip()
     if k in TR:
@@ -27,7 +27,7 @@ def maplink(h):
     return h
 for src, dst in PAGES.items():
     s = open(os.path.join(ROOT, src)).read()
-    bg, en = bgurl(src), URLMAP[bgurl(src)]
+    bg = bgurl(src); en = URLMAP.get(bg, '/en/404.html')
     # структура: без статии и инструменти
     s = re.sub(r'\n<section class="band blog[\s\S]*?</section>', '', s)
     s = re.sub(r'<nav[\s\S]*?</nav>', lambda m: re.sub(r'<a href="/(?:statii|instrumenti)/"[^>]*>[^<]*</a>\s*', '', m.group(0)), s)
@@ -41,7 +41,7 @@ for src, dst in PAGES.items():
     s = re.sub(r'href="(/[^"]*)"', lambda m: f'href="{maplink(m.group(1))}"', s)
     # hreflang
     alt = f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}">\n<link rel="alternate" hreflang="en" href="{SITE}{en}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{bg}">\n'
-    s = s.replace('<link rel="icon"', alt + '<link rel="icon"', 1)
+    if src != '404.html': s = s.replace('<link rel="icon"', alt + '<link rel="icon"', 1)
     # JSON-LD низове
     s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
                lambda m: m.group(1) + re.sub(r'"([^"]*)"', lambda q: '"' + tr(q.group(1)) + '"', m.group(2)) + m.group(3), s, flags=re.S)

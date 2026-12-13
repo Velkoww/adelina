@@ -251,7 +251,13 @@ export default {
       }
       const r = await publicRoute(req, env, url);
       if (r) return r;
-      return env.ASSETS.fetch(req);
+      const res = await env.ASSETS.fetch(req);
+      // Английска 404 страница за адреси под /en/
+      if (res.status === 404 && url.pathname.startsWith('/en/')) {
+        const nf = await asset(env, req, '/en/404.html');
+        return html(await nf.text(), 404);
+      }
+      return res;
     } catch (e) {
       console.error(e?.stack || e);
       return (url.pathname.startsWith(API) || url.pathname.startsWith('/api/')) ? json({ error: 'Грешка в сървъра.' }, 500) : html('Временна грешка. Опитайте отново след малко.', 500);
