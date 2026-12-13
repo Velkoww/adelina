@@ -1,10 +1,9 @@
-// Вход в панела: парола или еднократен код по имейл (като в Гаражът). Сесията е в D1, бисквитката е HttpOnly.
+// Вход в панела: потребителско име + парола. Сесията е в D1, бисквитката е HttpOnly.
 const enc = new TextEncoder();
 const ITER = 100000;               // максимумът, който Workers позволява за PBKDF2
 const COOKIE = 'adm_s';
 const SESSION_DAYS = 30;
-const CODE_MINUTES = 10;
-const MAX_FAILS = 8;               // грешни опита за 15 минути (имейл или IP)
+const MAX_FAILS = 8;               // грешни опита за 15 минути (за потребител или IP)
 
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -34,78 +33,51 @@ export async function verifyPassword(pw, stored) {
   return same(await pbkdf2(String(pw || ''), unb64u(salt), Number(iter)), unb64u(hash));
 }
 
-export const allowedEmails = env => String(env.ADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-export const normEmail = e => String(e || '').trim().toLowerCase();
+export const normUser = u => String(u || '').trim().slice(0, 64);
 
 export async function ipHash(req) {
   return sha256('ip:' + (req.headers.get('cf-connecting-ip') || ''));
 }
-export async function tooManyFails(env, email, ip) {
-  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM login_attempts WHERE ok = 0 AND at > ? AND (email = ? OR ip_hash = ?)')
-    .bind(now() - 15 * 60, email, ip).first();
+export async function tooManyFails(env, user, ip) {
+  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM login_attempts WHERE ok = 0 AND at > ? AND (username = ? OR ip_hash = ?)')
+    .bind(now() - 15 * 60, user, ip).first();
   return (r?.n || 0) >= MAX_FAILS;
 }
-export async function logAttempt(env, email, ip, ok) {
-  await env.DB.prepare('INSERT INTO login_attempts (email, ip_hash, ok, at) VALUES (?, ?, ?, ?)').bind(email, ip, ok ? 1 : 0, now()).run();
+export async function logAttempt(env, user, ip, ok) {
+  await env.DB.prepare('INSERT INTO login_attempts (username, ip_hash, ok, at) VALUES (?, ?, ?, ?)').bind(user, ip, ok ? 1 : 0, now()).run();
 }
 
-export async function createCode(env, email) {
-  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
-  await env.DB.prepare('DELETE FROM login_codes WHERE email = ?').bind(email).run();
-  await env.DB.prepare('INSERT INTO login_codes (email, code_hash, expires) VALUES (?, ?, ?)')
-    .bind(email, await sha256(email + ':' + code), now() + CODE_MINUTES * 60).run();
-  return code;
-}
-export async function checkCode(env, email, code) {
-  const row = await env.DB.prepare('SELECT code_hash, expires FROM login_codes WHERE email = ?').bind(email).first();
-  if (!row || row.expires < now()) return false;
-  const ok = same(enc.encode(row.code_hash), enc.encode(await sha256(email + ':' + String(code || '').trim())));
-  if (ok) await env.DB.prepare('DELETE FROM login_codes WHERE email = ?').bind(email).run();
-  return ok;
-}
-
-export async function startSession(env, email) {
+export async function startSession(env, username) {
   const token = b64u(crypto.getRandomValues(new Uint8Array(32)));
-  await env.DB.prepare('INSERT INTO sessions (token_hash, email, expires) VALUES (?, ?, ?)')
-    .bind(await sha256(token), email, now() + SESSION_DAYS * 86400).run();
+  await env.DB.prepare('INSERT INTO sessions (token_hash, username, expires) VALUES (?, ?, ?)')
+    .bind(await sha256(token), username, now() + SESSION_DAYS * 86400).run();
   return `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}`;
 }
 function cookieToken(req) {
   const m = (req.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
   return m ? m[1] : null;
 }
+// Връща { username, password_hash, must_change } или null
 export async function currentUser(req, env) {
   const t = cookieToken(req);
   if (!t) return null;
-  const row = await env.DB.prepare('SELECT email, expires FROM sessions WHERE token_hash = ?').bind(await sha256(t)).first();
-  if (!row || row.expires < now() || !allowedEmails(env).includes(row.email)) return null;
-  return row.email;
+  return env.DB.prepare(
+    'SELECT u.username, u.password_hash, u.must_change FROM sessions s JOIN users u ON u.username = s.username WHERE s.token_hash = ? AND s.expires > ?'
+  ).bind(await sha256(t), now()).first();
 }
 export async function endSession(req, env) {
   const t = cookieToken(req);
   if (t) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(t)).run();
   return `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
 }
-export async function endOtherSessions(req, env, email) {
+export async function endOtherSessions(req, env, username) {
   const t = cookieToken(req);
-  await env.DB.prepare('DELETE FROM sessions WHERE email = ? AND token_hash != ?').bind(email, t ? await sha256(t) : '').run();
+  await env.DB.prepare('DELETE FROM sessions WHERE username = ? AND token_hash != ?').bind(username, t ? await sha256(t) : '').run();
 }
 export async function cleanup(env) {
   const n = now();
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE expires < ?').bind(n),
-    env.DB.prepare('DELETE FROM login_codes WHERE expires < ?').bind(n),
     env.DB.prepare('DELETE FROM login_attempts WHERE at < ?').bind(n - 86400),
   ]);
-}
-
-export async function sendEmail(env, { to, subject, text }) {
-  if (!env.EMAIL || !env.MAIL_FROM) { console.warn('email not configured'); return false; }
-  try {
-    await env.EMAIL.send({ to, from: { email: env.MAIL_FROM, name: env.MAIL_FROM_NAME || 'Сайт' }, subject, text });
-    return true;
-  } catch (e) {
-    console.error('email send failed', e?.message);
-    return false;
-  }
 }

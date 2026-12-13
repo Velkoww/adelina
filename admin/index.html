@@ -74,28 +74,15 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 
 <!-- ВХОД -->
 <section id="vLogin" hidden>
-  <div class="card login">
+  <form class="card login" id="fLogin">
     <h1>Вход</h1>
-    <label for="lEmail">Имейл</label>
-    <input type="email" id="lEmail" autocomplete="username" required>
-    <div class="tabs" role="tablist"><button type="button" class="on" data-m="pw">С парола</button><button type="button" data-m="code">С код по имейл</button></div>
-    <form id="fPw">
-      <label for="lPw">Парола</label>
-      <input type="password" id="lPw" autocomplete="current-password">
-      <button class="btn" style="margin-top:16px;width:100%;justify-content:center">Влез</button>
-      <p class="hint">Нямате парола? Изберете „С код по имейл“ – после можете да си зададете парола.</p>
-    </form>
-    <form id="fCode" hidden>
-      <div id="codeStep1"><button class="btn" style="margin-top:16px;width:100%;justify-content:center">Изпрати код</button></div>
-      <div id="codeStep2" hidden>
-        <label for="lCode">Код от имейла</label>
-        <input type="text" id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-        <button class="btn" style="margin-top:16px;width:100%;justify-content:center">Влез</button>
-        <p class="hint">Кодът е валиден 10 минути. Проверете и папка „Спам“.</p>
-      </div>
-    </form>
+    <label for="lUser">Потребителско име</label>
+    <input type="text" id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="lPw">Парола</label>
+    <input type="password" id="lPw" autocomplete="current-password" required>
+    <button class="btn" style="margin-top:18px;width:100%;justify-content:center">Влез</button>
     <div id="lMsg"></div>
-  </div>
+  </form>
 </section>
 
 <!-- СПИСЪК -->
@@ -172,12 +159,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 <!-- ПАРОЛА -->
 <section id="vPw" hidden>
   <div class="card login" style="margin-top:4vh">
-    <h1>Парола</h1>
+    <h1 id="pwTitle">Смяна на парола</h1>
     <p class="hint" id="pwInfo"></p>
     <form id="fSetPw">
+      <div id="curBox"><label for="cPw">Текуща парола</label>
+      <input type="password" id="cPw" autocomplete="current-password"></div>
       <label for="nPw">Нова парола <small>(поне 10 знака)</small></label>
       <input type="password" id="nPw" autocomplete="new-password" minlength="10" required>
-      <label for="nPw2">Повторете паролата</label>
+      <label for="nPw2">Повторете новата парола</label>
       <input type="password" id="nPw2" autocomplete="new-password" minlength="10" required>
       <div class="row" style="margin-top:16px"><button class="btn">Запази</button><button type="button" class="btn o" id="pwBack">Назад</button></div>
     </form>
@@ -207,44 +196,34 @@ async function call(path, opts = {}) {
 const fmt = iso => iso ? iso.split('-').reverse().join('.') : '';
 
 /* ---- вход ---- */
-document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b));
-  $('#fPw').hidden = b.dataset.m !== 'pw'; $('#fCode').hidden = b.dataset.m !== 'code'; msg('#lMsg');
-});
-$('#fPw').onsubmit = async e => {
+$('#fLogin').onsubmit = async e => {
   e.preventDefault(); msg('#lMsg');
-  try { await call('/login/password', { method: 'POST', body: { email: $('#lEmail').value, password: $('#lPw').value } }); $('#lPw').value = ''; start(); }
+  try { await call('/login', { method: 'POST', body: { username: $('#lUser').value, password: $('#lPw').value } }); $('#lPw').value = ''; start(); }
   catch (err) { msg('#lMsg', err.message); }
-};
-$('#fCode').onsubmit = async e => {
-  e.preventDefault(); msg('#lMsg');
-  const email = $('#lEmail').value.trim();
-  if (!email) return msg('#lMsg', 'Въведете имейл.');
-  try {
-    if ($('#codeStep2').hidden) {
-      await call('/login/code', { method: 'POST', body: { email } });
-      $('#codeStep1').hidden = true; $('#codeStep2').hidden = false; $('#lCode').focus();
-      msg('#lMsg', 'Ако имейлът има достъп, кодът е изпратен.', true);
-    } else {
-      await call('/login/verify', { method: 'POST', body: { email, code: $('#lCode').value } });
-      $('#lCode').value = ''; $('#codeStep1').hidden = false; $('#codeStep2').hidden = true; start();
-    }
-  } catch (err) { msg('#lMsg', err.message); }
 };
 $('#btnOut').onclick = async () => { await call('/logout', { method: 'POST' }).catch(() => {}); me = null; start(); };
 
 /* ---- парола ---- */
 function openPw() {
-  $('#pwInfo').textContent = me.hasPassword ? 'Смяната изключва всички други устройства, на които сте влезли.' : 'Задайте парола, за да влизате без код по имейл. Кодът остава като резервен вариант.';
-  msg('#pwMsg'); show('vPw'); $('#nPw').focus();
+  const forced = me.mustChange;
+  $('#pwTitle').textContent = forced ? 'Задайте своя парола' : 'Смяна на парола';
+  $('#pwInfo').textContent = forced ? 'Влязохте с първоначалната парола. Изберете своя парола (поне 10 знака), за да продължите.' : 'Смяната изключва всички други устройства, на които сте влезли.';
+  $('#curBox').hidden = forced; $('#cPw').required = !forced; $('#pwBack').hidden = forced;
+  $('#cPw').value = $('#nPw').value = $('#nPw2').value = '';
+  msg('#pwMsg'); show('vPw'); (forced ? $('#nPw') : $('#cPw')).focus();
 }
 $('#btnPw').onclick = openPw;
 $('#pwBack').onclick = () => loadList();
 $('#fSetPw').onsubmit = async e => {
   e.preventDefault();
-  if ($('#nPw').value !== $('#nPw2').value) return msg('#pwMsg', 'Паролите не съвпадат.');
-  try { await call('/password', { method: 'POST', body: { password: $('#nPw').value } }); me.hasPassword = true; $('#nPw').value = $('#nPw2').value = ''; msg('#pwMsg', 'Паролата е запазена.', true); }
-  catch (err) { msg('#pwMsg', err.message); }
+  if ($('#nPw').value !== $('#nPw2').value) return msg('#pwMsg', 'Новите пароли не съвпадат.');
+  try {
+    await call('/password', { method: 'POST', body: { current: $('#cPw').value, password: $('#nPw').value } });
+    const wasForced = me.mustChange; me.mustChange = false;
+    $('#cPw').value = $('#nPw').value = $('#nPw2').value = '';
+    if (wasForced) { start(); return; }
+    msg('#pwMsg', 'Паролата е сменена.', true);
+  } catch (err) { msg('#pwMsg', err.message); }
 };
 
 /* ---- списък ---- */
@@ -368,9 +347,10 @@ addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.retur
 async function start() {
   try { me = await call('/me'); } catch { me = null; }
   $('#btnOut').hidden = $('#btnPw').hidden = !me;
-  $('#who').textContent = me ? me.email : '';
+  $('#who').textContent = me ? me.username : '';
   if (!me) { show('vLogin'); return; }
-  if (!me.hasPassword) openPw(); else loadList();
+  $('#btnPw').hidden = !me || me.mustChange;
+  if (me.mustChange) openPw(); else loadList();
 }
 start();
 </script>

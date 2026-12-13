@@ -85,57 +85,36 @@ async function api(req, env, url) {
   if (req.method !== 'GET' && !sameOrigin(req, url)) return json({ error: 'bad_origin' }, 403);
 
   // --- вход ---
-  if (p === '/login/code' && req.method === 'POST') {
-    const email = A.normEmail((await body(req)).email);
-    const ip = await A.ipHash(req);
-    if (await A.tooManyFails(env, email, ip)) return json({ error: 'Твърде много опити. Опитайте след 15 минути.' }, 429);
-    if (A.allowedEmails(env).includes(email)) {
-      const code = await A.createCode(env, email);
-      const sent = await A.sendEmail(env, { to: email, subject: `Код за вход: ${code}`,
-        text: `Кодът ви за вход в панела на сайта е ${code}.\n\nВалиден е 10 минути. Ако не сте го поискали, просто игнорирайте този имейл.` });
-      if (!sent) return json({ error: 'Имейлът не можа да бъде изпратен. Влезте с парола или опитайте по-късно.' }, 502);
-    }
-    return json({ ok: true });   // същият отговор и за непознат имейл
-  }
-  if (p === '/login/verify' && req.method === 'POST') {
+  if (p === '/login' && req.method === 'POST') {
     const d = await body(req);
-    const email = A.normEmail(d.email);
+    const user = A.normUser(d.username);
     const ip = await A.ipHash(req);
-    if (await A.tooManyFails(env, email, ip)) return json({ error: 'Твърде много опити. Опитайте след 15 минути.' }, 429);
-    const ok = A.allowedEmails(env).includes(email) && await A.checkCode(env, email, d.code);
-    await A.logAttempt(env, email, ip, ok);
-    if (!ok) return json({ error: 'Грешен или изтекъл код.' }, 401);
-    return json({ ok: true }, 200, { 'set-cookie': await A.startSession(env, email) });
-  }
-  if (p === '/login/password' && req.method === 'POST') {
-    const d = await body(req);
-    const email = A.normEmail(d.email);
-    const ip = await A.ipHash(req);
-    if (await A.tooManyFails(env, email, ip)) return json({ error: 'Твърде много опити. Опитайте след 15 минути.' }, 429);
-    const u = await env.DB.prepare('SELECT password_hash FROM users WHERE email = ?').bind(email).first();
-    const ok = (await A.verifyPassword(d.password, u?.password_hash)) && A.allowedEmails(env).includes(email);
-    await A.logAttempt(env, email, ip, ok);
-    if (!ok) return json({ error: 'Грешен имейл или парола. Ако още нямате парола, влезте с код по имейл.' }, 401);
-    return json({ ok: true }, 200, { 'set-cookie': await A.startSession(env, email) });
+    if (await A.tooManyFails(env, user, ip)) return json({ error: 'Твърде много опити. Опитайте след 15 минути.' }, 429);
+    const u = user ? await env.DB.prepare('SELECT username, password_hash FROM users WHERE username = ?').bind(user).first() : null;
+    const ok = await A.verifyPassword(d.password, u?.password_hash);
+    await A.logAttempt(env, user, ip, ok);
+    if (!ok) return json({ error: 'Грешно потребителско име или парола.' }, 401);
+    return json({ ok: true }, 200, { 'set-cookie': await A.startSession(env, u.username) });
   }
 
   // --- всичко нататък иска вход ---
-  const email = await A.currentUser(req, env);
-  if (!email) return json({ error: 'unauthorized' }, 401);
+  const me = await A.currentUser(req, env);
+  if (!me) return json({ error: 'unauthorized' }, 401);
 
   if (p === '/logout' && req.method === 'POST') return json({ ok: true }, 200, { 'set-cookie': await A.endSession(req, env) });
-  if (p === '/me') {
-    const u = await env.DB.prepare('SELECT password_hash FROM users WHERE email = ?').bind(email).first();
-    return json({ email, hasPassword: !!u?.password_hash });
-  }
+  if (p === '/me') return json({ username: me.username, mustChange: !!me.must_change });
   if (p === '/password' && req.method === 'POST') {
-    const pw = String((await body(req)).password || '');
-    if (pw.length < 10) return json({ error: 'Паролата трябва да е поне 10 знака.' }, 422);
-    await env.DB.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash')
-      .bind(email, await A.hashPassword(pw)).run();
-    await A.endOtherSessions(req, env, email);
+    const d = await body(req);
+    const pw = String(d.password || '');
+    if (!me.must_change && !(await A.verifyPassword(d.current, me.password_hash))) return json({ error: 'Текущата парола е грешна.' }, 403);
+    if (pw.length < 10) return json({ error: 'Новата парола трябва да е поне 10 знака.' }, 422);
+    if (await A.verifyPassword(pw, me.password_hash)) return json({ error: 'Новата парола трябва да е различна от старата.' }, 422);
+    await env.DB.prepare('UPDATE users SET password_hash = ?, must_change = 0 WHERE username = ?').bind(await A.hashPassword(pw), me.username).run();
+    await A.endOtherSessions(req, env, me.username);
     return json({ ok: true });
   }
+  // Докато не смени първоначалната парола, нищо друго не е позволено
+  if (me.must_change) return json({ error: 'Първо сменете паролата си.' }, 403);
 
   // --- статии ---
   if (p === '/articles' && req.method === 'GET') {

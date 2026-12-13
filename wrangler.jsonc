@@ -16,17 +16,11 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "adelina", "database_id": "a01045fa-3ec0-4491-be64-c708217bb54e", "migrations_dir": "migrations" }
   ],
-  // Cloudflare Email Service – кодовете за вход. До свързан домейн за изпращане праща само до потвърдени адреси в акаунта.
-  "send_email": [{ "name": "EMAIL" }],
   "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "vars": {
-    "SITE_URL": "https://adelina-demo.velkow.workers.dev",
-    // Кой може да влиза в панела (разделени със запетая). Добавете имейла на Аделина тук.
-    "ADMIN_EMAILS": "denisvelkov2@gmail.com",
-    "MAIL_FROM": "noreply@velkoww.com",
-    "MAIL_FROM_NAME": "Аделина Станева – сайт"
+    "SITE_URL": "https://adelina-demo.velkow.workers.dev"
   },
-  // Всеки ден: почистване на изтекли сесии, кодове и опити за вход.
+  // Всеки ден: почистване на изтекли сесии и стари опити за вход.
   "triggers": { "crons": ["20 3 * * *"] },
   "observability": { "enabled": true }
 }
