@@ -815,3 +815,5 @@ footer .flegal a{color:inherit}
 .ib.lg{background:var(--bf);color:var(--bi);font:800 13px/1 Manrope,sans-serif;letter-spacing:.04em}
 .ib.lg:hover{background:var(--bl)}
 .rtr{font-size:13px;color:var(--soft);margin:-6px 0 14px;font-style:italic}
+/* Телефон: Viber и телефонът са в долната лента, затова в хедъра остават само EN, тема и меню */
+@media(max-width:760px){.nav .acts .ib.vb,.nav .acts .ib.ph{display:none}}
