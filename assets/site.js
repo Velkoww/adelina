@@ -193,4 +193,18 @@
   } else {
     targets.forEach((el) => el.classList.add('in'));
   }
+
+  /* Демонстрационна форма: не изпраща и не съхранява лични данни. */
+  const bookingForm = document.getElementById('f');
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const notice = document.getElementById('ok');
+      if (notice) {
+        notice.style.display = 'block';
+        notice.textContent = 'Това е демонстрационна форма и заявката не е изпратена. Моля, обадете се на 088 507 0842 или пишете във Viber.';
+      }
+    });
+  }
+
 }
