@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#3d2740">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t}var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;document.querySelector('meta[name="theme-color"]').content=d?"#17121a":"#3d2740"}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"||t==="system")document.documentElement.dataset.theme=t;var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#17121a":"#3d2740"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Психолог в София – Аделина Станева | Петте кьошета</title>
 <meta name="description" content="Аделина Станева – психолог и психотерапевт в София, Петте кьошета. Консултации при тревожност, депресия и стрес, на живо и онлайн. Всеки ден 10–22 ч.">

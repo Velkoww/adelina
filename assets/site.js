@@ -9,17 +9,36 @@
     const cs = document.querySelector('meta[name="color-scheme"]');
     if (cs) cs.content = theme;
   };
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const applyThemeMode = (mode, animate = false) => {
+    if (animate) root.classList.add('theme-anim');
+    if (mode === 'system') {
+      root.dataset.theme = 'system';
+      setMetaTheme(systemTheme.matches ? 'dark' : 'light');
+    } else {
+      root.dataset.theme = mode;
+      setMetaTheme(mode);
+    }
+    try { localStorage.setItem('theme', mode); } catch (e) {}
+    if (animate) setTimeout(() => root.classList.remove('theme-anim'), 400);
+  };
   if (th) {
     th.addEventListener('click', () => {
-      const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = cur === 'dark' ? 'light' : 'dark';
-      root.classList.add('theme-anim');
-      root.dataset.theme = next;
-      setMetaTheme(next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      setTimeout(() => root.classList.remove('theme-anim'), 400);
+      let mode = 'system';
+      try { mode = localStorage.getItem('theme') || 'system'; } catch (e) {}
+      const next = mode === 'system'
+        ? (systemTheme.matches ? 'light' : 'dark')
+        : mode === 'light' ? 'dark' : 'system';
+      applyThemeMode(next, true);
+      th.setAttribute('aria-label', next === 'system' ? 'Тема според устройството' : next === 'dark' ? 'Включена е тъмна тема' : 'Включена е светла тема');
+      th.title = next === 'system' ? 'Автоматична тема (според устройството)' : next === 'dark' ? 'Тъмна тема' : 'Светла тема';
     });
   }
+  systemTheme.addEventListener?.('change', (event) => {
+    let mode = 'system';
+    try { mode = localStorage.getItem('theme') || 'system'; } catch (e) {}
+    if (mode === 'system') setMetaTheme(event.matches ? 'dark' : 'light');
+  });
 
   /* 2. Мобилно падащо меню с пълна клавиатурна достъпност (inert) */
   const mn = document.getElementById('mn');
