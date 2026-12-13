@@ -6,14 +6,29 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Панел за статии | Аделина Станева</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
-<script>window.CMS_MANUAL_INIT = true;</script>
+<style>
+  .acc{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;gap:8px;font:600 13px system-ui,sans-serif}
+  .acc a{background:#3d2740;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .acc a:hover{background:#563a59}
+</style>
+<script>
+  // Тази страница се отваря само след вход (проверява се на сървъра). Самият достъп до GitHub
+  // минава през сървърния посредник, затова на панела се подава служебен потребител без истински ключ.
+  window.CMS_MANUAL_INIT = true;
+  var PANEL = location.pathname.replace(/\/(index\.html)?$/, '');
+  localStorage.setItem('decap-cms-user', JSON.stringify({ backendName: 'github', token: 'session', name: 'Аделина Станева', login: 'adelina' }));
+</script>
 </head>
 <body>
+<div class="acc"><a id="pw" href="#">Смяна на парола</a><a id="out" href="#">Изход</a></div>
 <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
 <script>
-  // Входът минава през /api/auth на същия домейн (Cloudflare функция), затова адресът се взима от текущата страница.
-  CMS.init({ config: { backend: { base_url: location.origin } } });
-  // Преглед на статията в панела със стиловете на сайта
+  document.getElementById('pw').href = PANEL + '/parola';
+  document.getElementById('out').href = PANEL + '/api/logout';
+  CMS.init({ config: { backend: { api_root: location.origin + PANEL + '/api/github' } } });
+  // Ако се натисне „Изход“ от менюто на самия панел – излизаме и от сесията
+  setInterval(function () { if (!localStorage.getItem('decap-cms-user')) location.href = PANEL + '/api/logout'; }, 800);
+
   CMS.registerPreviewStyle('/assets/fonts.css');
   CMS.registerPreviewStyle('/assets/site.css');
   CMS.registerPreviewStyle('/assets/statii.css');

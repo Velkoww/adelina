@@ -1,11 +1,10 @@
-# Настройки на панела за статии (Decap CMS). Отваря се на /admin/
+# Настройки на панела за статии (Decap CMS). Публикува се на скрития адрес от lib/admin-auth.js (PANEL)
 locale: bg
 
 backend:
   name: github
   repo: Velkoww/adelina-demo
   branch: main
-  auth_endpoint: api/auth
   commit_messages:
     create: 'Нова статия: {{slug}}'
     update: 'Редакция на статия: {{slug}}'

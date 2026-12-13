@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
+import { PANEL } from '../lib/admin-auth.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'dist');
@@ -12,7 +13,7 @@ const SITE = (process.env.SITE_URL || 'https://adelina-demo.pages.dev').replace(
 
 // Какво НЕ се копира в публичния сайт
 const SKIP = new Set(['.git', '.github', 'node_modules', 'dist', 'content', 'scripts', '_templates',
-  'functions', 'docs', 'package.json', 'package-lock.json', '.gitignore', 'README.md', 'CLAUDE.md']);
+  'functions', 'lib', 'admin', 'docs', 'package.json', 'package-lock.json', '.gitignore', 'README.md', 'CLAUDE.md']);
 
 // Цветове на корицата (картичката) – стойностите съвпадат с дизайна на сайта
 const COLORS = {
@@ -40,6 +41,8 @@ for (const name of fs.readdirSync(ROOT)) {
   if (SKIP.has(name)) continue;
   fs.cpSync(path.join(ROOT, name), path.join(OUT, name), { recursive: true });
 }
+// Панелът за статии отива на скрития адрес (вход: functions/<адрес>/_middleware.js)
+fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, PANEL.slice(1)), { recursive: true });
 // Старите ръчно писани статии (ако има) се заменят от генерираните
 for (const d of fs.readdirSync(path.join(OUT, 'statii'), { withFileTypes: true })) {
   if (d.isDirectory()) fs.rmSync(path.join(OUT, 'statii', d.name), { recursive: true, force: true });
