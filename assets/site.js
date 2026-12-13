@@ -331,7 +331,7 @@
   }
 
   /* 8. Бисквитки и Google Analytics – GA се зарежда САМО след „Приемам“.
-     Впишете ID-то на GA4 (G-XXXXXXX). Докато е празно, няма анализ и няма банер. */
+     Впишете ID-то на GA4 (G-XXXXXXX). Банерът се показва винаги; докато ID-то е празно, GA не се зарежда. */
   const GA_ID = '';
   const CK = 'cookie-consent';
   const YEAR = 365 * 24 * 3600 * 1000;
@@ -382,13 +382,10 @@
     });
     document.body.appendChild(b);
   };
-  if (GA_ID) {
+  {
     const c = readConsent();
-    if (c === true) loadGA();
+    if (c === true) loadGA();          // loadGA не прави нищо, докато GA_ID е празно
     else if (c === null) showBanner();
   }
-  document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
-    if (!GA_ID) { btn.hidden = true; return; }
-    btn.addEventListener('click', showBanner);
-  });
+  document.querySelectorAll('[data-cookie-settings]').forEach((btn) => btn.addEventListener('click', showBanner));
 }
