@@ -776,3 +776,6 @@ footer .wrap{gap:20px}
   .arch{width:min(82%,320px);margin-bottom:20px}
   .arch .note{display:none}
 }
+
+/* Корица със снимка на картичка за статия */
+.ar .cv.cv-img img{width:100%;height:100%;object-fit:cover;display:block}
