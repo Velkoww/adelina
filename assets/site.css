@@ -822,3 +822,6 @@ footer .flegal a{color:inherit}
 
 /* Таблет: снимката отгоре, без колона от 330 px */
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.arch{order:-1;width:min(70%,340px)}}
+
+.rsrc{margin:18px 0 0;font-size:.86rem;color:var(--soft)}
+.rsrc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
