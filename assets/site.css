@@ -804,3 +804,9 @@ footer .flegal a{color:inherit}
 .cc button{flex:1;min-width:130px;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--plum2,#3d2740);background:transparent;color:var(--ink)}
 .cc button.y{background:var(--plum2,#3d2740);color:#fff}
 @media(max-width:860px){.cc{bottom:84px}}
+
+/* Биография със снимка */
+.bio-g{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;max-width:1000px}
+.bio-ph{margin:0}
+.bio-ph img{display:block;width:100%;height:auto;border-radius:6px 28px 28px 28px;box-shadow:0 14px 34px rgba(42,28,45,.14)}
+@media(max-width:760px){.bio-g{grid-template-columns:1fr}.bio-ph{max-width:300px}}
