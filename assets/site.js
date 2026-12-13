@@ -19,13 +19,13 @@
       root.dataset.theme = mode;
       setMetaTheme(mode);
     }
-    try { localStorage.setItem('theme', mode); } catch (e) {}
+    try { localStorage.setItem('theme-mode-v2', mode); } catch (e) {}
     if (animate) setTimeout(() => root.classList.remove('theme-anim'), 400);
   };
   if (th) {
     th.addEventListener('click', () => {
       let mode = 'system';
-      try { mode = localStorage.getItem('theme') || 'system'; } catch (e) {}
+      try { mode = localStorage.getItem('theme-mode-v2') || 'system'; } catch (e) {}
       const next = mode === 'system'
         ? (systemTheme.matches ? 'light' : 'dark')
         : mode === 'light' ? 'dark' : 'system';
