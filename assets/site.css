@@ -320,7 +320,8 @@ a{color:inherit}
 .pc .pr small{font:600 17px Manrope;color:var(--soft)}
 .pc ul{list-style:none;padding:0;margin:16px 0 22px;color:var(--soft);font-size:16px;display:grid;gap:8px;flex:1}
 .pc li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
-@media(max-width:880px){.pg{grid-template-columns:1fr;max-width:480px}}
+.pg.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}
+@media(max-width:880px){.pg,.pg.two{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
 
 /* Breathing pause */
 .pause{background:var(--bb);color:var(--bt)}
@@ -444,6 +445,7 @@ details p{color:var(--soft);margin:0 0 18px;animation:fadeSlide .28s var(--ease)
 .ci{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:18px}
 .ci li{display:flex;gap:14px;align-items:flex-start}
 .ci i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-style:normal;color:var(--topic-ic);font-size:18px}
+.ci i svg{width:20px;height:20px}
 .ci small{display:block;color:var(--soft);font-size:14px}
 .ci a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
 .ci a:hover{color:var(--gold)}
