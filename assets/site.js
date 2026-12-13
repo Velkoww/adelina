@@ -36,7 +36,7 @@
   }
   systemTheme.addEventListener?.('change', (event) => {
     let mode = 'system';
-    try { mode = localStorage.getItem('theme') || 'system'; } catch (e) {}
+    try { mode = localStorage.getItem('theme-mode-v2') || 'system'; } catch (e) {}
     if (mode === 'system') setMetaTheme(event.matches ? 'dark' : 'light');
   });
 
