@@ -6,7 +6,7 @@ export const onRequestGet = ({ request, data }) =>
 
 export async function onRequestPost({ request, env, data }) {
   if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 });
-  const { auth, mustChange } = data.session;
+  const { uid, auth, mustChange } = data.session;
   const form = await request.formData();
   const current = String(form.get('current') || '');
   const password = String(form.get('password') || '');
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env, data }) {
   if (password !== repeat) return passwordPage({ forced: mustChange, error: 'Двете нови пароли не съвпадат.' });
   if (password === current) return passwordPage({ forced: mustChange, error: 'Новата парола трябва да е различна от сегашната.' });
 
-  const rec = await setPassword(env, password, auth.v);
+  const rec = await setPassword(env, uid, password, auth.v);
   // Новата сесия е с новата версия на паролата; всички други сесии отпадат
-  return redirect(mustChange ? `${PANEL}/` : `${PANEL}/parola?ok`, { 'Set-Cookie': await makeSessionCookie(env, rec.v) });
+  return redirect(mustChange ? `${PANEL}/` : `${PANEL}/parola?ok`, { 'Set-Cookie': await makeSessionCookie(env, uid, rec.v) });
 }
