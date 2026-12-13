@@ -12,6 +12,53 @@ const html = (body, status = 200) =>
   new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
 const site = (env, req) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
 
+const clip = (v, n) => String(v ?? '').trim().slice(0, n);
+
+async function sendMail(env, { to, subject, text, replyTo }) {
+  if (!env.EMAIL || !env.MAIL_FROM || !to.length) return false;
+  try {
+    for (const t of to) {
+      await env.EMAIL.send({ to: t, from: { email: env.MAIL_FROM, name: env.MAIL_FROM_NAME || 'Сайт' }, subject, text, ...(replyTo ? { replyTo } : {}) });
+    }
+    return true;
+  } catch (e) {
+    console.error('email send failed', e?.message);
+    return false;
+  }
+}
+
+// Формата за записване: запис в базата + имейл до Аделина
+async function newRequest(req, env, ctx) {
+  const d = await body(req);
+  if (clip(d.website, 100)) return json({ ok: true });            // honeypot – бот
+  const r = {
+    name: clip(d.name, 120), phone: clip(d.phone, 40), email: clip(d.email, 160),
+    format: clip(d.format, 40), preferred: clip(d.preferred, 120), message: clip(d.message, 3000),
+  };
+  if (!r.name) return json({ error: 'Моля, попълнете вашето име.' }, 422);
+  if (r.phone.replace(/\D/g, '').length < 9) return json({ error: 'Моля, въведете валиден телефон.' }, 422);
+  if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return json({ error: 'Имейлът не изглежда валиден.' }, 422);
+  if (d.consent !== true) return json({ error: 'Моля, отбележете съгласието за обработка на данните.' }, 422);
+  const ip = await A.ipHash(req);
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM requests WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')").bind(ip).first();
+  if ((recent?.n || 0) >= 5) return json({ error: 'Изпратихте няколко заявки за кратко време. Моля, обадете се на 088 507 0842.' }, 429);
+
+  const ins = await env.DB.prepare('INSERT INTO requests (name, phone, email, format, preferred, message, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(r.name, r.phone, r.email, r.format, r.preferred, r.message, ip).run();
+  const id = ins.meta.last_row_id;
+  const when = new Intl.DateTimeFormat('bg-BG', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Sofia' }).format(new Date());
+  const text = [
+    `Нова заявка за консултация от сайта (${when}).`, '',
+    `Име: ${r.name}`, `Телефон: ${r.phone}`, `Имейл: ${r.email || '—'}`, `Вид среща: ${r.format || '—'}`,
+    `Удобен ден и час: ${r.preferred || 'не е посочен'}`, '', 'Съобщение:', r.message || '—', '',
+    `Всички заявки: ${site(env, req)}${PANEL}/`,
+  ].join('\n');
+  const to = String(env.NOTIFY_EMAILS || '').split(',').map(x => x.trim()).filter(Boolean);
+  ctx.waitUntil(sendMail(env, { to, subject: `Нова заявка: ${r.name} (${r.format || 'консултация'})`, text, replyTo: r.email || undefined })
+    .then(sent => sent && env.DB.prepare('UPDATE requests SET emailed = 1 WHERE id = ?').bind(id).run()));
+  return json({ ok: true });
+}
+
 const PUBLIC_COLS = 'slug, title, seo_title, description, excerpt, lead, color, tema, image, image_alt, date, updated_at';
 async function published(env) {
   const { results } = await env.DB.prepare(`SELECT ${PUBLIC_COLS}, length(body) AS blen FROM articles WHERE draft = 0 ORDER BY date DESC, title`).all();
@@ -153,6 +200,22 @@ async function api(req, env, url) {
     return json({ html: tocHtml + h, readtime: readtime({ body: d.body }) });
   }
 
+  // --- заявки ---
+  if (p === '/requests' && req.method === 'GET') {
+    const { results } = await env.DB.prepare('SELECT id, name, phone, email, format, preferred, message, status, emailed, created_at FROM requests ORDER BY id DESC LIMIT 500').all();
+    return json(results);
+  }
+  const rm = p.match(/^\/requests\/(\d+)$/);
+  if (rm && req.method === 'PUT') {
+    const st = (await body(req)).status === 'done' ? 'done' : 'new';
+    await env.DB.prepare('UPDATE requests SET status = ? WHERE id = ?').bind(st, Number(rm[1])).run();
+    return json({ ok: true });
+  }
+  if (rm && req.method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM requests WHERE id = ?').bind(Number(rm[1])).run();
+    return json({ ok: true });
+  }
+
   // --- снимки ---
   if (p === '/images' && req.method === 'POST') {
     const type = req.headers.get('content-type') || '';
@@ -167,9 +230,14 @@ async function api(req, env, url) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
+      if (url.pathname === '/api/zayavka') {
+        if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+        if (!sameOrigin(req, url)) return json({ error: 'bad_origin' }, 403);
+        return await newRequest(req, env, ctx);
+      }
       if (url.pathname.startsWith(API + '/')) return await api(req, env, url);
       if (url.pathname === PANEL) return Response.redirect(url.origin + PANEL + '/', 301);
       if (url.pathname.startsWith(PANEL + '/')) {
@@ -184,10 +252,12 @@ export default {
       return env.ASSETS.fetch(req);
     } catch (e) {
       console.error(e?.stack || e);
-      return url.pathname.startsWith(API) ? json({ error: 'Грешка в сървъра.' }, 500) : html('Временна грешка. Опитайте отново след малко.', 500);
+      return (url.pathname.startsWith(API) || url.pathname.startsWith('/api/')) ? json({ error: 'Грешка в сървъра.' }, 500) : html('Временна грешка. Опитайте отново след малко.', 500);
     }
   },
   async scheduled(_ev, env) {
     await A.cleanup(env);
+    // Заявките се пазят 12 месеца (както е написано в Политиката за поверителност)
+    await env.DB.prepare("DELETE FROM requests WHERE created_at < datetime('now', '-12 months')").run();
   },
 };

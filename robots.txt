@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adelina-demo.pages.dev/sitemap.xml
+Sitemap: https://adelina-demo.velkow.workers.dev/sitemap.xml

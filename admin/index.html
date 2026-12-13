@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Панел за статии | Аделина Станева</title>
+<title>Панел | Аделина Станева</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
@@ -60,12 +60,31 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 .sw{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
 .bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1px solid var(--line);margin-top:24px}
 .thumb{max-width:220px;border-radius:10px;display:block;margin:8px 0}
-@media(max-width:640px){#who{display:none}header b{font-size:16px;white-space:nowrap}header .wrap{gap:8px}}
+
+.hnav{display:flex;gap:4px;margin-left:10px}
+.hnav button{white-space:nowrap;border:0;background:transparent;padding:8px 10px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--soft)}
+.hnav button.on{background:var(--rose);color:var(--ink)}
+.cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--plum);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.rq{border-top:1px solid var(--line);padding:16px 4px}
+.rq:first-child{border-top:0}
+.rq.new{box-shadow:inset 4px 0 var(--gold);padding-left:16px}
+.rq .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rq .h b{font-size:17px}
+.rq .h time{color:var(--soft);font-size:13px}
+.rq dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0;font-size:15px}
+.rq dt{color:var(--soft)}
+.rq dd{margin:0;word-break:break-word}
+.rq .m{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0 10px;font-size:15px}
+.rq .a{display:flex;gap:8px;flex-wrap:wrap}
+.filt{display:flex;gap:6px}
+@media(max-width:640px){header b,header .logo{display:none}.hnav{margin-left:0}#who{display:none}header b{font-size:16px;white-space:nowrap}header .wrap{gap:8px}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="logo">Ψ</span><b>Панел за статии</b><span class="sp"></span>
+<header><div class="wrap"><span class="logo">Ψ</span><b>Панел</b>
+  <nav class="hnav" id="hnav" hidden><button type="button" data-go="req">Заявки<span class="cnt" id="newCnt" hidden></span></button><button type="button" data-go="list">Статии</button></nav>
+  <span class="sp"></span>
   <span id="who" class="hint" style="margin:0"></span>
   <button class="btn o s" id="btnPw" hidden>Парола</button>
   <button class="btn o s" id="btnOut" hidden>Изход</button></div></header>
@@ -83,6 +102,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
     <button class="btn" style="margin-top:18px;width:100%;justify-content:center">Влез</button>
     <div id="lMsg"></div>
   </form>
+</section>
+
+<!-- ЗАЯВКИ -->
+<section id="vReq" hidden>
+  <div class="row"><h1 style="flex:1">Заявки</h1>
+    <div class="tabs filt" style="margin:0"><button type="button" class="on" data-f="all">Всички</button><button type="button" data-f="new">Нови</button><button type="button" data-f="done">Обработени</button></div></div>
+  <p class="hint">Заявките се изтриват автоматично 12 месеца след изпращането им.</p>
+  <div class="card" style="margin-top:14px" id="reqList"></div>
 </section>
 
 <!-- СПИСЪК -->
@@ -179,10 +206,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 <script>
 const API = location.pathname.replace(/\/+$/, '').replace(/\/[^/]*\.html$/, '') + '/api';
 const $ = s => document.querySelector(s);
-const views = ['vLogin', 'vList', 'vEdit', 'vPw'];
+const views = ['vLogin', 'vReq', 'vList', 'vEdit', 'vPw'];
 let me = null, cur = null, dirty = false, fileTarget = null;
 
-function show(v) { views.forEach(x => $('#' + x).hidden = x !== v); scrollTo(0, 0); }
+function show(v) {
+  views.forEach(x => $('#' + x).hidden = x !== v); scrollTo(0, 0);
+  document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('on', (b.dataset.go === 'req' && v === 'vReq') || (b.dataset.go === 'list' && (v === 'vList' || v === 'vEdit'))));
+}
 function msg(el, text, ok) { $(el).innerHTML = text ? `<p class="msg ${ok ? 'k' : 'e'}"></p>` : ''; if (text) $(el).firstChild.textContent = text; }
 async function call(path, opts = {}) {
   const r = await fetch(API + path, { credentials: 'same-origin', ...opts,
@@ -213,7 +243,7 @@ function openPw() {
   msg('#pwMsg'); show('vPw'); (forced ? $('#nPw') : $('#cPw')).focus();
 }
 $('#btnPw').onclick = openPw;
-$('#pwBack').onclick = () => loadList();
+$('#pwBack').onclick = () => loadReqs();
 $('#fSetPw').onsubmit = async e => {
   e.preventDefault();
   if ($('#nPw').value !== $('#nPw2').value) return msg('#pwMsg', 'Новите пароли не съвпадат.');
@@ -343,14 +373,60 @@ $('#file').onchange = async () => {
 };
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
+/* ---- заявки ---- */
+let reqs = [], reqFilter = 'all';
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = iso => new Intl.DateTimeFormat('bg-BG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Sofia' }).format(new Date(iso.replace(' ', 'T') + 'Z'));
+function updateCount() { const n = reqs.filter(r => r.status === 'new').length; $('#newCnt').hidden = !n; $('#newCnt').textContent = n; }
+function drawReqs() {
+  const box = $('#reqList');
+  const list = reqs.filter(r => reqFilter === 'all' || r.status === reqFilter);
+  if (!list.length) { box.innerHTML = '<p class="hint" style="margin:0">Няма заявки.</p>'; return; }
+  box.innerHTML = list.map(r => `<div class="rq ${r.status === 'new' ? 'new' : ''}" data-id="${r.id}">
+    <div class="h"><b>${esc(r.name)}</b>${r.status === 'new' ? '<span class="tag">Нова</span>' : ''}<time>${esc(when(r.created_at))}</time></div>
+    <dl><dt>Телефон</dt><dd><a href="tel:${esc(r.phone.replace(/[^+\d]/g, ''))}">${esc(r.phone)}</a></dd>
+    ${r.email ? `<dt>Имейл</dt><dd><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd>` : ''}
+    <dt>Вид среща</dt><dd>${esc(r.format || '—')}</dd>
+    <dt>Удобно време</dt><dd>${esc(r.preferred || 'не е посочено')}</dd></dl>
+    ${r.message ? `<div class="m">${esc(r.message)}</div>` : ''}
+    <div class="a"><button class="btn s" data-act="toggle">${r.status === 'new' ? 'Отбележи като обработена' : 'Върни като нова'}</button><button class="btn d s" data-act="del">Изтрий</button></div>
+  </div>`).join('');
+}
+async function loadReqs() {
+  if (dirty && !confirm('Има незапазени промени. Да се откажа ли от тях?')) return;
+  dirty = false; show('vReq');
+  $('#reqList').innerHTML = '<p class="hint" style="margin:0">Зареждане…</p>';
+  try { reqs = await call('/requests'); updateCount(); drawReqs(); }
+  catch (err) { $('#reqList').innerHTML = ''; msg('#reqList', err.message); }
+}
+$('#reqList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = Number(b.closest('.rq').dataset.id); const r = reqs.find(x => x.id === id);
+  try {
+    if (b.dataset.act === 'del') {
+      if (!confirm('Да изтрия ли заявката на ' + r.name + ' завинаги?')) return;
+      await call('/requests/' + id, { method: 'DELETE' }); reqs = reqs.filter(x => x.id !== id);
+    } else {
+      const st = r.status === 'new' ? 'done' : 'new';
+      await call('/requests/' + id, { method: 'PUT', body: { status: st } }); r.status = st;
+    }
+    updateCount(); drawReqs();
+  } catch (err) { alert(err.message); }
+});
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+  reqFilter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); drawReqs();
+});
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => b.dataset.go === 'req' ? loadReqs() : loadList());
+
 /* старт */
 async function start() {
   try { me = await call('/me'); } catch { me = null; }
-  $('#btnOut').hidden = $('#btnPw').hidden = !me;
+  $('#btnOut').hidden = $('#btnPw').hidden = $('#hnav').hidden = !me;
   $('#who').textContent = me ? me.username : '';
   if (!me) { show('vLogin'); return; }
   $('#btnPw').hidden = !me || me.mustChange;
-  if (me.mustChange) openPw(); else loadList();
+  $('#hnav').hidden = !me || me.mustChange;
+  if (me.mustChange) openPw(); else loadReqs();
 }
 start();
 </script>

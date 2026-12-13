@@ -241,42 +241,70 @@
       });
     });
 
-    f.addEventListener('submit', (e) => {
+    const fe = document.getElementById('fe');
+    const fc = document.getElementById('fc');
+    const fs = document.getElementById('fs');
+    if (fc) fc.addEventListener('change', () => fc.closest('label').removeAttribute('aria-invalid'));
+
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (hp && hp.value.trim()) return; /* honeypot защита срещу ботове */
       const n = fn.value.trim();
       const p = fp.value.trim();
+      const em = fe ? fe.value.trim() : '';
       const badName = !n;
       const badPhone = p.replace(/\D/g, '').length < 9;
+      const badEmail = em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+      const badConsent = fc && !fc.checked;
 
       fn.setAttribute('aria-invalid', badName ? 'true' : 'false');
       fp.setAttribute('aria-invalid', badPhone ? 'true' : 'false');
+      if (fe) fe.setAttribute('aria-invalid', badEmail ? 'true' : 'false');
+      if (fc) fc.closest('label').setAttribute('aria-invalid', badConsent ? 'true' : 'false');
 
-      if (badName || badPhone) {
+      const errs = [];
+      if (badName) errs.push('вашето име');
+      if (badPhone) errs.push('валиден телефон (поне 9 цифри)');
+      if (badEmail) errs.push('валиден имейл или оставете полето празно');
+      if (errs.length || badConsent) {
         ok.style.display = 'block';
-        ok.textContent = badName && badPhone
-          ? 'Моля, попълнете име и валиден телефон.'
-          : badName
-            ? 'Моля, попълнете вашето име.'
-            : 'Моля, въведете валиден телефонен номер (поне 9 цифри).';
-        (badName ? fn : fp).focus();
+        ok.textContent = errs.length ? 'Моля, попълнете ' + errs.join(', ') + '.' : 'Моля, отбележете съгласието за обработка на данните.';
+        (badName ? fn : badPhone ? fp : badEmail ? fe : fc).focus();
         return;
       }
 
       ok.style.display = 'none';
-      fn.removeAttribute('aria-invalid');
-      fp.removeAttribute('aria-invalid');
       const fmtVal = f.querySelector('input[name=fmt]:checked').value;
       const pr = sd ? `${DN[sd.getDay()]}, ${sd.getDate()} ${MN[sd.getMonth()]}${sh != null ? ' около ' + sh + ':00' : ''}` : '';
-      done.innerHTML = `<div class="ck">✓</div><h3>Благодаря, ${esc(n)}!</h3><p>Получих заявката ви (${fmtVal.toLowerCase()})${pr ? ' с удобно време <b>' + pr + '</b>' : ''}.</p><p>Ще ви се обадя на ${esc(p)}. Датата и часът на посещението ще уточним в разговора.</p><p class="demo">Демо: в готовия сайт заявката ще пристига директно при Аделина.</p><button type="button" id="again">Нова заявка</button>`;
-      f.hidden = true;
-      done.hidden = false;
-      f.reset();
-      sd = null;
-      sh = null;
-      days.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      if (bkm) bkm.textContent = '';
-      drawSlots();
+      fs.disabled = true;
+      const label = fs.textContent;
+      fs.textContent = 'Изпращане…';
+      try {
+        const r = await fetch('/api/zayavka', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ name: n, phone: p, email: em, format: fmtVal, preferred: pr, message: fm ? fm.value.trim() : '', consent: true, website: hp ? hp.value : '' }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'send_failed');
+        done.innerHTML = `<div class="ck">✓</div><h3>Благодаря, ${esc(n)}!</h3><p>Заявката ви (${fmtVal.toLowerCase()})${pr ? ' с удобно време <b>' + esc(pr) + '</b>' : ''} е изпратена.</p><p>Ще ви се обадя на ${esc(p)}. Датата и часът на посещението ще уточним в разговора.</p><button type="button" id="again">Нова заявка</button>`;
+        f.hidden = true;
+        done.hidden = false;
+        f.reset();
+        sd = null;
+        sh = null;
+        days.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        if (bkm) bkm.textContent = '';
+        drawSlots();
+      } catch (err) {
+        ok.style.display = 'block';
+        ok.textContent = (err && err.message && err.message !== 'send_failed' && !/fetch/i.test(err.message))
+          ? err.message
+          : 'Заявката не можа да бъде изпратена. Моля, опитайте отново или се обадете на 088 507 0842.';
+      } finally {
+        fs.disabled = false;
+        fs.textContent = label;
+      }
     });
     done.addEventListener('click', (e) => {
       if (e.target.id === 'again') {
@@ -301,4 +329,66 @@
   } else {
     targets.forEach((el) => el.classList.add('in'));
   }
+
+  /* 8. Бисквитки и Google Analytics – GA се зарежда САМО след „Приемам“.
+     Впишете ID-то на GA4 (G-XXXXXXX). Докато е празно, няма анализ и няма банер. */
+  const GA_ID = '';
+  const CK = 'cookie-consent';
+  const YEAR = 365 * 24 * 3600 * 1000;
+  const readConsent = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(CK) || 'null');
+      return v && Date.now() - v.t < YEAR ? v.a : null;   // изборът важи 12 месеца
+    } catch (e) { return null; }
+  };
+  const saveConsent = (a) => { try { localStorage.setItem(CK, JSON.stringify({ a, t: Date.now() })); } catch (e) {} };
+  let gaLoaded = false;
+  const loadGA = () => {
+    if (!GA_ID || gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(sc);
+  };
+  const clearGA = () => {
+    const host = location.hostname.split('.').slice(-2).join('.');
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      [location.hostname, '.' + location.hostname, '.' + host].forEach((d) => {
+        document.cookie = `${n}=; Max-Age=0; path=/; domain=${d}`;
+      });
+      document.cookie = `${n}=; Max-Age=0; path=/`;
+    });
+  };
+  const showBanner = () => {
+    if (document.querySelector('.cc')) return;
+    const b = document.createElement('div');
+    b.className = 'cc';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Бисквитки');
+    b.innerHTML = '<p>Сайтът използва задължителни бисквитки, за да работи. С ваше съгласие ползваме и Google Analytics, за да разберем как се използва сайтът. <a href="/biskvitki/">Повече за бисквитките</a></p><div class="cc-b"><button type="button" class="n">Отказвам</button><button type="button" class="y">Приемам</button></div>';
+    b.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const yes = btn.classList.contains('y');
+      saveConsent(yes);
+      b.remove();
+      if (yes) loadGA(); else if (gaLoaded) { clearGA(); location.reload(); } else clearGA();
+    });
+    document.body.appendChild(b);
+  };
+  if (GA_ID) {
+    const c = readConsent();
+    if (c === true) loadGA();
+    else if (c === null) showBanner();
+  }
+  document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
+    if (!GA_ID) { btn.hidden = true; return; }
+    btn.addEventListener('click', showBanner);
+  });
 }
