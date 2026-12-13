@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3d2740">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Инструменти за лично благополучие | Аделина – демо</title>
+  <meta name="description" content="Демо инструменти за лично наблюдение и кратка пауза: дневник на настроението и упражнение за спокойно дишане.">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .tools-page{min-height:100vh;padding:48px 0 88px;background:var(--bg,#f7f2eb)}
+    .tools-wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    .tools-intro{max-width:720px;margin:0 auto 34px;text-align:center}
+    .tools-intro h1{font-family:Literata,Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:10px 0 14px;color:var(--ink,#302433)}
+    .tools-intro p{line-height:1.7;color:var(--muted,#6e626d)}
+    .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+    .tool-card{background:var(--card,#fff);border:1px solid rgba(61,39,64,.12);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 40px rgba(48,36,51,.06)}
+    .tool-card h2{font-family:Literata,Georgia,serif;font-size:1.65rem;margin:0 0 8px;color:var(--ink,#302433)}
+    .tool-card>p{color:var(--muted,#6e626d);line-height:1.6}
+    .mood-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 16px}
+    .mood{border:1px solid rgba(61,39,64,.18);background:transparent;border-radius:14px;padding:12px 4px;cursor:pointer;color:inherit;min-height:78px}
+    .mood span{display:block;font-size:1.65rem;margin-bottom:5px}.mood small{font-size:.75rem}
+    .mood[aria-pressed=true]{border:2px solid #9a6c8c;background:rgba(154,108,140,.12)}
+    .tool-label{display:block;font-weight:650;margin:16px 0 7px}
+    .tool-input{width:100%;border:1px solid rgba(61,39,64,.24);border-radius:12px;padding:12px 14px;background:transparent;color:inherit;font:inherit;min-height:48px}
+    .tool-btn{border:0;border-radius:999px;background:#563a59;color:white;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer;margin:14px 8px 0 0}
+    .tool-btn.secondary{background:transparent;color:inherit;border:1px solid rgba(61,39,64,.25)}
+    .tool-status{min-height:26px;margin-top:12px;color:var(--muted,#6e626d);font-size:.92rem}
+    .entries{margin-top:22px;border-top:1px solid rgba(61,39,64,.13);padding-top:16px}
+    .entry{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(61,39,64,.08);font-size:.9rem}
+    .entry span:last-child{color:var(--muted,#6e626d);text-align:right}
+    .breath-area{display:grid;place-items:center;min-height:255px;text-align:center}
+    .breath-orb{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c9b8,#9a6c8c);box-shadow:0 12px 38px rgba(86,58,89,.2);transform:scale(1);transition:transform 4s ease-in-out}
+    .breath-orb.expand{transform:scale(1.45);transition-duration:4s}
+    .breath-caption{font-weight:650;margin-top:36px}
+    .privacy-note{font-size:.85rem;line-height:1.6;color:var(--muted,#6e626d);margin-top:18px}
+    .back-link{display:inline-block;margin-bottom:20px;color:inherit}
+    @media(max-width:760px){.tools-grid{grid-template-columns:1fr}.tools-page{padding-top:28px}.mood-options{gap:5px}.mood{min-height:72px}}
+    @media(prefers-reduced-motion:reduce){.breath-orb{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="tools-page">
+    <div class="tools-wrap">
+      <a class="back-link" href="/">← Към началната страница</a>
+      <header class="tools-intro">
+        <p class="role">ЛИЧНО ПРОСТРАНСТВО · ДЕМО</p>
+        <h1>Малка пауза за себе си</h1>
+        <p>Два прости инструмента за лично наблюдение и кратко отпускане. Те не поставят диагнози и не заместват разговор със специалист.</p>
+      </header>
+      <div class="tools-grid">
+        <section class="tool-card" aria-labelledby="mood-title">
+          <h2 id="mood-title">Дневник на настроението</h2>
+          <p>Отбележете как се чувствате днес. Няма правилен или грешен отговор.</p>
+          <div class="mood-options" role="group" aria-label="Изберете настроение">
+            <button class="mood" type="button" data-mood="1" aria-pressed="false"><span>😞</span><small>Трудно</small></button>
+            <button class="mood" type="button" data-mood="2" aria-pressed="false"><span>😕</span><small>Не много добре</small></button>
+            <button class="mood" type="button" data-mood="3" aria-pressed="false"><span>😐</span><small>Неутрално</small></button>
+            <button class="mood" type="button" data-mood="4" aria-pressed="false"><span>🙂</span><small>Добре</small></button>
+            <button class="mood" type="button" data-mood="5" aria-pressed="false"><span>😊</span><small>Чудесно</small></button>
+          </div>
+          <label class="tool-label" for="mood-note">Какво може да е повлияло?</label>
+          <textarea class="tool-input" id="mood-note" rows="3" maxlength="500" placeholder="По желание – няколко думи за деня…"></textarea>
+          <button class="tool-btn" id="save-mood" type="button">Запази записа</button>
+          <p class="tool-status" id="mood-status" role="status" aria-live="polite"></p>
+          <div class="entries">
+            <strong>Последни записи</strong>
+            <div id="mood-entries"><p class="privacy-note">Все още няма записи.</p></div>
+            <button class="tool-btn secondary" id="export-moods" type="button">Изтегли моите записи</button>
+            <button class="tool-btn secondary" id="clear-moods" type="button">Изтрий всички записи</button>
+          </div>
+          <p class="privacy-note">Поверителност: записите се съхраняват само в локалното хранилище на този браузър. Не се изпращат към сървър. При изчистване на данните на браузъра може да бъдат загубени. Не въвеждайте имена или друга чувствителна информация.</p>
+        </section>
+        <section class="tool-card" aria-labelledby="breath-title">
+          <h2 id="breath-title">Кратка дихателна пауза</h2>
+          <p>Следвайте удобен за вас ритъм. Ако се почувствате замаяни или некомфортно, прекратете упражнението и дишайте естествено.</p>
+          <div class="breath-area">
+            <div>
+              <div class="breath-orb" id="breath-orb" aria-hidden="true"></div>
+              <p class="breath-caption" id="breath-caption" aria-live="polite">Готови ли сте?</p>
+              <p class="tool-status" id="breath-count">Натиснете „Започни“ за кратка сесия.</p>
+            </div>
+          </div>
+          <button class="tool-btn" id="breath-start" type="button">Започни</button>
+          <button class="tool-btn secondary" id="breath-stop" type="button" disabled>Спри</button>
+          <p class="privacy-note">Това е общо упражнение за пауза, а не медицинска препоръка. Изберете естествено и ненасилено дишане.</p>
+        </section>
+      </div>
+      <p class="privacy-note" style="text-align:center;margin:28px auto 0;max-width:760px">Тази страница е демонстрационна функционалност. Не е кризисна услуга и не се наблюдава от специалист. При непосредствена опасност потърсете местна спешна помощ.</p>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const KEY = 'adelina-mood-journal-v1';
+      const labels = {1:'Трудно',2:'Не много добре',3:'Неутрално',4:'Добре',5:'Чудесно'};
+      const emojis = {1:'😞',2:'😕',3:'😐',4:'🙂',5:'😊'};
+      let selected = 0;
+      const status = document.getElementById('mood-status');
+      const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+      const write = (items) => { try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch { return false; } };
+      const render = () => {
+        const items = read().slice(-7).reverse();
+        const host = document.getElementById('mood-entries');
+        if (!items.length) { host.innerHTML = '<p class="privacy-note">Все още няма записи.</p>'; return; }
+        host.replaceChildren(...items.map(item => {
+          const row = document.createElement('div'); row.className='entry';
+          const a = document.createElement('span'); a.textContent = emojis[item.mood] + ' ' + labels[item.mood];
+          const b = document.createElement('span'); b.textContent = new Date(item.date).toLocaleString('bg-BG',{dateStyle:'medium',timeStyle:'short'});
+          row.append(a,b); return row;
+        }));
+      };
+      document.querySelectorAll('[data-mood]').forEach(btn => btn.addEventListener('click', () => {
+        selected = Number(btn.dataset.mood);
+        document.querySelectorAll('[data-mood]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        status.textContent = 'Избрано настроение: ' + labels[selected] + '.';
+      }));
+      document.getElementById('save-mood').addEventListener('click', () => {
+        if (!selected) { status.textContent = 'Първо изберете настроение.'; return; }
+        const items = read(); items.push({mood:selected,note:document.getElementById('mood-note').value.trim(),date:new Date().toISOString()});
+        status.textContent = write(items) ? 'Записът е запазен само в този браузър.' : 'Не успяхме да запазим записа. Проверете настройките на браузъра.';
+        if (status.textContent.startsWith('Записът')) { selected=0; document.getElementById('mood-note').value=''; document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed','false')); }
+        render();
+      });
+      document.getElementById('export-moods').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(read(),null,2)],{type:'application/json'});
+        const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='mood-journal.json'; a.click(); URL.revokeObjectURL(url);
+      });
+      document.getElementById('clear-moods').addEventListener('click', () => {
+        if (!confirm('Да изтрием ли всички локално запазени записи?')) return;
+        localStorage.removeItem(KEY); render(); status.textContent='Всички записи са изтрити.';
+      });
+      render();
+
+      const orb=document.getElementById('breath-orb'), caption=document.getElementById('breath-caption'), count=document.getElementById('breath-count');
+      const start=document.getElementById('breath-start'), stop=document.getElementById('breath-stop');
+      let timer=null, phase=0, remaining=0, running=false;
+      const phases=[{name:'Вдишайте спокойно',seconds:4,expand:true},{name:'Издишайте бавно',seconds:6,expand:false}];
+      const showPhase=()=>{const p=phases[phase];remaining=p.seconds;caption.textContent=p.name;count.textContent=remaining+' сек.';orb.classList.toggle('expand',p.expand);};
+      const end=()=>{clearInterval(timer);timer=null;running=false;orb.classList.remove('expand');caption.textContent='Готови ли сте?';count.textContent='Можете да започнете отново, когато пожелаете.';start.disabled=false;stop.disabled=true;start.textContent='Започни отново';};
+      start.addEventListener('click',()=>{if(running)return;running=true;phase=0;start.disabled=true;stop.disabled=false;showPhase();timer=setInterval(()=>{remaining--;count.textContent=remaining+' сек.';if(remaining<=0){phase=(phase+1)%phases.length;showPhase();}},1000);});
+      stop.addEventListener('click',end);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)end();});
+    })();
+  </script>
+</body>
+</html>
