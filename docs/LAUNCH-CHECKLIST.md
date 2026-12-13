@@ -25,6 +25,7 @@ The current site remains a demo and must stay marked `noindex` until the launch 
 - Publish a privacy notice explaining the controller, data collected, purposes, legal basis, recipients/processors, retention, and contact/rights process. Have the responsible business owner review it.
 - Add cookie consent only if non-essential cookies/trackers are introduced.
 - Verify mobile layout, keyboard navigation, contrast, screen-reader labels, and reduced-motion behavior.
+- Add sitemap.xml and robots.txt for the production domain after launch approval.
 - Validate all internal/external links, phone/email links, and booking flow.
 - Validate structured data only against confirmed facts. Do not add review markup or aggregate ratings unless compliant with current Google structured-data policies and applicable platform terms.
 - Test the wellbeing tools in real browsers and verify local-only storage behavior; mood-journal entries must not be transmitted without a reviewed privacy/security design.
