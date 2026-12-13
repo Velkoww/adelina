@@ -6,46 +6,373 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Панел за статии | Аделина Станева</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>
-  .acc{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;gap:8px;font:600 13px system-ui,sans-serif}
-  .acc a{background:#3d2740;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .acc a:hover{background:#563a59}
+:root{--bg:#f6f2ec;--card:#fffdf9;--ink:#2a1c2d;--soft:#6e6270;--line:#e6ddd2;--plum:#3d2740;--gold:#c99a4a;--rose:#efe1dc;--err:#a3342f;--ok:#3f6b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+a{color:var(--plum)}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--gold);display:grid;place-items:center;font:700 20px Literata,serif;color:var(--ink)}
+header b{font-family:Literata,serif;font-size:18px}
+header .sp{flex:1}
+.btn{border:1px solid var(--plum);background:var(--plum);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.o{background:transparent;color:var(--plum)}
+.btn.s{padding:7px 12px;font-size:14px}
+.btn.d{background:transparent;border-color:var(--err);color:var(--err)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+main{padding:26px 0 80px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=password],input[type=date],textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:80px}
+textarea.body{min-height:420px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.msg{margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:14px}
+.msg.e{background:#f7e3e1;color:var(--err)}.msg.k{background:#e3efe6;color:var(--ok)}
+.login{max-width:420px;margin:8vh auto 0}
+.tabs{display:flex;gap:6px;margin:18px 0 4px;background:var(--rose);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.list{list-style:none;margin:18px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:14px 4px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .t{flex:1;min-width:0}
+.list .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .t span{font-size:13px;color:var(--soft)}
+.tag{font-size:12px;font-weight:700;background:var(--rose);border-radius:6px;padding:2px 8px;margin-left:6px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.tools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:14px}
+.prev{border:1px dashed var(--line);border-radius:12px;padding:6px 18px;background:#fff;min-height:200px}
+.prev h2{font-size:22px;margin:22px 0 8px}.prev img{max-width:100%;border-radius:10px}
+.prev .toc{background:var(--bg);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:14px}
+.colors{display:flex;gap:10px}
+.colors label{margin:0;display:flex;align-items:center;gap:6px;font-weight:500;cursor:pointer}
+.sw{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1px solid var(--line);margin-top:24px}
+.thumb{max-width:220px;border-radius:10px;display:block;margin:8px 0}
+@media(max-width:640px){#who{display:none}header b{font-size:16px;white-space:nowrap}header .wrap{gap:8px}}
+[hidden]{display:none!important}
 </style>
-<script>
-  // Тази страница се отваря само след вход (проверява се на сървъра). Самият достъп до GitHub
-  // минава през сървърния посредник, затова на панела се подава служебен потребител без истински ключ.
-  window.CMS_MANUAL_INIT = true;
-  var PANEL = location.pathname.replace(/\/(index\.html)?$/, '');
-  localStorage.setItem('decap-cms-user', JSON.stringify({ backendName: 'github', token: 'session', name: 'Аделина Станева', login: 'adelina' }));
-</script>
 </head>
 <body>
-<div class="acc"><a id="pw" href="#">Смяна на парола</a><a id="out" href="#">Изход</a></div>
-<script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
-<script>
-  document.getElementById('pw').href = PANEL + '/parola';
-  document.getElementById('out').href = PANEL + '/api/logout';
-  CMS.init({ config: { backend: { api_root: location.origin + PANEL + '/api/github' } } });
-  // Ако се натисне „Изход“ от менюто на самия панел – излизаме и от сесията
-  setInterval(function () { if (!localStorage.getItem('decap-cms-user')) location.href = PANEL + '/api/logout'; }, 800);
+<header><div class="wrap"><span class="logo">Ψ</span><b>Панел за статии</b><span class="sp"></span>
+  <span id="who" class="hint" style="margin:0"></span>
+  <button class="btn o s" id="btnPw" hidden>Парола</button>
+  <button class="btn o s" id="btnOut" hidden>Изход</button></div></header>
 
-  CMS.registerPreviewStyle('/assets/fonts.css');
-  CMS.registerPreviewStyle('/assets/site.css');
-  CMS.registerPreviewStyle('/assets/statii.css');
-  CMS.registerPreviewStyle('.page-head{padding:40px 24px 30px!important}.art-body{padding:24px!important}', { raw: true });
-  // Прегледът вдясно показва статията така, както ще изглежда в сайта
-  CMS.registerPreviewTemplate('statii', createClass({
-    render: function () {
-      var e = this.props.entry, d = function (k) { return e.getIn(['data', k]); };
-      var img = d('image') ? this.props.getAsset(d('image')) : null;
-      return h('article', {},
-        h('section', { className: 'page-head art-head' }, h('div', { className: 'wrap' },
-          h('h1', {}, d('title') || 'Заглавие'),
-          d('lead') ? h('p', { className: 'lead' }, d('lead')) : null)),
-        img ? h('div', { className: 'art-cover' }, h('div', { className: 'wrap' }, h('img', { src: img.toString(), alt: '' }))) : null,
-        h('div', { className: 'art-body' }, h('div', { className: 'wrap' }, this.props.widgetFor('body'))));
+<main class="wrap">
+
+<!-- ВХОД -->
+<section id="vLogin" hidden>
+  <div class="card login">
+    <h1>Вход</h1>
+    <label for="lEmail">Имейл</label>
+    <input type="email" id="lEmail" autocomplete="username" required>
+    <div class="tabs" role="tablist"><button type="button" class="on" data-m="pw">С парола</button><button type="button" data-m="code">С код по имейл</button></div>
+    <form id="fPw">
+      <label for="lPw">Парола</label>
+      <input type="password" id="lPw" autocomplete="current-password">
+      <button class="btn" style="margin-top:16px;width:100%;justify-content:center">Влез</button>
+      <p class="hint">Нямате парола? Изберете „С код по имейл“ – после можете да си зададете парола.</p>
+    </form>
+    <form id="fCode" hidden>
+      <div id="codeStep1"><button class="btn" style="margin-top:16px;width:100%;justify-content:center">Изпрати код</button></div>
+      <div id="codeStep2" hidden>
+        <label for="lCode">Код от имейла</label>
+        <input type="text" id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+        <button class="btn" style="margin-top:16px;width:100%;justify-content:center">Влез</button>
+        <p class="hint">Кодът е валиден 10 минути. Проверете и папка „Спам“.</p>
+      </div>
+    </form>
+    <div id="lMsg"></div>
+  </div>
+</section>
+
+<!-- СПИСЪК -->
+<section id="vList" hidden>
+  <div class="row"><h1 style="flex:1">Статии</h1><button class="btn" id="btnNew">+ Нова статия</button></div>
+  <div class="card" style="margin-top:18px"><ul class="list" id="list"></ul></div>
+</section>
+
+<!-- РЕДАКТОР -->
+<section id="vEdit" hidden>
+  <div class="row"><button class="btn o s" id="btnBack">← Всички статии</button><span class="sp" style="flex:1"></span><a id="viewLink" class="btn o s" target="_blank" hidden>Виж в сайта ↗</a></div>
+  <form id="fEdit" class="card" style="margin-top:14px">
+    <label for="eTitle">Заглавие</label>
+    <input type="text" id="eTitle" required maxlength="160">
+    <div class="grid2">
+      <div><label for="eDate">Дата на публикуване</label><input type="date" id="eDate"></div>
+      <div><label for="eSlug">Адрес <small>(по желание)</small></label><input type="text" id="eSlug" placeholder="прави се от заглавието">
+        <p class="hint" id="slugHint"></p></div>
+    </div>
+    <label for="eExcerpt">Кратко описание за картичката</label>
+    <textarea id="eExcerpt" rows="2" maxlength="300"></textarea>
+    <label for="eLead">Въвеждащ текст <small>(под заглавието на статията)</small></label>
+    <textarea id="eLead" rows="3" maxlength="600"></textarea>
+
+    <label>Текст на статията</label>
+    <div class="tabs" style="margin:0 0 8px;max-width:280px"><button type="button" class="on" data-v="write">Писане</button><button type="button" data-v="prev">Преглед</button></div>
+    <div id="writeBox">
+      <div class="tools">
+        <button type="button" data-ins="## " title="Подзаглавие">Подзаглавие</button>
+        <button type="button" data-wrap="**" title="Удебелен"><b>Б</b></button>
+        <button type="button" data-wrap="*" title="Курсив"><i>К</i></button>
+        <button type="button" data-ins="- " title="Списък">• Списък</button>
+        <button type="button" data-ins="> " title="Цитат">„ Цитат</button>
+        <button type="button" id="tLink">Връзка</button>
+        <button type="button" id="tImg">Снимка</button>
+      </div>
+      <textarea id="eBody" class="body" required></textarea>
+      <p class="hint">Нов абзац = празен ред. „## “ в началото на ред прави подзаглавие (те стават и съдържание на статията).</p>
+    </div>
+    <div id="prevBox" class="prev" hidden></div>
+
+    <details style="margin-top:20px">
+      <summary style="cursor:pointer;font-weight:600">Още настройки</summary>
+      <label>Цвят на картичката</label>
+      <div class="colors">
+        <label><input type="radio" name="color" value="roza"><span class="sw" style="background:#e4c6bf"></span>Роза</label>
+        <label><input type="radio" name="color" value="slivova"><span class="sw" style="background:#563a59"></span>Слива</label>
+        <label><input type="radio" name="color" value="zlatna"><span class="sw" style="background:#c99a4a"></span>Злато</label>
+        <label><input type="radio" name="color" value="tamna"><span class="sw" style="background:#3d2740"></span>Тъмна</label>
+      </div>
+      <label>Снимка за корица <small>(по желание – иначе се ползва цветът)</small></label>
+      <img id="coverImg" class="thumb" alt="" hidden>
+      <div class="row"><button type="button" class="btn o s" id="btnCover">Качи снимка</button><button type="button" class="btn d s" id="btnCoverDel" hidden>Махни</button></div>
+      <label for="eImgAlt">Описание на снимката <small>(за незрящи и Google)</small></label>
+      <input type="text" id="eImgAlt" maxlength="200">
+      <label for="eSeo">Заглавие за Google <small>(ако е различно)</small></label>
+      <input type="text" id="eSeo" maxlength="70">
+      <label for="eDesc">Описание за Google <small>(до ~160 знака)</small></label>
+      <textarea id="eDesc" rows="2" maxlength="300"></textarea>
+      <label for="eTema">Тема за формата за записване <small>(попълва се в заявката от бутона под статията)</small></label>
+      <input type="text" id="eTema" maxlength="100">
+    </details>
+
+    <div class="bar row">
+      <label style="margin:0;display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="eDraft"> Чернова (не се показва в сайта)</label>
+      <span style="flex:1"></span>
+      <button type="button" class="btn d s" id="btnDel" hidden>Изтрий</button>
+      <button class="btn" id="btnSave">Публикувай</button>
+    </div>
+    <div id="eMsg"></div>
+  </form>
+</section>
+
+<!-- ПАРОЛА -->
+<section id="vPw" hidden>
+  <div class="card login" style="margin-top:4vh">
+    <h1>Парола</h1>
+    <p class="hint" id="pwInfo"></p>
+    <form id="fSetPw">
+      <label for="nPw">Нова парола <small>(поне 10 знака)</small></label>
+      <input type="password" id="nPw" autocomplete="new-password" minlength="10" required>
+      <label for="nPw2">Повторете паролата</label>
+      <input type="password" id="nPw2" autocomplete="new-password" minlength="10" required>
+      <div class="row" style="margin-top:16px"><button class="btn">Запази</button><button type="button" class="btn o" id="pwBack">Назад</button></div>
+    </form>
+    <div id="pwMsg"></div>
+  </div>
+</section>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+</main>
+
+<script>
+const API = location.pathname.replace(/\/+$/, '').replace(/\/[^/]*\.html$/, '') + '/api';
+const $ = s => document.querySelector(s);
+const views = ['vLogin', 'vList', 'vEdit', 'vPw'];
+let me = null, cur = null, dirty = false, fileTarget = null;
+
+function show(v) { views.forEach(x => $('#' + x).hidden = x !== v); scrollTo(0, 0); }
+function msg(el, text, ok) { $(el).innerHTML = text ? `<p class="msg ${ok ? 'k' : 'e'}"></p>` : ''; if (text) $(el).firstChild.textContent = text; }
+async function call(path, opts = {}) {
+  const r = await fetch(API + path, { credentials: 'same-origin', ...opts,
+    headers: opts.raw ? opts.headers : { 'content-type': 'application/json', ...(opts.headers || {}) },
+    body: opts.raw ? opts.body : opts.body && JSON.stringify(opts.body) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && me && !path.startsWith('/login')) { me = null; start(); }
+  if (!r.ok) throw new Error(d.error || 'Нещо се обърка. Опитайте отново.');
+  return d;
+}
+const fmt = iso => iso ? iso.split('-').reverse().join('.') : '';
+
+/* ---- вход ---- */
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b));
+  $('#fPw').hidden = b.dataset.m !== 'pw'; $('#fCode').hidden = b.dataset.m !== 'code'; msg('#lMsg');
+});
+$('#fPw').onsubmit = async e => {
+  e.preventDefault(); msg('#lMsg');
+  try { await call('/login/password', { method: 'POST', body: { email: $('#lEmail').value, password: $('#lPw').value } }); $('#lPw').value = ''; start(); }
+  catch (err) { msg('#lMsg', err.message); }
+};
+$('#fCode').onsubmit = async e => {
+  e.preventDefault(); msg('#lMsg');
+  const email = $('#lEmail').value.trim();
+  if (!email) return msg('#lMsg', 'Въведете имейл.');
+  try {
+    if ($('#codeStep2').hidden) {
+      await call('/login/code', { method: 'POST', body: { email } });
+      $('#codeStep1').hidden = true; $('#codeStep2').hidden = false; $('#lCode').focus();
+      msg('#lMsg', 'Ако имейлът има достъп, кодът е изпратен.', true);
+    } else {
+      await call('/login/verify', { method: 'POST', body: { email, code: $('#lCode').value } });
+      $('#lCode').value = ''; $('#codeStep1').hidden = false; $('#codeStep2').hidden = true; start();
     }
-  }));
+  } catch (err) { msg('#lMsg', err.message); }
+};
+$('#btnOut').onclick = async () => { await call('/logout', { method: 'POST' }).catch(() => {}); me = null; start(); };
+
+/* ---- парола ---- */
+function openPw() {
+  $('#pwInfo').textContent = me.hasPassword ? 'Смяната изключва всички други устройства, на които сте влезли.' : 'Задайте парола, за да влизате без код по имейл. Кодът остава като резервен вариант.';
+  msg('#pwMsg'); show('vPw'); $('#nPw').focus();
+}
+$('#btnPw').onclick = openPw;
+$('#pwBack').onclick = () => loadList();
+$('#fSetPw').onsubmit = async e => {
+  e.preventDefault();
+  if ($('#nPw').value !== $('#nPw2').value) return msg('#pwMsg', 'Паролите не съвпадат.');
+  try { await call('/password', { method: 'POST', body: { password: $('#nPw').value } }); me.hasPassword = true; $('#nPw').value = $('#nPw2').value = ''; msg('#pwMsg', 'Паролата е запазена.', true); }
+  catch (err) { msg('#pwMsg', err.message); }
+};
+
+/* ---- списък ---- */
+async function loadList() {
+  if (dirty && !confirm('Има незапазени промени. Да се откажа ли от тях?')) return;
+  dirty = false; show('vList');
+  const ul = $('#list'); ul.innerHTML = '<li class="hint">Зареждане…</li>';
+  try {
+    const items = await call('/articles');
+    ul.innerHTML = items.length ? '' : '<li class="hint">Още няма статии.</li>';
+    for (const a of items) {
+      const li = document.createElement('li');
+      li.innerHTML = '<div class="t"><b></b><span></span></div><button class="btn o s">Редактирай</button>';
+      li.querySelector('b').textContent = a.title;
+      li.querySelector('span').textContent = fmt(a.date);
+      if (a.draft) li.querySelector('span').insertAdjacentHTML('beforeend', '<span class="tag">Чернова</span>');
+      li.querySelector('button').onclick = () => openEdit(a.id);
+      ul.appendChild(li);
+    }
+  } catch (err) { ul.innerHTML = ''; ul.insertAdjacentHTML('beforeend', '<li class="msg e"></li>'); ul.lastChild.textContent = err.message; }
+}
+$('#btnNew').onclick = () => openEdit(null);
+$('#btnBack').onclick = () => loadList();
+
+/* ---- редактор ---- */
+const F = { title: '#eTitle', date: '#eDate', slug: '#eSlug', excerpt: '#eExcerpt', lead: '#eLead', body: '#eBody', image_alt: '#eImgAlt', seo_title: '#eSeo', description: '#eDesc', tema: '#eTema' };
+async function openEdit(id) {
+  msg('#eMsg'); setView('write');
+  cur = id ? await call('/articles/' + id).catch(err => (alert(err.message), null)) : { date: new Date().toISOString().slice(0, 10), color: 'roza', draft: 0 };
+  if (!cur) return;
+  for (const [k, s] of Object.entries(F)) $(s).value = cur[k] || '';
+  document.querySelectorAll('[name=color]').forEach(r => r.checked = r.value === (cur.color || 'roza'));
+  $('#eDraft').checked = !!cur.draft;
+  setCover(cur.image || '');
+  $('#btnDel').hidden = !cur.id;
+  $('#viewLink').hidden = !(cur.id && !cur.draft); $('#viewLink').href = '/statii/' + cur.slug + '/';
+  $('#slugHint').textContent = cur.id ? 'Ако смените адреса, старите връзки към статията спират да работят.' : '';
+  $('#btnSave').textContent = 'Публикувай';
+  dirty = false; show('vEdit');
+}
+$('#fEdit').addEventListener('input', () => { dirty = true; });
+function setCover(url) { cur.image = url; $('#coverImg').hidden = !url; $('#coverImg').src = url || ''; $('#btnCoverDel').hidden = !url; }
+$('#btnCoverDel').onclick = () => { setCover(''); dirty = true; };
+$('#eDraft').onchange = () => { $('#btnSave').textContent = $('#eDraft').checked ? 'Запази черновата' : 'Публикувай'; };
+
+$('#fEdit').onsubmit = async e => {
+  e.preventDefault(); msg('#eMsg');
+  const d = {}; for (const [k, s] of Object.entries(F)) d[k] = $(s).value;
+  d.color = (document.querySelector('[name=color]:checked') || {}).value || 'roza';
+  d.draft = $('#eDraft').checked; d.image = cur.image || '';
+  $('#btnSave').disabled = true;
+  try {
+    const r = await call(cur.id ? '/articles/' + cur.id : '/articles', { method: cur.id ? 'PUT' : 'POST', body: d });
+    cur.id = r.id; cur.slug = r.slug; cur.draft = d.draft ? 1 : 0; dirty = false;
+    $('#eSlug').value = r.slug; $('#btnDel').hidden = false;
+    $('#viewLink').hidden = !!d.draft; $('#viewLink').href = '/statii/' + r.slug + '/';
+    msg('#eMsg', d.draft ? 'Черновата е запазена. Не се вижда в сайта.' : 'Публикувано. Статията вече е в сайта.', true);
+  } catch (err) { msg('#eMsg', err.message); }
+  $('#btnSave').disabled = false;
+};
+$('#btnDel').onclick = async () => {
+  if (!confirm('Да изтрия ли статията завинаги?')) return;
+  try { await call('/articles/' + cur.id, { method: 'DELETE' }); dirty = false; loadList(); } catch (err) { msg('#eMsg', err.message); }
+};
+
+/* писане / преглед */
+function setView(v) {
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#writeBox').hidden = v !== 'write'; $('#prevBox').hidden = v !== 'prev';
+}
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = async () => {
+  setView(b.dataset.v);
+  if (b.dataset.v === 'prev') {
+    $('#prevBox').textContent = 'Зареждане…';
+    try { const r = await call('/preview', { method: 'POST', body: { body: $('#eBody').value } }); $('#prevBox').innerHTML = r.html || '<p class="hint">Няма текст.</p>'; }
+    catch (err) { $('#prevBox').textContent = err.message; }
+  }
+});
+
+/* инструменти */
+const ta = $('#eBody');
+function insertAt(before, after = '', line = false) {
+  const s = ta.selectionStart, e = ta.selectionEnd, v = ta.value, sel = v.slice(s, e);
+  let pre = before;
+  if (line && s > 0 && v[s - 1] !== '\n') pre = '\n' + before;
+  ta.value = v.slice(0, s) + pre + sel + after + v.slice(e);
+  ta.focus(); ta.selectionStart = s + pre.length; ta.selectionEnd = s + pre.length + sel.length; dirty = true;
+}
+document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => insertAt(b.dataset.ins, '', true));
+document.querySelectorAll('[data-wrap]').forEach(b => b.onclick = () => insertAt(b.dataset.wrap, b.dataset.wrap));
+$('#tLink').onclick = () => {
+  const url = prompt('Адрес на връзката (напр. https://… или /kontakt/):'); if (!url) return;
+  const s = ta.selectionStart, e = ta.selectionEnd, txt = ta.value.slice(s, e) || 'текст на връзката';
+  ta.setRangeText(`[${txt}](${url.trim()})`, s, e, 'end'); ta.focus(); dirty = true;
+};
+$('#tImg').onclick = () => { fileTarget = 'body'; $('#file').click(); };
+$('#btnCover').onclick = () => { fileTarget = 'cover'; $('#file').click(); };
+
+/* снимки: смаляване в браузъра до 1600px и качване */
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+}
+$('#file').onchange = async () => {
+  const f = $('#file').files[0]; $('#file').value = ''; if (!f) return;
+  msg('#eMsg', 'Качване на снимката…', true);
+  try {
+    const blob = await shrink(f);
+    const r = await call('/images', { method: 'POST', raw: true, headers: { 'content-type': 'image/jpeg' }, body: blob });
+    if (fileTarget === 'cover') setCover(r.url);
+    else { const alt = prompt('Кратко описание на снимката (по желание):') || ''; insertAt(`\n![${alt}](${r.url})\n`, '', false); }
+    dirty = true; msg('#eMsg', 'Снимката е качена. Натиснете „Публикувай“, за да се запази.', true);
+  } catch (err) { msg('#eMsg', err.message); }
+};
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* старт */
+async function start() {
+  try { me = await call('/me'); } catch { me = null; }
+  $('#btnOut').hidden = $('#btnPw').hidden = !me;
+  $('#who').textContent = me ? me.email : '';
+  if (!me) { show('vLogin'); return; }
+  if (!me.hasPassword) openPw(); else loadList();
+}
+start();
 </script>
 </body>
 </html>

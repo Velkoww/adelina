@@ -1,5 +1,0 @@
-{
-  "version": 1,
-  "include": ["/admin1311", "/admin1311/*", "/lib/*", "/content/*", "/scripts/*", "/docs/*", "/admin", "/admin/*", "/functions/*", "/_templates/*", "/node_modules/*", "/dist/*", "/package.json", "/package-lock.json", "/README.md", "/CLAUDE.md", "/.gitignore"],
-  "exclude": []
-}

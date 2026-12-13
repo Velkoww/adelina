@@ -1,19 +1,32 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Cloudflare Worker за сайта. Сборка: npm run build → dist/, публикуване: npx wrangler deploy
   "name": "adelina-demo",
-  "main": "worker/index.js",
-  "compatibility_date": "2026-12-13",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  // Сглобява dist/ (само публичните файлове) преди всеки deploy – не се настройва нищо в таблото.
+  "build": { "command": "node scripts/build.mjs" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // Само панелът минава през Worker-а; всичко друго се сервира директно като статични файлове
-    "run_worker_first": ["/admin1311", "/admin1311/*"]
+    // Тези адреси минават през Worker-а (статии от базата, панел, снимки); всичко друго е статичен файл.
+    "run_worker_first": ["/", "/statii", "/statii/*", "/sitemap.xml", "/media/*", "/admin1311", "/admin1311/*"]
   },
-  // KV за паролите – създава се автоматично при първото публикуване (без id)
-  "kv_namespaces": [{ "binding": "ADMIN_KV" }],
-  // ADMIN_EMAIL (текст) и GITHUB_TOKEN (Secret) се задават в таблото на Cloudflare и се запазват при публикуване
-  "keep_vars": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "adelina", "database_id": "a01045fa-3ec0-4491-be64-c708217bb54e", "migrations_dir": "migrations" }
+  ],
+  // Cloudflare Email Service – кодовете за вход. До свързан домейн за изпращане праща само до потвърдени адреси в акаунта.
+  "send_email": [{ "name": "EMAIL" }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "vars": {
+    "SITE_URL": "https://adelina-demo.velkow.workers.dev",
+    // Кой може да влиза в панела (разделени със запетая). Добавете имейла на Аделина тук.
+    "ADMIN_EMAILS": "denisvelkov2@gmail.com",
+    "MAIL_FROM": "noreply@velkoww.com",
+    "MAIL_FROM_NAME": "Аделина Станева – сайт"
+  },
+  // Всеки ден: почистване на изтекли сесии, кодове и опити за вход.
+  "triggers": { "crons": ["20 3 * * *"] },
   "observability": { "enabled": true }
 }
