@@ -879,3 +879,74 @@ footer .flegal a{color:inherit}
 .me-card .mark{margin-left:0}
 /* Начална страница: 3 услуги в един ред и на таблет */
 @media(min-width:561px) and (max-width:900px){.topics .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topics .t{padding:22px 18px}}
+
+/* ===== 21st: три въпроса преди записването (Appointment Intake Match) ===== */
+.js .bkf .fmt{display:none}
+.bkf.iq-on > :not(.iq):not(.hp):not(.ok){display:none!important}
+.iq{display:grid;gap:18px}
+.iq-top{display:grid;gap:10px}
+.iq-p{margin:0;font-size:14px;color:var(--soft)}
+.iq-p b{color:var(--ink)}
+.iq-bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.iq-bar i{display:block;height:100%;background:var(--primary);transition:width .3s var(--ease)}
+.iq-s{border:0;margin:0;padding:0;min-width:0}
+.iq-s legend{font:600 clamp(21px,2.4vw,26px)/1.25 Literata,Georgia,serif;color:var(--ink);padding:0;margin:0 0 6px}
+.iq-d{margin:0 0 14px;color:var(--soft);font-size:15px;line-height:1.6}
+.iq-c{display:grid;gap:8px}
+.iq-c label{display:block;cursor:pointer}
+.iq-c input{position:absolute;opacity:0;width:1px;height:1px}
+.iq-c span{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);transition:border-color .2s,background-color .2s}
+.iq-c span b{font-weight:600;font-size:15px;color:var(--ink)}
+.iq-c span small{font-size:13px;color:var(--soft)}
+.iq-c label:hover span{border-color:var(--rose2)}
+.iq-c input:checked+span{border-color:var(--primary);background:var(--rose);box-shadow:inset 3px 0 0 var(--primary)}
+.iq-c input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.iq-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.iq-back{background:none;border:0;padding:10px 0;font:inherit;font-weight:600;color:var(--soft);cursor:pointer}
+.iq-back:hover{color:var(--ink)}
+.iq-next[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+.iq-sum{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.iq-sum .iq-k{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--topic-ic)}
+.iq-sum h3{margin:6px 0 6px;font-size:21px}
+.iq-sum .iq-d{margin:0 0 12px}
+.iq-sum dl{margin:0 0 6px;display:grid}
+.iq-sum dl div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.iq-sum dt{color:var(--soft)}
+.iq-sum dd{margin:0;color:var(--ink);font-weight:600}
+@media(max-width:480px){.iq-sum dl div{grid-template-columns:1fr;gap:2px}}
+
+/* ===== 21st: цени – изчистени равни карти (Pricing Section, brijr) ===== */
+.prices .pc{border-radius:12px;padding:30px 28px}
+.prices .pc.top{border:1px solid var(--line);box-shadow:none}
+.prices .pc .tag{display:none}
+.prices .pc h3{font-size:22px;margin:0}
+.prices .pc .pr{font-size:44px;margin:16px 0 4px}
+.prices .pc > p{font-size:15px}
+.prices .pc ul{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.prices .pc li::before{color:var(--primary)}
+.prices .pc .btn{width:100%;justify-content:center}
+.prices .pc:hover{transform:none;box-shadow:var(--shadow-card)}
+
+/* ===== 21st: отзиви като акордеон (Testimonial Section) ===== */
+.rl{align-items:flex-start}
+.rc.acc{flex:0 0 min(82%,300px);border-radius:12px;padding:18px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.rc.acc:hover{transform:none;box-shadow:none;border-color:var(--rose2)}
+.rc.acc.open{background:var(--rose);border-color:var(--rose2);cursor:default}
+.rc-h{display:flex;justify-content:space-between;align-items:flex-start}
+.rc-h i{width:48px;height:48px;border-radius:10px;background:var(--plum2);color:#fff;display:grid;place-items:center;font-style:normal;font:600 20px Literata,serif}
+.rc-r{font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rc-id{margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.rc-id span{display:grid;min-width:0}
+.rc-id b{font-size:15px;color:var(--ink)}
+.rc-id small{font-size:13px;color:var(--soft)}
+.rc-t{flex:none;width:34px;height:34px;border-radius:9px;border:0;background:var(--plum);color:#fff;display:grid;place-items:center;cursor:pointer}
+.rc-t svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .25s var(--ease)}
+.rc.open .rc-t svg{transform:rotate(135deg)}
+.rc-q{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.rc-q > div{overflow:hidden}
+.rc.open .rc-q{grid-template-rows:1fr}
+.rc.acc q{display:block;padding-top:16px;font:400 17px/1.5 Literata,Georgia,serif;color:var(--ink)}
+:root[data-theme=dark] .rc.acc.open{background:var(--plum2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rc.acc.open{background:var(--plum2)}}
+
+.iq-sum .iq-edit{padding-left:0;padding-right:0}

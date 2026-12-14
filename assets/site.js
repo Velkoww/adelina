@@ -246,6 +246,92 @@
     });
     drawSlots();
 
+    /* 6а. Три въпроса преди данните (структура по 21st „Appointment Intake Match“) */
+    const IQ = [
+      { k: 'topic', q: T('Какво ви води?', 'What brings you here?'), d: T('Изберете най-близкото. Така ще се подготвя за първия разговор.', 'Pick the closest one. It helps me prepare for our first conversation.'), c: [
+        [T('Тревожност, панически атаки или стрес', 'Anxiety, panic attacks or stress')],
+        [T('Житейска криза или прегаряне', 'A life crisis or burnout')],
+        [T('Трудности във взаимоотношенията', 'Relationship difficulties')],
+        [T('Ниска самооценка и несигурност', 'Low self-esteem and insecurity')],
+        [T('Загуба или раздяла', 'Loss or separation')],
+        [T('Друго / не съм сигурен(на)', 'Something else / not sure')],
+      ] },
+      { k: 'history', q: T('Били ли сте при психолог досега?', 'Have you seen a psychologist before?'), c: [
+        [T('Това ще е първата ми среща с психолог', 'This will be my first time')],
+        [T('Имал(а) съм терапия преди', 'I have had therapy before')],
+        [T('Вече работя с Аделина', 'I already work with Adelina')],
+      ] },
+      { k: 'meet', q: T('Как предпочитате да се срещнем?', 'How would you like to meet?'), c: [
+        [T('На живо в кабинета', 'In person at the office'), T('Петте кьошета, ул. „Свиленица“', 'Pette Kyosheta, Svilenitsa St.'), 0],
+        [T('Онлайн', 'Online'), T('Видеоразговор от вкъщи или от друг град', 'Video call from home or another city'), 1],
+        [T('Още не знам', 'Not sure yet'), T('Ще решим заедно по телефона', 'We will decide together on the phone'), -1],
+      ] },
+    ];
+    const iqA = {};
+    let iqStep = 0;
+    const fmtWrap = f.querySelector('.fmt');
+    const iq = document.createElement('div');
+    iq.className = 'iq';
+    iq.innerHTML = `<div class="iq-top"><p class="iq-p" aria-live="polite"></p><div class="iq-bar" aria-hidden="true"><i></i></div></div>` +
+      IQ.map((s, i) => `<fieldset class="iq-s" data-i="${i}"${i ? ' hidden' : ''}><legend>${s.q}</legend>${s.d ? `<p class="iq-d">${s.d}</p>` : ''}<div class="iq-c">` +
+        s.c.map((c, j) => `<label><input type="radio" name="iq_${s.k}" value="${j}"><span><b>${c[0]}</b>${c[1] ? `<small>${c[1]}</small>` : ''}</span></label>`).join('') +
+        `</div></fieldset>`).join('') +
+      `<div class="iq-nav"><button type="button" class="iq-back">${T('← Назад', '← Back')}</button><button type="button" class="btn iq-next" disabled>${T('Напред', 'Next')}</button></div>`;
+    const iqSum = document.createElement('div');
+    iqSum.className = 'iq-sum';
+    iqSum.hidden = true;
+    f.insertBefore(iqSum, f.firstChild.nextSibling);
+    f.insertBefore(iq, iqSum);
+    f.classList.add('iq-on');
+    const iqP = iq.querySelector('.iq-p'), iqBar = iq.querySelector('.iq-bar i');
+    const iqBack = iq.querySelector('.iq-back'), iqNext = iq.querySelector('.iq-next');
+    const iqShow = () => {
+      iq.querySelectorAll('.iq-s').forEach((x, i) => { x.hidden = i !== iqStep; });
+      iqP.innerHTML = T(`Въпрос <b>${iqStep + 1}</b> от ${IQ.length}`, `Question <b>${iqStep + 1}</b> of ${IQ.length}`);
+      iqBar.style.width = `${((iqStep + 1) / IQ.length) * 100}%`;
+      iqBack.style.visibility = iqStep ? 'visible' : 'hidden';
+      iqNext.textContent = iqStep === IQ.length - 1 ? T('Към данните за връзка →', 'Continue to contact details →') : T('Напред →', 'Next →');
+      iqNext.disabled = iqA[IQ[iqStep].k] == null;
+    };
+    const iqLabel = (k) => { const s = IQ.find((x) => x.k === k); return iqA[k] == null ? '' : s.c[iqA[k]][0]; };
+    const iqFinish = () => {
+      const meet = IQ[2].c[iqA.meet];
+      if (fmtWrap && meet[2] >= 0) fmtWrap.querySelectorAll('input')[meet[2]].checked = true;
+      const sess = meet[2] === 1 ? T('Онлайн сесия', 'Online session') : meet[2] === 0 ? T('Индивидуална сесия в кабинета', 'In-person session') : T('Сесия на живо или онлайн', 'In person or online session');
+      const first = iqA.history === 0;
+      iqSum.innerHTML = `<p class="iq-k">${T('Вашата заявка', 'Your request')}</p><h3>${sess}</h3>` +
+        `<p class="iq-d">${first ? T('На първата среща ще поговорим какво ви води и как бихме могли да работим. Не е нужно да се подготвяте.', 'In the first session we will talk about what brings you here and how we could work together. No preparation needed.') : T('Ще продължим от там, докъдето сте стигнали.', 'We will continue from where you are now.')}</p>` +
+        `<dl><div><dt>${T('Тема', 'Topic')}</dt><dd>${iqLabel('topic')}</dd></div><div><dt>${T('Продължителност', 'Length')}</dt><dd>${T('50 минути', '50 minutes')}</dd></div><div><dt>${T('Цена', 'Price')}</dt><dd>40 €</dd></div></dl>` +
+        `<button type="button" class="qlink iq-edit">${T('Промени отговорите', 'Change my answers')}</button>`;
+      iq.hidden = true;
+      iqSum.hidden = false;
+      f.classList.remove('iq-on');
+      fn.focus();
+    };
+    iq.addEventListener('change', (e) => {
+      const r = e.target.closest('input[type=radio]');
+      if (!r) return;
+      iqA[IQ[iqStep].k] = +r.value;
+      iqNext.disabled = false;
+    });
+    iqNext.addEventListener('click', () => {
+      if (iqStep < IQ.length - 1) { iqStep++; iqShow(); const x = iq.querySelector(`.iq-s[data-i="${iqStep}"] input`); if (x) x.focus(); }
+      else iqFinish();
+    });
+    iqBack.addEventListener('click', () => { if (iqStep) { iqStep--; iqShow(); } });
+    iqSum.addEventListener('click', (e) => {
+      if (!e.target.closest('.iq-edit')) return;
+      iqStep = 0; iq.hidden = false; iqSum.hidden = true; f.classList.add('iq-on'); iqShow();
+    });
+    /* ?tema=... от услуга/въпросник: маркира най-близката тема */
+    try {
+      const tm = (new URLSearchParams(location.search).get('tema') || '').toLowerCase();
+      const hit = tm && IQ[0].c.findIndex((c) => c[0].toLowerCase().split(/[ ,]+/).some((w) => w.length > 5 && tm.includes(w.slice(0, 6))));
+      if (hit >= 0 && tm) { iq.querySelectorAll('.iq-s[data-i="0"] input')[hit].checked = true; iqA.topic = hit; }
+    } catch (e) {}
+    iqShow();
+    const iqReset = () => { Object.keys(iqA).forEach((k) => delete iqA[k]); iq.querySelectorAll('input').forEach((x) => { x.checked = false; }); iqStep = 0; iq.hidden = false; iqSum.hidden = true; f.classList.add('iq-on'); iqShow(); };
+
     [fn, fp].forEach((el) => {
       if (!el) return;
       el.addEventListener('input', () => {
@@ -287,7 +373,10 @@
       }
 
       ok.style.display = 'none';
-      const fmtVal = f.querySelector('input[name=fmt]:checked').value;
+      let fmtVal = f.querySelector('input[name=fmt]:checked').value;
+      if (iqA.meet === 2) fmtVal = T('На живо или онлайн (ще уточним)', 'In person or online (to be agreed)');
+      const iqHead = [iqA.topic != null ? T('Тема: ', 'Topic: ') + iqLabel('topic') : '', iqA.history != null ? T('Опит с психолог: ', 'Experience with a psychologist: ') + iqLabel('history') : ''].filter(Boolean).join('\n');
+      const msgVal = [iqHead, fm ? fm.value.trim() : ''].filter(Boolean).join('\n\n');
       const pr = sd ? `${DN[sd.getDay()]}, ${sd.getDate()} ${MN[sd.getMonth()]}${sh != null ? T(' около ', ' around ') + sh + ':00' : ''}` : '';
       fs.disabled = true;
       const label = fs.textContent;
@@ -296,7 +385,7 @@
         const r = await fetch('/api/zayavka', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ lang: EN ? 'en' : 'bg', name: n, phone: p, email: em, format: fmtVal, preferred: pr, message: fm ? fm.value.trim() : '', consent: true, website: hp ? hp.value : '' }),
+          body: JSON.stringify({ lang: EN ? 'en' : 'bg', name: n, phone: p, email: em, format: fmtVal, preferred: pr, message: msgVal, consent: true, website: hp ? hp.value : '' }),
         });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error || 'send_failed');
@@ -306,6 +395,7 @@
         f.hidden = true;
         done.hidden = false;
         f.reset();
+        iqReset();
         sd = null;
         sh = null;
         days.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
@@ -327,6 +417,37 @@
         f.hidden = false;
       }
     });
+  }
+
+  /* 6б. Отзиви като акордеон – винаги един отворен (структура по 21st „Testimonial Section“).
+     Без JS картите си остават както са, с целия текст. */
+  if (rl) {
+    const cards = [...rl.querySelectorAll('.rc')];
+    cards.forEach((c, i) => {
+      const q = c.querySelector('q'), who = c.querySelector('.who'), sp = who && who.querySelector('span');
+      if (!q || !sp) return;
+      const [nm, meta = ''] = sp.innerHTML.split(/<br\s*\/?>/i);
+      const src = meta.replace(/★/g, '').replace(/^[\s·]+/, '').trim();
+      const id = `rcq${i}`;
+      c.classList.add('acc');
+      c.innerHTML = `<div class="rc-h"><i aria-hidden="true">${who.querySelector('i').textContent}</i><span class="rc-r" aria-label="${T('Оценка 5 от 5', 'Rated 5 out of 5')}">★ 5/5</span></div>` +
+        `<div class="rc-id"><span><b>${nm.trim()}</b><small>${src}</small></span>` +
+        `<button type="button" class="rc-t" aria-expanded="false" aria-controls="${id}" aria-label="${T('Прочетете отзива на', 'Read the review by')} ${nm.trim()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></div>` +
+        `<div class="rc-q" id="${id}"><div><q>${q.innerHTML}</q></div></div>`;
+    });
+    const open = (c) => cards.forEach((x) => {
+      const on = x === c;
+      x.classList.toggle('open', on);
+      const b = x.querySelector('.rc-t');
+      if (b) b.setAttribute('aria-expanded', on);
+    });
+    rl.addEventListener('click', (e) => {
+      const c = e.target.closest('.rc.acc');
+      if (!c) return;
+      if (c.classList.contains('open') && e.target.closest('.rc-t')) open(null);
+      else open(c);
+    });
+    if (cards[0]) open(cards[0]);
   }
 
   /* 7. Плавно появяване при скрол */
