@@ -877,3 +877,5 @@ footer .flegal a{color:inherit}
 /* Линковете в отзивите – по-голяма зона за натискане */
 .score span a,.rsrc a{display:inline-block;padding:10px 2px;margin:-10px 0}
 .me-card .mark{margin-left:0}
+/* Начална страница: 3 услуги в един ред и на таблет */
+@media(min-width:561px) and (max-width:900px){.topics .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topics .t{padding:22px 18px}}
