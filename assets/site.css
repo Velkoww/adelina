@@ -863,8 +863,9 @@ footer .flegal a{color:inherit}
 .me-card .mc-t{font:600 22px/1.2 Literata,Georgia,serif;color:var(--ink);margin:0 0 18px}
 
 /* 6. Четимост: по-тъмен вторичен текст и по-едри дребни надписи */
-:root,:root[data-theme=light]{--topic-ic:#56614f;--soft:#625c57;--bs:#6a6167}
-.btn.primary{background:#56614f;border-color:#56614f}
+:root{--primary:#56614f}
+:root,:root[data-theme=light]{--topic-ic:var(--primary);--soft:#625c57;--bs:#6a6167}
+.btn.primary{background:var(--primary);border-color:var(--primary)}
 .hero .role{font-size:13px}
 .facts{font-size:14px}
 .blog .mt{font-size:12px}
