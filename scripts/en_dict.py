@@ -83,6 +83,7 @@ TR = {
 "Конфиденциалност": "Confidentiality",
 "Повече за мен и отзиви →": "More about me and reviews →",
 "Подход и практика": "Approach and practice",
+"Накратко": "At a glance",
 "„Отговорите често вече са у нас – понякога просто ни трябва спокойно място и човек, който да ни изслуша.“": "“The answers are often already within us – sometimes we just need a calm place and someone who listens.”",
 "Формат": "Format",
 "На живо и онлайн": "In person and online",
