@@ -11,22 +11,22 @@
 .art-body p{margin:0 0 1.15em}
 .art-body ul,.art-body ol{padding-left:1.3em;margin:0 0 1.25em}
 .art-body li{margin-bottom:.55em}
-.art-body li::marker{color:var(--gold)}
+.art-body li::marker{color:var(--topic-ic)}
 .art-body blockquote{
   margin:1.7em 0;padding:20px 24px;
   border-left:4px solid var(--gold);background:var(--rose);
-  border-radius:0 18px 18px 0;font:400 20px/1.5 Literata,serif;color:var(--ink);
+  border-radius:0 18px 18px 0;font:400 20px/1.5 var(--font-display);color:var(--ink);
 }
 
 .toc{
   background:var(--card);border:1px solid var(--line);border-radius:20px;
   padding:20px 24px;margin:0 0 30px;font-size:16px;box-shadow:var(--shadow);
 }
-.toc b{display:block;margin-bottom:8px;font-family:Literata,serif;font-size:18px}
+.toc b{display:block;margin-bottom:8px;font-family:var(--font-display);font-size:18px}
 .toc ol{margin:0;padding-left:1.25em}
 .toc li{margin-bottom:6px;font-size:16px}
 .toc a{text-decoration:none;color:var(--soft);transition:color .2s}
-.toc a:hover{color:var(--gold)}
+.toc a:hover{color:var(--topic-ic)}
 
 .note112{font-size:15px!important;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
 
@@ -37,18 +37,18 @@
 }
 .author img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none}
 .author p{margin:0;font-size:16px!important;line-height:1.55!important;color:var(--soft)}
-.author b{display:block;color:var(--ink);font-family:Literata,serif;font-size:19px;margin-bottom:4px}
+.author b{display:block;color:var(--ink);font-family:var(--font-display);font-size:19px;margin-bottom:4px}
 .author a{text-decoration:none;font-weight:700;color:var(--topic-ic);font-size:15px;display:inline-block;margin-top:8px}
-.author a:hover{color:var(--gold)}
+.author a:hover{color:var(--topic-ic)}
 
 .art-cta{
-  background:var(--plum);color:#efe7ee;border-radius:26px;
+  background:var(--plum);color:#fbf8f5;border-radius:26px;
   padding:clamp(24px,4vw,38px);margin-top:30px;
 }
 .art-cta h2{color:#fff;margin-top:0}
-.art-cta p{color:#e6d4e0;font-size:17px!important}
+.art-cta p{color:#e3d4c5;font-size:17px!important}
 .art-cta .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
-.art-cta .a{background:var(--gold);color:#2a1c2d}
+.art-cta .a{background:var(--gold);color:#252323}
 .art-cta .b{border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.06)}
 .art-cta .b:hover{border-color:var(--gold)}
 .art-cta .b svg{fill:currentColor;width:19px;height:19px}

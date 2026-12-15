@@ -9,17 +9,18 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
-:root{--bg:#f6f2ec;--card:#fffdf9;--ink:#2a1c2d;--soft:#6e6270;--line:#e6ddd2;--plum:#3d2740;--gold:#c99a4a;--rose:#efe1dc;--err:#a3342f;--ok:#3f6b4a}
+:root{--ff:"TikTok Sans",system-ui,sans-serif;--bg:#fbf8f5;--card:#fffdfb;--ink:#252323;--soft:#5f5556;--line:#e8dcd1;--plum:#722f40;--gold:#c4a68c;--rose:#efe5e2;--err:#a3342f;--ok:#3f6b4a}
+@supports(font:-apple-system-body){:root{--ff:-apple-system,"TikTok Sans",sans-serif}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
-h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ff)}
+h1,h2{font-family:inherit;font-weight:600;letter-spacing:-.01em;margin:0}
 a{color:var(--plum)}
 button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:12px;height:62px}
-.logo{width:40px;height:34px;display:grid;place-items:center}.logo .lgm{width:100%;height:100%;fill:none;stroke-width:4.5;stroke-linecap:round}.logo .l1{stroke:currentColor}.logo .l2{stroke:#bd9560}
-header b{font-family:Literata,serif;font-size:18px}
+.logo{width:40px;height:34px;display:grid;place-items:center}.logo .lgm{width:100%;height:100%;fill:none;stroke-width:4.5;stroke-linecap:round}.logo .l1{stroke:currentColor}.logo .l2{stroke:#c4a68c}
+header b{font-family:inherit;font-size:18px}
 header .sp{flex:1}
 .btn{border:1px solid var(--plum);background:var(--plum);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:disabled{opacity:.55;cursor:default}
@@ -164,10 +165,10 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
       <summary style="cursor:pointer;font-weight:600">Още настройки</summary>
       <label>Цвят на картичката</label>
       <div class="colors">
-        <label><input type="radio" name="color" value="roza"><span class="sw" style="background:#e4c6bf"></span>Роза</label>
-        <label><input type="radio" name="color" value="slivova"><span class="sw" style="background:#563a59"></span>Слива</label>
-        <label><input type="radio" name="color" value="zlatna"><span class="sw" style="background:#c99a4a"></span>Злато</label>
-        <label><input type="radio" name="color" value="tamna"><span class="sw" style="background:#3d2740"></span>Тъмна</label>
+        <label><input type="radio" name="color" value="roza"><span class="sw" style="background:#e3d4c5"></span>Кашмир</label>
+        <label><input type="radio" name="color" value="slivova"><span class="sw" style="background:#722f40"></span>Бордо</label>
+        <label><input type="radio" name="color" value="zlatna"><span class="sw" style="background:#c4a68c"></span>Шампанско</label>
+        <label><input type="radio" name="color" value="tamna"><span class="sw" style="background:#392a37"></span>Слива</label>
       </div>
       <label>Снимка за корица <small>(по желание – иначе се ползва цветът)</small></label>
       <img id="coverImg" class="thumb" alt="" hidden>

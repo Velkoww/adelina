@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#3d2740">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#17121a":"#3d2740"}catch(e){}</script>
+<meta name="theme-color" content="#fbf8f5">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#1c181a":"#fbf8f5"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Инструменти за лично благополучие – Аделина Станева</title>
 <meta name="description" content="Дневник на настроението и кратко упражнение за спокойно дишане. Записите остават само във вашия браузър.">
@@ -29,8 +29,6 @@
 <meta name="twitter:description" content="Дневник на настроението и кратко упражнение за спокойно дишане. Записите остават само във вашия браузър.">
 <meta name="twitter:image" content="https://adelina-demo.velkow.workers.dev/og-image.jpg">
 <meta name="twitter:image:alt" content="Аделина Станева – психолог в София">
-<link rel="preload" href="/assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/literata-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://adelina-demo.velkow.workers.dev/instrumenti/","name":"Инструменти за лично благополучие – Аделина Станева","inLanguage":"bg"}</script>
@@ -38,11 +36,11 @@
     
     .tools-wrap{width:min(1080px,calc(100% - 40px));margin:auto}
     .tools-intro{max-width:720px;margin:0 auto 34px;text-align:center}
-    .tools-intro h1{font-family:Literata,Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:10px 0 14px;color:var(--ink,#302433)}
+    .tools-intro h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:10px 0 14px;color:var(--ink,#252323)}
     .tools-intro p{line-height:1.7;color:var(--soft)}
     .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
     .tool-card{background:var(--card,#fff);border:1px solid var(--bl);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 40px rgba(48,36,51,.06)}
-    .tool-card h2{font-family:Literata,Georgia,serif;font-size:1.65rem;margin:0 0 8px;color:var(--ink,#302433)}
+    .tool-card h2{font-family:var(--font-display);font-size:1.65rem;margin:0 0 8px;color:var(--ink,#252323)}
     .tool-card>p{color:var(--soft);line-height:1.6}
     .mood-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 16px}
     .mood{border:1px solid var(--bl);background:transparent;border-radius:14px;padding:12px 4px;cursor:pointer;color:inherit;min-height:78px}
@@ -57,7 +55,7 @@
     .entry{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
     .entry span:last-child{color:var(--soft);text-align:right}
     .breath-area{display:grid;place-items:center;min-height:255px;text-align:center}
-    .breath-orb{width:128px;height:128px;margin:0 auto;border-radius:50%;background:#b98da6;box-shadow:0 12px 38px rgba(86,58,89,.2);transform:scale(1);transition:transform 4s ease-in-out}
+    .breath-orb{width:128px;height:128px;margin:0 auto;border-radius:50%;background:var(--gold);box-shadow:none;transform:scale(1);transition:transform 4s ease-in-out}
     .breath-orb.expand{transform:scale(1.45);transition-duration:4s}
     .breath-caption{font-weight:650;margin-top:36px}
     .privacy-note{font-size:.85rem;line-height:1.6;color:var(--soft);margin-top:18px}
