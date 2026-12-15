@@ -970,3 +970,30 @@ footer .flegal a{color:inherit}
   :root:not([data-theme=light]) .rc-t{background:var(--accent-bg);color:var(--accent-ink)}
   :root:not([data-theme=light]) .cta .a{background:var(--accent-bg);color:var(--accent-ink)}
 }
+
+/* ===== Преглед 15.12 (web-review + ui-review + Modern Web Guidance) ===== */
+/* 1. Долната лента на телефона: „Обади се“ беше тъмно на тъмно */
+@media(max-width:760px){.mbar a{color:#f2eee8;background:rgba(255,255,255,.1)}}
+/* 2. „Една минута за вас“: бутонът на тъмния фон */
+.pause .btn{color:#f2eee8;border-color:rgba(242,238,232,.45)}
+.pause .btn:hover{border-color:var(--gold);color:#fff}
+/* 3. Тъмна тема: блокът с въпросника на /uslugi/ */
+.quiz{background:var(--rose)}
+/* 5. „За мен“: надписите над картите с квалификации */
+.qcard b{color:var(--topic-ic)}
+:root[data-theme=dark] .qcard b{color:var(--accent-bg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qcard b{color:var(--accent-bg)}}
+/* 6. Скрити заглавия за правилен ред H1 → H2 → H3 */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* 8. Без декоративни петна, рингове и блясък */
+.hero::before,.hero::after,.page-head::before,.ctaband::before,.ctaband::after{display:none}
+.br .c{background:var(--gold);box-shadow:none}
+/* 9. /uslugi/: абзацът за подхода със заглавие и четима ширина */
+.svc-h{margin:56px 0 12px;font-size:clamp(26px,3vw,34px)}
+.svc-note{max-width:62ch;margin:0}
+/* 10. Отзиви: свайпът в края на реда не връща страницата назад */
+.rl{overscroll-behavior-x:contain}
+/* 11. Footer: по-големи зони за натискане */
+.flinks a,footer .flegal a,footer a{display:inline-block;padding:6px 0}
+/* Viber бутоните: бял текст върху лилавото с контраст 4.9:1 (беше 4.48) */
+.ib.vb,.mbar .v{background:#6d59ee}

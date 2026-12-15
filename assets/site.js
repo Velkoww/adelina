@@ -201,13 +201,7 @@
     const fm = document.getElementById('fm');
     const hp = document.getElementById('hp');
 
-    /* Автоматично попълване на темата от URL (?tema=...) */
-    try {
-      const tema = new URLSearchParams(location.search).get('tema');
-      if (tema && fm && !fm.value.trim()) {
-        fm.value = T(`Интересувам се от консултация във връзка с: ${tema.trim()}`, `I am interested in a consultation about: ${tema.trim()}`);
-      }
-    } catch (e) {}
+    /* Темата от URL (?tema=...) се маркира във въпроса „Какво ви води?“ – виж 6а */
 
     const DN = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
     const MN = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
@@ -431,6 +425,9 @@
       const src = meta.replace(/★/g, '').replace(/^[\s·]+/, '').trim();
       const id = `rcq${i}`;
       c.classList.add('acc');
+      c.setAttribute('role', 'group');
+      c.setAttribute('aria-roledescription', T('отзив', 'review'));
+      c.setAttribute('aria-label', T(`${i + 1} от ${cards.length}`, `${i + 1} of ${cards.length}`));
       c.innerHTML = `<div class="rc-h"><i aria-hidden="true">${who.querySelector('i').textContent}</i><span class="rc-r" aria-label="${T('Оценка 5 от 5', 'Rated 5 out of 5')}">★ 5/5</span></div>` +
         `<div class="rc-id"><span><b>${nm.trim()}</b><small>${src}</small></span>` +
         `<button type="button" class="rc-t" aria-expanded="false" aria-controls="${id}" aria-label="${T('Прочетете отзива на', 'Read the review by')} ${nm.trim()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></div>` +
