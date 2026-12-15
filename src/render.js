@@ -3,12 +3,8 @@ import { Marked } from 'marked';
 import TPL from '../_templates/statiya.html';
 
 // Цветове на корицата (картичката) – стойностите съвпадат с дизайна на сайта
-export const COLORS = {
-  roza:    ['#e4c6bf', '#c99a4a'],
-  slivova: ['#563a59', '#e4c6bf'],
-  zlatna:  ['#c99a4a', '#3d2740'],
-  tamna:   ['#3d2740', '#c99a4a'],
-};
+// Стойностите са CSS токени в assets/site.css (--cv-<ключ>-bg / --cv-<ключ>-dot)
+export const COLORS = { roza: 1, slivova: 1, zlatna: 1, tamna: 1 };
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bgDate = iso => new Intl.DateTimeFormat('bg-BG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -26,13 +22,13 @@ export function readtime(p) {
 }
 
 export function card(p) {
-  const [bg, dot] = COLORS[p.color] || COLORS.roza;
+  const ck = COLORS[p.color] ? p.color : 'roza';
   const url = `/statii/${p.slug}/`;
   const excerpt = p.excerpt || p.description || '';
   const cover = p.image
     ? `<div class="cv cv-img"><img src="${esc(p.image)}" alt="" loading="lazy"></div>`
-    : `<div class="cv" style="background:${bg}"><span style="width:160px;height:160px;right:-30px;top:-50px;background:${dot};opacity:.55"></span><span style="width:90px;height:90px;left:24px;bottom:-30px;background:#fff;opacity:.25"></span></div>`;
-  return `<article class="ar">${cover}<div class="bd"><div class="mt">Статия · ${readtime(p)} мин четене</div><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p><a class="more" href="${url}" aria-label="Прочетете: ${esc(p.title)}">Прочетете статията →</a></div></article>`;
+    : `<div class="cv cv-${ck}"><span class="d1" style="width:160px;height:160px;right:-30px;top:-50px;"></span><span class="d2" style="width:90px;height:90px;left:24px;bottom:-30px;"></span></div>`;
+  return `<article class="ar">${cover}<div class="bd"><div class="mt">${readtime(p)} мин четене</div><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p><a class="more" href="${url}" aria-label="Прочетете: ${esc(p.title)}">Прочетете статията</a></div></article>`;
 }
 
 export function renderBody(md, site) {

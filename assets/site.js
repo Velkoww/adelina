@@ -166,7 +166,7 @@
     let qi = 0, qs = 0;
     const qdraw = () => {
       if (qi < QQ.length) {
-        qb.innerHTML = `<div class="qbar"><i style="width:${(qi / QQ.length) * 100}%"></i></div><div class="qn">${T('Въпрос', 'Question')} ${qi + 1} ${T('от', 'of')} ${QQ.length} · ${T('През последните две седмици', 'Over the last two weeks')}</div><p class="qq">${QQ[qi]}</p><div class="qa">${QA.map((a, k) => `<button type="button" data-k="${k}">${a}</button>`).join('')}</div>`;
+        qb.innerHTML = `<div class="qbar"><i style="--qp:${qi / QQ.length}"></i></div><div class="qn">${T('Въпрос', 'Question')} ${qi + 1} ${T('от', 'of')} ${QQ.length}. ${T('През последните две седмици', 'Over the last two weeks')}</div><p class="qq">${QQ[qi]}</p><div class="qa">${QA.map((a, k) => `<button type="button" data-k="${k}">${a}</button>`).join('')}</div>`;
         return;
       }
       const r = EN ? (qs <= 3
@@ -179,7 +179,7 @@
         : qs <= 6
           ? ['Носите доста напрежение', 'Това е честа реакция при натоварен период. Разговорът с психолог може да ви помогне да намерите начин да го облекчите, преди да се натрупа.', 'Напрежение и стрес (след краткия тест)']
           : ['Изглежда, че ви е трудно', 'Не е нужно да се справяте сами. Запишете час или ми се обадете – ще намерим време да поговорим. Ако имате мисли да си навредите, обадете се веднага на 112.', 'Повишено напрежение и тревожност (след краткия тест)'];
-      qb.innerHTML = `<div class="qbar"><i style="width:100%"></i></div><div class="qr"><h3>${r[0]}</h3><p>${r[1]}</p><a class="btn" href="${T('/kontakt/', '/en/contact/')}?tema=${encodeURIComponent(r[2])}">${T('Запишете час', 'Book a session')}</a><button type="button" class="qlink" id="qre">${T('Отначало', 'Start over')}</button></div>`;
+      qb.innerHTML = `<div class="qbar"><i style="--qp:1"></i></div><div class="qr"><h3>${r[0]}</h3><p>${r[1]}</p><a class="btn" href="${T('/kontakt/', '/en/contact/')}?tema=${encodeURIComponent(r[2])}">${T('Запишете час', 'Book a session')}</a><button type="button" class="qlink" id="qre">${T('Отначало', 'Start over')}</button></div>`;
     };
     qb.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -282,7 +282,7 @@
     const iqShow = () => {
       iq.querySelectorAll('.iq-s').forEach((x, i) => { x.hidden = i !== iqStep; });
       iqP.innerHTML = T(`Въпрос <b>${iqStep + 1}</b> от ${IQ.length}`, `Question <b>${iqStep + 1}</b> of ${IQ.length}`);
-      iqBar.style.width = `${((iqStep + 1) / IQ.length) * 100}%`;
+      iqBar.style.setProperty('--qp', String((iqStep + 1) / IQ.length));
       iqBack.style.visibility = iqStep ? 'visible' : 'hidden';
       iqNext.textContent = iqStep === IQ.length - 1 ? T('Към данните за връзка →', 'Continue to contact details →') : T('Напред →', 'Next →');
       iqNext.disabled = iqA[IQ[iqStep].k] == null;
@@ -296,7 +296,7 @@
       iqSum.innerHTML = `<p class="iq-k">${T('Вашата заявка', 'Your request')}</p><h3>${sess}</h3>` +
         `<p class="iq-d">${first ? T('На първата среща ще поговорим какво ви води и как бихме могли да работим. Не е нужно да се подготвяте.', 'In the first session we will talk about what brings you here and how we could work together. No preparation needed.') : T('Ще продължим от там, докъдето сте стигнали.', 'We will continue from where you are now.')}</p>` +
         `<dl><div><dt>${T('Тема', 'Topic')}</dt><dd>${iqLabel('topic')}</dd></div>${meet[2] !== 1 ? `<div><dt>${T('Кабинет', 'Office')}</dt><dd>${T('ул. „Свиленица“, Петте кьошета', 'Svilenitsa St., Pette Kyosheta')}</dd></div>` : ''}<div><dt>${T('Продължителност', 'Length')}</dt><dd>${T('50 минути', '50 minutes')}</dd></div><div><dt>${T('Цена', 'Price')}</dt><dd>40 €</dd></div></dl>` +
-        (meet[2] !== 1 ? `<a class="iq-map" href="https://www.google.com/maps/place/?q=place_id:ChIJZTbUB7-FqkAR9RsbqujwOuU" target="_blank" rel="noopener">${T('Упътване до кабинета в Google Maps', 'Directions to the office in Google Maps')} ↗</a>` : '') +
+        (meet[2] !== 1 ? `<a class="iq-map" href="https://www.google.com/maps/place/?q=place_id:ChIJZTbUB7-FqkAR9RsbqujwOuU" target="_blank" rel="noopener">${T('Упътване до кабинета в Google Maps', 'Directions to the office in Google Maps')}</a>` : '') +
         `<button type="button" class="qlink iq-edit">${T('Промени отговорите', 'Change my answers')}</button>`;
       iq.hidden = true;
       iqSum.hidden = false;
@@ -430,7 +430,7 @@
       c.setAttribute('aria-label', T(`${i + 1} от ${cards.length}`, `${i + 1} of ${cards.length}`));
       c.innerHTML = `<div class="rc-h"><i aria-hidden="true">${who.querySelector('i').textContent}</i><span class="rc-r" aria-label="${T('Оценка 5 от 5', 'Rated 5 out of 5')}">★ 5/5</span></div>` +
         `<div class="rc-id"><span><b>${nm.trim()}</b><small>${src}</small></span>` +
-        `<button type="button" class="rc-t" aria-expanded="false" aria-controls="${id}" aria-label="${T('Прочетете отзива на', 'Read the review by')} ${nm.trim()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></div>` +
+        `<span class="rc-act"><span class="rc-hint" aria-hidden="true">${T('Виж ревюто', 'Read review')}<svg viewBox="0 0 20 12"><path d="M1 6h16M12 1.5 17 6l-5 4.5"/></svg></span><button type="button" class="rc-t" aria-expanded="false" aria-controls="${id}" aria-label="${T('Прочетете отзива на', 'Read the review by')} ${nm.trim()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></span></div>` +
         `<div class="rc-q" id="${id}"><div><q>${q.innerHTML}</q></div></div>`;
     });
     const open = (c) => cards.forEach((x) => {

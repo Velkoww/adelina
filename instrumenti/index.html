@@ -45,8 +45,8 @@
     .tool-card>p{color:var(--soft);line-height:1.6}
     .mood-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 16px}
     .mood{border:1px solid var(--bl);background:transparent;border-radius:14px;padding:12px 4px;cursor:pointer;color:inherit;min-height:78px}
-    .mood span{display:block;font-size:1.65rem;margin-bottom:5px}.mood small{font-size:.75rem}
-    .mood[aria-pressed=true]{border:2px solid #9a6c8c;background:rgba(154,108,140,.12)}
+    .mood-ic{display:block;width:30px;height:30px;margin:0 auto 6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.mood-ic .f{fill:currentColor;stroke:none}.mood small{font-size:.75rem}
+    .mood[aria-pressed=true]{border:2px solid var(--topic-ic);background:color-mix(in srgb,var(--topic-ic) 12%,transparent)}
     .tool-label{display:block;font-weight:650;margin:16px 0 7px}
     .tool-input{width:100%;border:1px solid var(--bl);border-radius:12px;padding:12px 14px;background:transparent;color:inherit;font:inherit;min-height:48px}
     .tool-btn{border:0;border-radius:999px;background:#563a59;color:white;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer;margin:14px 8px 0 0}
@@ -112,11 +112,11 @@
           <h2 id="mood-title">Дневник на настроението</h2>
           <p>Отбележете как се чувствате днес. Няма правилен или грешен отговор.</p>
           <div class="mood-options" role="group" aria-label="Изберете настроение">
-            <button class="mood" type="button" data-mood="1" aria-pressed="false"><span>😞</span><small>Трудно</small></button>
-            <button class="mood" type="button" data-mood="2" aria-pressed="false"><span>😕</span><small>Не много добре</small></button>
-            <button class="mood" type="button" data-mood="3" aria-pressed="false"><span>😐</span><small>Неутрално</small></button>
-            <button class="mood" type="button" data-mood="4" aria-pressed="false"><span>🙂</span><small>Добре</small></button>
-            <button class="mood" type="button" data-mood="5" aria-pressed="false"><span>😊</span><small>Чудесно</small></button>
+            <button class="mood" type="button" data-mood="1" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M8.5 16.5c2-2.2 5-2.2 7 0"/></svg><small>Трудно</small></button>
+            <button class="mood" type="button" data-mood="2" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M9 16c1.8-1 4.2-1 6 0"/></svg><small>Не много добре</small></button>
+            <button class="mood" type="button" data-mood="3" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M9 15.5h6"/></svg><small>Неутрално</small></button>
+            <button class="mood" type="button" data-mood="4" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M9 14.8c1.8 1.4 4.2 1.4 6 0"/></svg><small>Добре</small></button>
+            <button class="mood" type="button" data-mood="5" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M8.3 14c2 2.8 5.4 2.8 7.4 0"/></svg><small>Чудесно</small></button>
           </div>
           <label class="tool-label" for="mood-note">Какво може да е повлияло?</label>
           <textarea class="tool-input" id="mood-note" rows="3" maxlength="500" placeholder="По желание – няколко думи за деня…"></textarea>
@@ -153,7 +153,7 @@
   <div class="wrap">
     <span>© 2026 Аделина Станева – психолог</span>
     <nav class="flinks" aria-label="Бърза навигация"><a href="/">Начало</a><a href="/uslugi/">С какво помагам</a><a href="/za-men/">За мен</a><a href="/tseni/">Цени</a><a href="/statii/">Статии</a><a href="/instrumenti/">Инструменти</a><a href="/kontakt/">Записване</a></nav>
-    <span class="flegal"><a href="/poveritelnost/">Поверителност</a> · <a href="/biskvitki/">Бисквитки</a></span>
+    <span class="flegal"><a href="/poveritelnost/">Поверителност</a><a href="/biskvitki/">Бисквитки</a></span>
     <span>Сайт: <a href="https://velkoww.com" target="_blank" rel="noopener">velkoww.com</a></span>
   </div>
 </footer>
@@ -166,7 +166,6 @@
     (() => {
       const KEY = 'adelina-mood-journal-v1';
       const labels = {1:'Трудно',2:'Не много добре',3:'Неутрално',4:'Добре',5:'Чудесно'};
-      const emojis = {1:'😞',2:'😕',3:'😐',4:'🙂',5:'😊'};
       let selected = 0;
       const status = document.getElementById('mood-status');
       const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -177,7 +176,7 @@
         if (!items.length) { host.innerHTML = '<p class="privacy-note">Все още няма записи.</p>'; return; }
         host.replaceChildren(...items.map(item => {
           const row = document.createElement('div'); row.className='entry';
-          const a = document.createElement('span'); a.textContent = emojis[item.mood] + ' ' + labels[item.mood];
+          const a = document.createElement('span'); a.textContent = labels[item.mood];
           const b = document.createElement('span'); b.textContent = new Date(item.date).toLocaleString('bg-BG',{dateStyle:'medium',timeStyle:'short'});
           row.append(a,b); return row;
         }));
