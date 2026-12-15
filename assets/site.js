@@ -301,7 +301,8 @@
       const first = iqA.history === 0;
       iqSum.innerHTML = `<p class="iq-k">${T('Вашата заявка', 'Your request')}</p><h3>${sess}</h3>` +
         `<p class="iq-d">${first ? T('На първата среща ще поговорим какво ви води и как бихме могли да работим. Не е нужно да се подготвяте.', 'In the first session we will talk about what brings you here and how we could work together. No preparation needed.') : T('Ще продължим от там, докъдето сте стигнали.', 'We will continue from where you are now.')}</p>` +
-        `<dl><div><dt>${T('Тема', 'Topic')}</dt><dd>${iqLabel('topic')}</dd></div><div><dt>${T('Продължителност', 'Length')}</dt><dd>${T('50 минути', '50 minutes')}</dd></div><div><dt>${T('Цена', 'Price')}</dt><dd>40 €</dd></div></dl>` +
+        `<dl><div><dt>${T('Тема', 'Topic')}</dt><dd>${iqLabel('topic')}</dd></div>${meet[2] !== 1 ? `<div><dt>${T('Кабинет', 'Office')}</dt><dd>${T('ул. „Свиленица“, Петте кьошета', 'Svilenitsa St., Pette Kyosheta')}</dd></div>` : ''}<div><dt>${T('Продължителност', 'Length')}</dt><dd>${T('50 минути', '50 minutes')}</dd></div><div><dt>${T('Цена', 'Price')}</dt><dd>40 €</dd></div></dl>` +
+        (meet[2] !== 1 ? `<a class="iq-map" href="https://www.google.com/maps/place/?q=place_id:ChIJZTbUB7-FqkAR9RsbqujwOuU" target="_blank" rel="noopener">${T('Упътване до кабинета в Google Maps', 'Directions to the office in Google Maps')} ↗</a>` : '') +
         `<button type="button" class="qlink iq-edit">${T('Промени отговорите', 'Change my answers')}</button>`;
       iq.hidden = true;
       iqSum.hidden = false;
