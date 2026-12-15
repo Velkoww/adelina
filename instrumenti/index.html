@@ -11,7 +11,8 @@
 <!-- ДЕМО: махнете noindex при пускане на истинския домейн и сменете adelina-demo.velkow.workers.dev с него навсякъде -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://adelina-demo.velkow.workers.dev/instrumenti/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:site_name" content="Аделина Станева – психолог">
@@ -49,19 +50,21 @@
     .mood[aria-pressed=true]{border:2px solid var(--topic-ic);background:color-mix(in srgb,var(--topic-ic) 12%,transparent)}
     .tool-label{display:block;font-weight:650;margin:16px 0 7px}
     .tool-input{width:100%;border:1px solid var(--bl);border-radius:12px;padding:12px 14px;background:transparent;color:inherit;font:inherit;min-height:48px}
-    .tool-btn{border:0;border-radius:999px;background:#563a59;color:white;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer;margin:14px 8px 0 0}
+    .tool-btn{border:0;border-radius:10px;background:var(--accent-bg);color:var(--accent-ink);min-height:48px;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer;margin:14px 8px 0 0}
     .tool-btn.secondary{background:transparent;color:inherit;border:1px solid var(--bl)}
     .tool-status{min-height:26px;margin-top:12px;color:var(--soft);font-size:.92rem}
     .entries{margin-top:22px;border-top:1px solid var(--bl);padding-top:16px}
     .entry{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
     .entry span:last-child{color:var(--soft);text-align:right}
     .breath-area{display:grid;place-items:center;min-height:255px;text-align:center}
-    .breath-orb{width:128px;height:128px;border-radius:50%;background:#b98da6;box-shadow:0 12px 38px rgba(86,58,89,.2);transform:scale(1);transition:transform 4s ease-in-out}
+    .breath-orb{width:128px;height:128px;margin:0 auto;border-radius:50%;background:#b98da6;box-shadow:0 12px 38px rgba(86,58,89,.2);transform:scale(1);transition:transform 4s ease-in-out}
     .breath-orb.expand{transform:scale(1.45);transition-duration:4s}
     .breath-caption{font-weight:650;margin-top:36px}
     .privacy-note{font-size:.85rem;line-height:1.6;color:var(--soft);margin-top:18px}
     
-    @media(max-width:760px){.tools-grid{grid-template-columns:1fr}.mood-options{gap:5px}.mood{min-height:72px}}
+    @media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+    .breath-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}.breath-btns .tool-btn{margin:0}
+    @media(max-width:560px){.mood-options{grid-template-columns:1fr;gap:8px}.mood{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 16px;text-align:left}.mood-ic{margin:0;width:26px;height:26px}.mood small{font-size:1rem}}
     @media(prefers-reduced-motion:reduce){.breath-orb{transition:none!important}}
   </style>
 </head>
@@ -69,7 +72,7 @@
 <a class="skip" href="#main">Към основното съдържание</a>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="/"><i>Ψ</i><span>Аделина Станева</span></a>
+    <a class="logo" href="/"><i><svg class="lgm" viewBox="4 12 56 46" aria-hidden="true"><path class="l1" d="M8 54V32a14 14 0 0 1 28 0v22"/><path class="l2" d="M28 54V32a14 14 0 0 1 28 0v22"/></svg></i><span>Аделина Станева</span></a>
     <nav class="links" aria-label="Основна навигация"><a href="/">Начало</a><a href="/uslugi/">С какво помагам</a><a href="/za-men/">За мен</a><a href="/tseni/">Цени</a><a href="/statii/">Статии</a><a href="/instrumenti/" aria-current="page">Инструменти</a><a href="/kontakt/">Записване</a></nav>
     <div class="acts">
       <button class="ib th" id="th" type="button" aria-label="Светла или тъмна тема" title="Светла / тъмна тема">
@@ -140,8 +143,8 @@
               <p class="tool-status" id="breath-count">Натиснете „Започни“ за кратка сесия.</p>
             </div>
           </div>
-          <button class="tool-btn" id="breath-start" type="button">Започни</button>
-          <button class="tool-btn secondary" id="breath-stop" type="button" disabled>Спри</button>
+          <div class="breath-btns"><button class="tool-btn" id="breath-start" type="button">Започни</button>
+          <button class="tool-btn secondary" id="breath-stop" type="button" disabled>Спри</button></div>
           <p class="privacy-note">Това е общо упражнение за пауза, а не медицинска препоръка. Изберете естествено и ненасилено дишане.</p>
         </section>
       </div>

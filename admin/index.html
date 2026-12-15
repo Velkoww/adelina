@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Панел | Аделина Станева</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
 :root{--bg:#f6f2ec;--card:#fffdf9;--ink:#2a1c2d;--soft:#6e6270;--line:#e6ddd2;--plum:#3d2740;--gold:#c99a4a;--rose:#efe1dc;--err:#a3342f;--ok:#3f6b4a}
@@ -17,7 +18,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:12px;height:62px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--gold);display:grid;place-items:center;font:700 20px Literata,serif;color:var(--ink)}
+.logo{width:40px;height:34px;display:grid;place-items:center}.logo .lgm{width:100%;height:100%;fill:none;stroke-width:4.5;stroke-linecap:round}.logo .l1{stroke:currentColor}.logo .l2{stroke:#bd9560}
 header b{font-family:Literata,serif;font-size:18px}
 header .sp{flex:1}
 .btn{border:1px solid var(--plum);background:var(--plum);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -82,8 +83,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="logo">Ψ</span><b>Панел</b>
-  <nav class="hnav" id="hnav" hidden><button type="button" data-go="req">Заявки<span class="cnt" id="newCnt" hidden></span></button><button type="button" data-go="list">Статии</button></nav>
+<header><div class="wrap"><span class="logo"><svg class="lgm" viewBox="4 12 56 46" aria-hidden="true"><path class="l1" d="M8 54V32a14 14 0 0 1 28 0v22"/><path class="l2" d="M28 54V32a14 14 0 0 1 28 0v22"/></svg></span><b>Панел</b>
+  <nav class="hnav" id="hnav" hidden><button type="button" data-go="req">Заявки<span class="cnt" id="newCnt" hidden></span></button><button type="button" data-go="rev">Отзиви<span class="cnt" id="revCnt" hidden></span></button><button type="button" data-go="list">Статии</button></nav>
   <span class="sp"></span>
   <span id="who" class="hint" style="margin:0"></span>
   <button class="btn o s" id="btnPw" hidden>Парола</button>
@@ -110,6 +111,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
     <div class="tabs filt" style="margin:0"><button type="button" class="on" data-f="all">Всички</button><button type="button" data-f="new">Нови</button><button type="button" data-f="done">Обработени</button></div></div>
   <p class="hint">Заявките се изтриват автоматично 12 месеца след изпращането им.</p>
   <div class="card" style="margin-top:14px" id="reqList"></div>
+</section>
+
+<!-- ОТЗИВИ -->
+<section id="vRev" hidden>
+  <div class="row"><h1 style="flex:1">Отзиви</h1>
+    <div class="tabs rfilt" style="margin:0"><button type="button" class="on" data-rf="pending">Чакат</button><button type="button" data-rf="approved">Публикувани</button><button type="button" data-rf="hidden">Скрити</button></div></div>
+  <p class="hint">Отзивите от сайта се показват публично само след „Публикувай“. Не редактирайте текста – публикувайте го както е или го скрийте.</p>
+  <div class="card" style="margin-top:14px" id="revList"></div>
 </section>
 
 <!-- СПИСЪК -->
@@ -206,12 +215,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 <script>
 const API = location.pathname.replace(/\/+$/, '').replace(/\/[^/]*\.html$/, '') + '/api';
 const $ = s => document.querySelector(s);
-const views = ['vLogin', 'vReq', 'vList', 'vEdit', 'vPw'];
+const views = ['vLogin', 'vReq', 'vRev', 'vList', 'vEdit', 'vPw'];
 let me = null, cur = null, dirty = false, fileTarget = null;
 
 function show(v) {
   views.forEach(x => $('#' + x).hidden = x !== v); scrollTo(0, 0);
-  document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('on', (b.dataset.go === 'req' && v === 'vReq') || (b.dataset.go === 'list' && (v === 'vList' || v === 'vEdit'))));
+  document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('on', (b.dataset.go === 'req' && v === 'vReq') || (b.dataset.go === 'rev' && v === 'vRev') || (b.dataset.go === 'list' && (v === 'vList' || v === 'vEdit'))));
 }
 function msg(el, text, ok) { $(el).innerHTML = text ? `<p class="msg ${ok ? 'k' : 'e'}"></p>` : ''; if (text) $(el).firstChild.textContent = text; }
 async function call(path, opts = {}) {
@@ -416,7 +425,43 @@ $('#reqList').addEventListener('click', async e => {
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
   reqFilter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); drawReqs();
 });
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => b.dataset.go === 'req' ? loadReqs() : loadList());
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => b.dataset.go === 'req' ? loadReqs() : b.dataset.go === 'rev' ? loadRevs() : loadList());
+
+/* ---- отзиви ---- */
+let revs = [], revFilter = 'pending';
+const ST = { pending: 'Чака одобрение', approved: 'Публикуван', hidden: 'Скрит' };
+function revCount() { const n = revs.filter(r => r.status === 'pending').length; $('#revCnt').hidden = !n; $('#revCnt').textContent = n; }
+function drawRevs() {
+  const box = $('#revList');
+  const list = revs.filter(r => r.status === revFilter);
+  if (!list.length) { box.innerHTML = '<p class="hint" style="margin:0">Няма отзиви тук.</p>'; return; }
+  box.innerHTML = list.map(r => `<div class="rq ${r.status === 'pending' ? 'new' : ''}" data-id="${r.id}">
+    <div class="h"><b>${esc(r.name)}</b><span class="tag">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>${r.lang === 'en' ? '<span class="tag">EN</span>' : ''}<time>${esc(when(r.created_at))}</time></div>
+    <div class="m">${esc(r.text)}</div>
+    <div class="a">${r.status !== 'approved' ? '<button class="btn s" data-st="approved">Публикувай</button>' : ''}${r.status !== 'hidden' ? '<button class="btn o s" data-st="hidden">Скрий</button>' : ''}<button class="btn d s" data-st="del">Изтрий</button></div>
+  </div>`).join('');
+}
+async function loadRevs() {
+  if (dirty && !confirm('Има незапазени промени. Да се откажа ли от тях?')) return;
+  dirty = false; show('vRev');
+  $('#revList').innerHTML = '<p class="hint" style="margin:0">Зареждане…</p>';
+  try { revs = await call('/reviews'); revCount(); drawRevs(); }
+  catch (err) { $('#revList').innerHTML = ''; msg('#revList', err.message); }
+}
+$('#revList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-st]'); if (!b) return;
+  const id = Number(b.closest('.rq').dataset.id); const r = revs.find(x => x.id === id);
+  try {
+    if (b.dataset.st === 'del') {
+      if (!confirm('Да изтрия ли отзива на ' + r.name + ' завинаги?')) return;
+      await call('/reviews/' + id, { method: 'DELETE' }); revs = revs.filter(x => x.id !== id);
+    } else { await call('/reviews/' + id, { method: 'PUT', body: { status: b.dataset.st } }); r.status = b.dataset.st; }
+    revCount(); drawRevs();
+  } catch (err) { alert(err.message); }
+});
+document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => {
+  revFilter = b.dataset.rf; document.querySelectorAll('[data-rf]').forEach(x => x.classList.toggle('on', x === b)); drawRevs();
+});
 
 /* старт */
 async function start() {
@@ -426,7 +471,7 @@ async function start() {
   if (!me) { show('vLogin'); return; }
   $('#btnPw').hidden = !me || me.mustChange;
   $('#hnav').hidden = !me || me.mustChange;
-  if (me.mustChange) openPw(); else loadReqs();
+  if (me.mustChange) openPw(); else { loadReqs(); call('/reviews').then(x => { revs = x; revCount(); }).catch(() => {}); }
 }
 start();
 </script>

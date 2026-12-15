@@ -424,6 +424,59 @@
     });
   }
 
+  /* 6г. Отзиви от сайта: одобрените се добавят към реда с отзиви; формата праща нов отзив за одобрение */
+  if (rl) {
+    fetch('/api/otzivi').then((r) => (r.ok ? r.json() : [])).then((list) => {
+      if (!Array.isArray(list) || !list.length) return;
+      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      rl.insertAdjacentHTML('afterbegin', list.map((v) => `<figure class="rc"><q>${esc(v.text)}</q><figcaption class="who"><i>${esc(v.name.trim()[0] || '•')}</i><span>${esc(v.name)}<br>${T('Отзив от сайта', 'Review on this site')}</span></figcaption></figure>`).join(''));
+      const cards = [...rl.querySelectorAll('.rc')];
+      cards.forEach((c, i) => {
+        c.setAttribute('role', 'group');
+        c.setAttribute('aria-roledescription', T('отзив', 'review'));
+        c.setAttribute('aria-label', T(`${i + 1} от ${cards.length}`, `${i + 1} of ${cards.length}`));
+      });
+    }).catch(() => {});
+  }
+  const rvd = document.getElementById('rvd');
+  const rvf = document.getElementById('rvf');
+  if (rvd && rvf && typeof rvd.showModal === 'function') {
+    const msgEl = document.getElementById('rvmsg');
+    document.querySelectorAll('[data-rv-open]').forEach((b) => b.addEventListener('click', () => { rvd.showModal(); rvf.querySelector('#rvn').focus(); }));
+    rvd.querySelector('[data-rv-close]').addEventListener('click', () => rvd.close());
+    rvd.addEventListener('click', (e) => { if (e.target === rvd) rvd.close(); });
+    rvf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(rvf);
+      const data = { name: f.get('name'), rating: Number(f.get('rating')), text: f.get('text'), consent: f.get('consent') === 'on', website: f.get('website'), lang: EN ? 'en' : 'bg' };
+      const bad = !String(data.name || '').trim() ? '#rvn' : String(data.text || '').trim().length < 10 ? '#rvt' : !data.consent ? '[name=consent]' : '';
+      rvf.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+      if (bad) {
+        const el = rvf.querySelector(bad); el.setAttribute('aria-invalid', 'true'); el.focus();
+        msgEl.textContent = bad === '#rvn' ? T('Моля, напишете име или инициали.', 'Please enter a name or initials.')
+          : bad === '#rvt' ? T('Моля, напишете поне едно изречение.', 'Please write at least one sentence.')
+          : T('Моля, отбележете съгласието за публикуване.', 'Please tick the consent box.');
+        msgEl.className = 'rvmsg err'; return;
+      }
+      const btn = rvf.querySelector('[type=submit]'); btn.disabled = true;
+      msgEl.className = 'rvmsg'; msgEl.textContent = T('Изпращане…', 'Sending…');
+      try {
+        const r = await fetch('/api/otziv', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || T('Отзивът не беше изпратен. Опитайте отново.', 'The review was not sent. Please try again.'));
+        rvf.reset(); msgEl.textContent = '';
+        // Изглед „Благодарим“ вместо формата; при следващо отваряне формата е отново празна
+        const ty = document.createElement('div');
+        ty.className = 'rvty';
+        ty.innerHTML = `<h2 tabindex="-1">${T('Благодарим!', 'Thank you!')}</h2><p>${T('Отзивът ще се появи на сайта, след като Аделина го прегледа.', 'Your review will appear on the site once Adelina has read it.')}</p><button class="btn primary" type="button">${T('Затвори', 'Close')}</button>`;
+        rvf.hidden = true; rvd.append(ty); ty.querySelector('h2').focus();
+        ty.querySelector('button').addEventListener('click', () => rvd.close());
+        rvd.addEventListener('close', () => { ty.remove(); rvf.hidden = false; }, { once: true });
+      } catch (err) { msgEl.className = 'rvmsg err'; msgEl.textContent = err.message; }
+      finally { btn.disabled = false; }
+    });
+  }
+
   /* 6в. Картата на Google се зарежда чак след клик (дотогава Google не получава нищо) */
   document.querySelectorAll('.map[data-src]').forEach((m) => {
     const b = m.querySelector('.map-on');
@@ -522,7 +575,10 @@
   if (acts) {
     const path = location.pathname.replace(/index\.html$/, '');
     const pair = PAIRS.find(([bg, en]) => (EN ? en : bg) === path);
-    const target = pair ? (EN ? pair[0] : pair[1]) : (EN ? '/' : '/en/');
+    // Първо: страницата на другия език от <link rel="alternate" hreflang> (напр. подстраниците на услугите)
+    const alt = document.querySelector(`link[rel="alternate"][hreflang="${EN ? 'bg' : 'en'}"]`);
+    const altPath = alt ? new URL(alt.href).pathname : '';
+    const target = altPath && altPath !== path ? altPath : pair ? (EN ? pair[0] : pair[1]) : (EN ? '/' : '/en/');
     const a = document.createElement('a');
     a.className = 'ib lg';
     a.href = target;

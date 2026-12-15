@@ -76,6 +76,27 @@ async function notFound(env, req) {
 }
 
 /* ---------- Публична част ---------- */
+// Отзив от сайта: записва се като „чака одобрение“ и Аделина получава имейл
+async function newReview(req, env, ctx) {
+  const d = await body(req);
+  if (clip(d.website, 100)) return json({ ok: true });            // honeypot – бот
+  const en = d.lang === 'en';
+  const t = (bg, e) => (en ? e : bg);
+  const name = clip(d.name, 60), text = clip(d.text, 1500), rating = Math.round(Number(d.rating));
+  if (name.length < 2) return json({ error: t('Моля, напишете име или инициали.', 'Please enter a name or initials.') }, 422);
+  if (!(rating >= 1 && rating <= 5)) return json({ error: t('Моля, изберете оценка от 1 до 5.', 'Please choose a rating from 1 to 5.') }, 422);
+  if (text.length < 10) return json({ error: t('Отзивът е твърде кратък.', 'The review is too short.') }, 422);
+  if (d.consent !== true) return json({ error: t('Моля, отбележете съгласието за публикуване.', 'Please tick the consent box.') }, 422);
+  const ip = await A.ipHash(req);
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE ip_hash = ? AND created_at > datetime('now', '-1 day')").bind(ip).first();
+  if ((recent?.n || 0) >= 3) return json({ error: t('Вече изпратихте отзив днес. Благодарим!', 'You have already sent a review today. Thank you!') }, 429);
+  await env.DB.prepare('INSERT INTO reviews (name, rating, text, lang, ip_hash) VALUES (?, ?, ?, ?, ?)').bind(name, rating, text, en ? 'en' : 'bg', ip).run();
+  const to = String(env.NOTIFY_EMAILS || '').split(',').map(x => x.trim()).filter(Boolean);
+  ctx.waitUntil(sendMail(env, { to, subject: `Нов отзив (${rating}/5) от ${name}`,
+    text: [`Нов отзив от сайта чака одобрение.`, '', `Име: ${name}`, `Оценка: ${rating}/5`, '', text, '', `Одобрете или скрийте го в панела: ${site(env, req)}${PANEL}/`].join('\n') }));
+  return json({ ok: true });
+}
+
 async function publicRoute(req, env, url) {
   const p = url.pathname;
   if (req.method !== 'GET' && req.method !== 'HEAD') return null;
@@ -94,6 +115,10 @@ async function publicRoute(req, env, url) {
     if (!post) return notFound(env, req);
     const others = (await published(env)).filter(o => o.slug !== post.slug);
     return html(articlePage(post, others, site(env, req)));
+  }
+  if (p === '/api/otzivi') {
+    const { results } = await env.DB.prepare("SELECT id, name, rating, text, created_at FROM reviews WHERE status = 'approved' ORDER BY id DESC LIMIT 50").all();
+    return json(results, 200, { 'cache-control': 'public, max-age=300' });
   }
   if (p === '/sitemap.xml') {
     const [sm, posts] = await Promise.all([asset(env, req, '/sitemap.xml'), published(env)]);
@@ -218,6 +243,23 @@ async function api(req, env, url) {
     return json({ ok: true });
   }
 
+  // --- отзиви ---
+  if (p === '/reviews' && req.method === 'GET') {
+    const { results } = await env.DB.prepare('SELECT id, name, rating, text, lang, status, created_at FROM reviews ORDER BY id DESC LIMIT 500').all();
+    return json(results);
+  }
+  const vm = p.match(/^\/reviews\/(\d+)$/);
+  if (vm && req.method === 'PUT') {
+    const st = (await body(req)).status;
+    if (!['pending', 'approved', 'hidden'].includes(st)) return json({ error: 'bad_status' }, 422);
+    await env.DB.prepare('UPDATE reviews SET status = ? WHERE id = ?').bind(st, Number(vm[1])).run();
+    return json({ ok: true });
+  }
+  if (vm && req.method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM reviews WHERE id = ?').bind(Number(vm[1])).run();
+    return json({ ok: true });
+  }
+
   // --- снимки ---
   if (p === '/images' && req.method === 'POST') {
     const type = req.headers.get('content-type') || '';
@@ -239,6 +281,11 @@ export default {
         if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
         if (!sameOrigin(req, url)) return json({ error: 'bad_origin' }, 403);
         return await newRequest(req, env, ctx);
+      }
+      if (url.pathname === '/api/otziv') {
+        if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+        if (!sameOrigin(req, url)) return json({ error: 'bad_origin' }, 403);
+        return await newReview(req, env, ctx);
       }
       if (url.pathname.startsWith(API + '/')) return await api(req, env, url);
       if (url.pathname === PANEL) return Response.redirect(url.origin + PANEL + '/', 301);

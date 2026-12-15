@@ -14,7 +14,8 @@
 <link rel="alternate" hreflang="bg" href="https://adelina-demo.velkow.workers.dev/za-men/">
 <link rel="alternate" hreflang="en" href="https://adelina-demo.velkow.workers.dev/en/about/">
 <link rel="alternate" hreflang="x-default" href="https://adelina-demo.velkow.workers.dev/za-men/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c99a4a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%232a1c2d' font-family='Georgia,serif'%3E%CE%A8%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:site_name" content="Аделина Станева – психолог">
@@ -41,7 +42,7 @@
 <a class="skip" href="#main">Към основното съдържание</a>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="/"><i>Ψ</i><span>Аделина Станева</span></a>
+    <a class="logo" href="/"><i><svg class="lgm" viewBox="4 12 56 46" aria-hidden="true"><path class="l1" d="M8 54V32a14 14 0 0 1 28 0v22"/><path class="l2" d="M28 54V32a14 14 0 0 1 28 0v22"/></svg></i><span>Аделина Станева</span></a>
     <nav class="links" aria-label="Основна навигация"><a href="/">Начало</a><a href="/uslugi/">С какво помагам</a><a href="/za-men/" aria-current="page">За мен</a><a href="/tseni/">Цени</a><a href="/statii/">Статии</a><a href="/instrumenti/">Инструменти</a><a href="/kontakt/">Записване</a></nav>
     <div class="acts">
       <button class="ib th" id="th" type="button" aria-label="Светла или тъмна тема" title="Светла / тъмна тема">
@@ -125,7 +126,25 @@
       <div class="rnav"><button type="button" id="rp" aria-label="Предишен отзив">←</button><button type="button" id="rn" aria-label="Следващ отзив">→</button></div>
     </div>
     <div class="rl" id="rl" tabindex="0" aria-label="Отзиви"><figure class="rc"><q>Не съм вярвала, че подобен разговор ще ми даде отговори на толкова много въпроси. Отговорите се криели дълбоко в мен. Благодаря. Препоръчвам.</q><figcaption class="who"><i>С</i><span>Светла П.<br>Google</span></figcaption></figure><figure class="rc"><q>Не мога да кажа колко много ми помогна за много кратко време. Много търпелива и с уникален индивидуален подход.</q><figcaption class="who"><i>А</i><span>Алекси М.<br>Google</span></figcaption></figure><figure class="rc"><q>Никога не съм мислил, че разговорите с терапевт могат да ми помогнат толкова много. Чувствам се по-спокоен и по-уверен в себе си.</q><figcaption class="who"><i>А</i><span>Атанас Д.<br>Google</span></figcaption></figure><figure class="rc"><q>Тя е страхотна, усмихната, позитивна, човек, на който можеш да разчиташ – истински професионалист и истински човек, което вече рядко се среща.</q><figcaption class="who"><i>С</i><span>Светла Д.<br>Google</span></figcaption></figure><figure class="rc"><q>Страхотен професионалист!</q><figcaption class="who"><i>М</i><span>Мартин П.<br>Google</span></figcaption></figure><figure class="rc"><q>Внимателна, подхожда професионално и предразполага за откровен разговор!</q><figcaption class="who"><i>Р</i><span>Радка В.<br>Супердок</span></figcaption></figure><figure class="rc"><q>Внимание, задълбочен подход, професионализъм – препоръчвам!</q><figcaption class="who"><i>А</i><span>Атанаска К.<br>Супердок</span></figcaption></figure></div>
-    <p class="rsrc">Отзивите са публикувани от клиенти в Google Maps и Супердок и са цитирани без промени. Всички отзиви: <a href="https://www.google.com/maps/place/?q=place_id:ChIJZTbUB7-FqkAR9RsbqujwOuU" target="_blank" rel="noopener">Google Maps</a> и <a href="https://superdoc.bg/lekar/adelina-staneva" target="_blank" rel="noopener">Супердок</a></p>
+    <p class="rsrc">Отзивите са публикувани от клиенти в Google Maps, Супердок и на този сайт и са цитирани без промени. Отзивите от сайта се публикуват след преглед. Всички отзиви: <a href="https://www.google.com/maps/place/?q=place_id:ChIJZTbUB7-FqkAR9RsbqujwOuU" target="_blank" rel="noopener">Google Maps</a> и <a href="https://superdoc.bg/lekar/adelina-staneva" target="_blank" rel="noopener">Супердок</a></p>
+    <p class="rwrite"><button type="button" class="btn outline" data-rv-open>Напишете отзив</button></p>
+    <dialog class="rvd" id="rvd" aria-labelledby="rvd-h">
+      <form class="rvf" id="rvf" novalidate>
+        <h2 id="rvd-h">Вашият отзив</h2>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="rvn">Име или инициали</label>
+        <input id="rvn" name="name" maxlength="60" autocomplete="name" required aria-describedby="rvn-h">
+        <small id="rvn-h">Например „Мария К.“. Ще се вижда до отзива.</small>
+        <fieldset class="rvs"><legend>Оценка</legend><div class="rvs-row"><input type="radio" name="rating" id="rv5" value="5" checked><label for="rv5" title="5 звезди"><span class="sr-only">5 звезди</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></label><input type="radio" name="rating" id="rv4" value="4"><label for="rv4" title="4 звезди"><span class="sr-only">4 звезди</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></label><input type="radio" name="rating" id="rv3" value="3"><label for="rv3" title="3 звезди"><span class="sr-only">3 звезди</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></label><input type="radio" name="rating" id="rv2" value="2"><label for="rv2" title="2 звезди"><span class="sr-only">2 звезди</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></label><input type="radio" name="rating" id="rv1" value="1"><label for="rv1" title="1 звезда"><span class="sr-only">1 звезда</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></label></div></fieldset>
+        <label for="rvt">Какво бихте споделили?</label>
+        <textarea id="rvt" name="text" rows="5" minlength="10" maxlength="1500" required aria-describedby="rvt-h"></textarea>
+        <small id="rvt-h">Не пишете подробности за здравето си или за други хора.</small>
+        <label class="rvc"><input type="checkbox" name="consent" required> <span>Съгласен/на съм отзивът да бъде публикуван на сайта с името, което посочих.</span></label>
+        <p class="rvnote">Отзивът се появява на сайта, след като Аделина го прегледа.</p>
+        <p class="rvmsg" id="rvmsg" role="status"></p>
+        <div class="rvb"><button class="btn primary" type="submit">Изпрати отзива</button><button class="btn outline" type="button" data-rv-close>Затвори</button></div>
+      </form>
+    </dialog>
   </div>
 </section>
 
