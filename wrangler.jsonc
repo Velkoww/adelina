@@ -26,7 +26,7 @@
     "MAIL_FROM": "noreply@velkoww.com",
     "MAIL_FROM_NAME": "Сайт – Аделина Станева",
     // Къде отиват известията за нови заявки (разделени със запетая). Добавете имейла на Аделина.
-    "NOTIFY_EMAILS": ""
+    "NOTIFY_EMAILS": "a.staneva-psyhology@abv.bg"
   },
   // Всеки ден: почистване на изтекли сесии и стари опити за вход.
   "triggers": { "crons": ["20 3 * * *"] },
