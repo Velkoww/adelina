@@ -25,10 +25,10 @@ export function card(p) {
   const ck = COLORS[p.color] ? p.color : 'roza';
   const url = `/statii/${p.slug}/`;
   const excerpt = p.excerpt || p.description || '';
-  const cover = p.image
-    ? `<div class="cv cv-img"><img src="${esc(p.image)}" alt="" loading="lazy"></div>`
-    : `<div class="cv cv-${ck}"><span class="d1" style="width:160px;height:160px;right:-30px;top:-50px;"></span><span class="d2" style="width:90px;height:90px;left:24px;bottom:-30px;"></span></div>`;
-  return `<article class="ar">${cover}<div class="bd"><div class="mt">${readtime(p)} мин четене</div><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p><a class="more" href="${url}" aria-label="Прочетете: ${esc(p.title)}">Прочетете статията</a></div></article>`;
+  // Целият ред е един линк (заглавието се разтяга върху реда с ::after) – една спирка с Tab
+  const topic = p.tema ? `<span class="tp">${esc(p.tema)}</span>` : '';
+  const img = p.image ? `<div class="cv"><img src="${esc(p.image)}" alt="" loading="lazy"></div>` : '';
+  return `<article class="ar c-${ck}"><div class="am">${topic}<span>${readtime(p)} мин четене</span></div><div class="ab"><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p></div>${img}</article>`;
 }
 
 export function renderBody(md, site) {

@@ -414,39 +414,29 @@
     });
   }
 
-  /* 6б. Отзиви като акордеон – винаги един отворен (структура по 21st „Testimonial Section“).
-     Без JS картите си остават както са, с целия текст. */
+  /* 6б. Отзиви: целият текст се вижда; всяка карта се чете като „отзив, 3 от 7“ */
   if (rl) {
     const cards = [...rl.querySelectorAll('.rc')];
     cards.forEach((c, i) => {
-      const q = c.querySelector('q'), who = c.querySelector('.who'), sp = who && who.querySelector('span');
-      if (!q || !sp) return;
-      const [nm, meta = ''] = sp.innerHTML.split(/<br\s*\/?>/i);
-      const src = meta.replace(/★/g, '').replace(/^[\s·]+/, '').trim();
-      const id = `rcq${i}`;
-      c.classList.add('acc');
       c.setAttribute('role', 'group');
       c.setAttribute('aria-roledescription', T('отзив', 'review'));
       c.setAttribute('aria-label', T(`${i + 1} от ${cards.length}`, `${i + 1} of ${cards.length}`));
-      c.innerHTML = `<div class="rc-h"><i aria-hidden="true">${who.querySelector('i').textContent}</i><span class="rc-r" aria-label="${T('Оценка 5 от 5', 'Rated 5 out of 5')}">★ 5/5</span></div>` +
-        `<div class="rc-id"><span><b>${nm.trim()}</b><small>${src}</small></span>` +
-        `<span class="rc-act"><span class="rc-hint" aria-hidden="true">${T('Виж ревюто', 'Read review')}<svg viewBox="0 0 20 12"><path d="M1 6h16M12 1.5 17 6l-5 4.5"/></svg></span><button type="button" class="rc-t" aria-expanded="false" aria-controls="${id}" aria-label="${T('Прочетете отзива на', 'Read the review by')} ${nm.trim()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></span></div>` +
-        `<div class="rc-q" id="${id}"><div><q>${q.innerHTML}</q></div></div>`;
     });
-    const open = (c) => cards.forEach((x) => {
-      const on = x === c;
-      x.classList.toggle('open', on);
-      const b = x.querySelector('.rc-t');
-      if (b) b.setAttribute('aria-expanded', on);
-    });
-    rl.addEventListener('click', (e) => {
-      const c = e.target.closest('.rc.acc');
-      if (!c) return;
-      if (c.classList.contains('open') && e.target.closest('.rc-t')) open(null);
-      else open(c);
-    });
-    if (cards[0]) open(cards[0]);
   }
+
+  /* 6в. Картата на Google се зарежда чак след клик (дотогава Google не получава нищо) */
+  document.querySelectorAll('.map[data-src]').forEach((m) => {
+    const b = m.querySelector('.map-on');
+    if (!b) return;
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = m.dataset.src;
+      f.title = m.dataset.title || '';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      m.replaceChildren(f);
+      f.focus();
+    });
+  });
 
   /* 7. Плавно появяване при скрол */
   const targets = document.querySelectorAll('.rv, .rv-stagger');
