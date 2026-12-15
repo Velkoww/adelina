@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbf8f5">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#1c181a":"#fbf8f5"}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#252323":"#fbf8f5"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Инструменти за лично благополучие – Аделина Станева</title>
 <meta name="description" content="Дневник на настроението и кратко упражнение за спокойно дишане. Записите остават само във вашия браузър.">
@@ -39,13 +39,13 @@
     .tools-intro h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:10px 0 14px;color:var(--ink,#252323)}
     .tools-intro p{line-height:1.7;color:var(--soft)}
     .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-    .tool-card{background:var(--card,#fff);border:1px solid var(--bl);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 40px rgba(48,36,51,.06)}
+    .tool-card{background:var(--card);border:1px solid var(--bl);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:none}
     .tool-card h2{font-family:var(--font-display);font-size:1.65rem;margin:0 0 8px;color:var(--ink,#252323)}
     .tool-card>p{color:var(--soft);line-height:1.6}
     .mood-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 16px}
     .mood{border:1px solid var(--bl);background:transparent;border-radius:14px;padding:12px 4px;cursor:pointer;color:inherit;min-height:78px}
     .mood-ic{display:block;width:30px;height:30px;margin:0 auto 6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.mood-ic .f{fill:currentColor;stroke:none}.mood small{font-size:.75rem}
-    .mood[aria-pressed=true]{border:2px solid var(--topic-ic);background:color-mix(in srgb,var(--topic-ic) 12%,transparent)}
+    .mood[aria-pressed=true]{border:2px solid var(--topic-ic);background:var(--rose)}
     .tool-label{display:block;font-weight:650;margin:16px 0 7px}
     .tool-input{width:100%;border:1px solid var(--bl);border-radius:12px;padding:12px 14px;background:transparent;color:inherit;font:inherit;min-height:48px}
     .tool-btn{border:0;border-radius:10px;background:var(--accent-bg);color:var(--accent-ink);min-height:48px;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer;margin:14px 8px 0 0}

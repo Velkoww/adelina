@@ -7,7 +7,7 @@
   const th = document.getElementById('th');
   const setMetaTheme = (theme) => {
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = theme === 'dark' ? '#1c181a' : '#fbf8f5';
+    if (m) m.content = theme === 'dark' ? '#252323' : '#fbf8f5';
     const cs = document.querySelector('meta[name="color-scheme"]');
     if (cs) cs.content = theme;
   };
