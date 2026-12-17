@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from services_data import SERVICES
+from services_seo import SEO
 
 SITE = 'https://adelinastaneva.com'
 TXT = {
@@ -18,19 +19,21 @@ TXT = {
          'cta_p': 'Първата среща е разговор, в който се опознаваме и решаваме заедно как да продължим. 50 минути, на живо на Петте кьошета или онлайн.',
          'book': 'Запишете час', 'call': 'Обадете се', 'tel': '088 507 0842',
          'urgent': 'Ако мислите да си навредите или сте в непосредствена опасност, обадете се веднага на 112.',
-         'all': 'Всички теми', 'suffix': 'Психолог Аделина Станева | София', 'lang': 'bg'},
+         'all': 'Всички теми', 'faq': 'Често задавани въпроси', 'rel': 'Вижте още', 'prices': 'Цени и чести въпроси', 'prices_url': '/tseni/', 'lang': 'bg'},
   'en': {'home': 'Home', 'parent': 'How I help', 'parent_url': '/en/services/', 'contact': '/en/contact/',
          'cta_h': 'Would you like to talk?',
          'cta_p': 'The first session is a conversation to get to know each other and decide together how to continue. 50 minutes, in person at Pette Kyosheta or online.',
          'book': 'Book a session', 'call': 'Call', 'tel': '+359 88 507 0842',
          'urgent': 'If you are thinking of harming yourself or are in immediate danger, call 112 now.',
-         'all': 'All topics', 'suffix': 'Psychologist Adelina Staneva | Sofia', 'lang': 'en'},
+         'all': 'All topics', 'faq': 'Frequently asked questions', 'rel': 'See also', 'prices': 'Prices and FAQ', 'prices_url': '/en/prices/', 'lang': 'en'},
 }
 
 def body(blocks):
     out = []
     for kind, val in blocks:
         if kind == 'h': out.append(f'<h2>{escape(val)}</h2>')
+        elif kind == 'h3': out.append(f'<h3>{escape(val)}</h3>')
+        elif kind == 'links': out.append('<ul>' + ''.join(f'<li><a href="{u}">{escape(x)}</a></li>' for u, x in val) + '</ul>')
         elif kind == 'p': out.append(f'<p>{escape(val)}</p>')
         elif kind == 'ul': out.append('<ul>' + ''.join(f'<li>{escape(x)}</li>' for x in val) + '</ul>')
     return '\n      '.join(out)
@@ -38,11 +41,19 @@ def body(blocks):
 def page(lang, s):
     t = TXT[lang]
     tpl = open(os.path.join(ROOT, 'uslugi/index.html' if lang == 'bg' else 'en/services/index.html'), encoding='utf-8').read()
-    slug, name, lead, desc = s[f'{lang}_slug'], s[f'{lang}_name'], s[f'{lang}_lead'], s[f'{lang}_desc']
+    slug, name, lead, desc = s[f'{lang}_slug'], s[f'{lang}_name'], s[f'{lang}_lead'], SEO[s['bg_slug']][lang]['desc']
+    seo = SEO[s['bg_slug']][lang]
+    by_slug = {x['bg_slug']: x for x in SERVICES}
+    links = list(seo.get('articles', []))
+    links += [(f"{t['parent_url']}{by_slug[r][lang + '_slug']}/", by_slug[r][lang + '_name']) for r in SEO[s['bg_slug']]['related']]
+    links.append((t['prices_url'], t['prices']))
+    blocks = [('p', seo['intro'])] + s[lang] + [('h', t['faq'])]
+    for q, a in seo['faq']: blocks += [('h3', q), ('p', a)]
+    blocks += [('h', t['rel']), ('links', links)]
     path = f"{t['parent_url']}{slug}/"
     bg_url, en_url = f"{SITE}/uslugi/{s['bg_slug']}/", f"{SITE}/en/services/{s['en_slug']}/"
     url = SITE + path
-    title = f"{name} – {t['suffix']}"
+    title = seo['title']
     tema = quote(s[f'{lang}_name'])
     # <head>
     h = tpl
@@ -61,7 +72,8 @@ def page(lang, s):
          'about': {'@id': f'{url}#usluga'}, 'breadcrumb': {'@id': f'{url}#bc'}},
         {'@type': 'Service', '@id': f'{url}#usluga', 'name': name, 'description': lead,
          'serviceType': 'Психологическа консултация' if lang == 'bg' else 'Psychological counselling',
-         'provider': {'@id': f'{SITE}/#kabinet'}, 'areaServed': 'София' if lang == 'bg' else 'Sofia',
+         'url': url,
+         'provider': {'@type': 'MedicalBusiness', '@id': f'{SITE}/#kabinet', 'name': 'Аделина Станева – психолог' if lang == 'bg' else 'Adelina Staneva – psychologist', 'url': SITE + '/', 'telephone': '+359885070842'}, 'areaServed': 'София' if lang == 'bg' else 'Sofia',
          'offers': {'@type': 'Offer', 'price': '40', 'priceCurrency': 'EUR'}},
         {'@type': 'BreadcrumbList', '@id': f'{url}#bc', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['home'], 'item': SITE + ('/' if lang == 'bg' else '/en/')},
@@ -75,7 +87,7 @@ def page(lang, s):
 <section class="page-head">
   <div class="wrap">
     <ol class="crumbs"><li><a href="{home}">{t['home']}</a></li><li><a href="{t['parent_url']}">{t['parent']}</a></li><li aria-current="page">{escape(name)}</li></ol>
-    <h1>{escape(name)}</h1>
+    <h1>{escape(seo['h1'])}</h1>
     <p class="lead">{escape(lead)}</p>
   </div>
 </section>
@@ -83,7 +95,7 @@ def page(lang, s):
 <section class="band svc-page">
   <div class="wrap">
     <div class="svc-text">
-      {body(s[lang])}
+      {body(blocks)}
     </div>
     <aside class="svc-cta" aria-labelledby="svc-cta-h">
       <h2 id="svc-cta-h">{t['cta_h']}</h2>

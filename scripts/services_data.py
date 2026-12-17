@@ -1,5 +1,6 @@
 # Текстове за подстраниците на услугите (/uslugi/<slug>/ и /en/services/<slug>/).
 # Генерират се със scripts/make-services.py. Пише се като обикновен текст:
+# Title, H1, description и въпросите са в services_seo.py.
 # ("h", "Заглавие"), ("p", "Абзац"), ("ul", ["точка", ...]).
 
 SERVICES = [
@@ -9,8 +10,6 @@ SERVICES = [
     "en_name": "Anxiety, panic attacks and stress",
     "bg_lead": "Постоянно напрежение, безпокойство, сърцебиене и мисли, които не спират.",
     "en_lead": "Constant tension, worry, a racing heart and thoughts that won't stop.",
-    "bg_desc": "Какво са тревожността, паническите атаки и стресът, как се проявяват и как помага психотерапията. Консултации в София (Петте кьошета) и онлайн.",
-    "en_desc": "What anxiety, panic attacks and stress are, how they show up and how therapy helps. Sessions in Sofia (Pette Kyosheta) and online.",
     "bg": [
       ("h", "Тревожност"),
       ("p", "Тревожността е естествена реакция на тялото, когато усеща опасност. Тя ни прави внимателни преди изпит или важен разговор. Проблем става, когато е постоянна, когато е по-силна от повода или когато започне да определя какво правите и какво избягвате."),
@@ -46,8 +45,6 @@ SERVICES = [
     "en_name": "Life crises and burnout",
     "bg_lead": "Когато работата, задълженията или промените в живота ви изтощават повече, отколкото можете да носите.",
     "en_lead": "When work, responsibilities or life changes drain you more than you can carry.",
-    "bg_desc": "Какво е професионалното прегаряне, как да разпознаете житейска криза и как психотерапията помага да се възстановите. София (Петте кьошета) и онлайн.",
-    "en_desc": "What burnout is, how to recognise a life crisis and how therapy helps you recover. Sessions in Sofia (Pette Kyosheta) and online.",
     "bg": [
       ("h", "Професионално прегаряне"),
       ("p", "Прегарянето е състояние на изтощение, което идва след дълъг период на стрес в работата. Световната здравна организация го описва с три признака: изтощение, което не минава с почивка, все по-голяма дистанция и цинизъм към работата и усещане, че вече не се справяте както преди."),
@@ -79,8 +76,6 @@ SERVICES = [
     "en_name": "Relationship difficulties",
     "bg_lead": "Конфликти с партньор, семейство или близки и трудност да бъдете разбрани.",
     "en_lead": "Conflicts with a partner, family or friends, and finding it hard to be understood.",
-    "bg_desc": "Повтарящи се конфликти, самота във връзката, трудни отношения със семейството. Как психотерапията помага. София (Петте кьошета) и онлайн.",
-    "en_desc": "Recurring conflicts, loneliness in a relationship, difficult family ties. How therapy helps. Sessions in Sofia (Pette Kyosheta) and online.",
     "bg": [
       ("h", "Когато отношенията тежат"),
       ("p", "Близките отношения са едновременно най-голямата ни опора и най-честият източник на болка. Трудностите рядко идват от един човек. Обикновено са модел, в който всеки реагира на другия по начин, който неусетно поддържа проблема."),
@@ -108,8 +103,6 @@ SERVICES = [
     "en_name": "Low self-esteem and insecurity",
     "bg_lead": "Самокритика, съмнения в себе си и страх да не сгрешите.",
     "en_lead": "Self-criticism, self-doubt and fear of making mistakes.",
-    "bg_desc": "Строг вътрешен критик, перфекционизъм и страх от грешки. Как психотерапията помага да изградите по-стабилна самооценка. София и онлайн.",
-    "en_desc": "A harsh inner critic, perfectionism and fear of mistakes. How therapy helps you build steadier self-esteem. Sofia and online.",
     "bg": [
       ("h", "Какво е ниската самооценка"),
       ("p", "Самооценката е начинът, по който гледаме на себе си: дали се смятаме за достатъчно добри, способни и заслужаващи. Когато е ниска, вътрешният глас е строг и рядко доволен. Успехите изглеждат като късмет, а грешките като доказателство, че нещо не е наред с вас."),
@@ -135,8 +128,6 @@ SERVICES = [
     "en_name": "Loss, separation",
     "bg_lead": "Загуба на близък човек, раздяла или край на важна връзка.",
     "en_lead": "Losing someone close, a breakup or the end of an important relationship.",
-    "bg_desc": "Скръб след загуба на близък, раздяла или развод. Какво е нормално в скръбта и как психотерапията помага. София (Петте кьошета) и онлайн.",
-    "en_desc": "Grief after losing someone close, a breakup or divorce. What is normal in grief and how therapy helps. Sofia (Pette Kyosheta) and online.",
     "bg": [
       ("h", "Скръбта след загуба"),
       ("p", "Скръбта е естествената реакция на загуба: на близък човек, на връзка, на брак, на живота, който сте си представяли. Тя не следва график и рядко е права линия. Добри дни могат да бъдат последвани от много тежки, а чувствата често са смесени: тъга, гняв, вина, облекчение, празнота."),
@@ -162,8 +153,6 @@ SERVICES = [
     "en_name": "Personal growth",
     "bg_lead": "Желание да опознаете себе си по-добре и да откриете собствените си ресурси.",
     "en_lead": "Wanting to know yourself better and discover your own resources.",
-    "bg_desc": "Терапия без „сериозен проблем“: да опознаете себе си, да вземете важно решение или да промените навик. София (Петте кьошета) и онлайн.",
-    "en_desc": "Therapy without a “serious problem”: getting to know yourself, making an important decision or changing a habit. Sofia and online.",
     "bg": [
       ("h", "Терапия без „сериозен проблем“"),
       ("p", "Не е нужно нещо да е тръгнало зле, за да отидете при психолог. Много хора идват, защото искат да разберат себе си по-добре: защо реагират по определен начин, какво наистина искат и какво ги спира."),

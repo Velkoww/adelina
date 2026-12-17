@@ -68,6 +68,20 @@ export function renderBody(md, site) {
 
 const fill = (tpl, vars) => tpl.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
 
+// Тема на статията → подстраница на услуга (вътрешна връзка в края на статията)
+const SERVICES = [
+  [/тревож|паник|панич/i, '/uslugi/trevozhnost/', 'Помощ при тревожност, панически атаки и стрес'],
+  [/прегар|бърнаут|криз|стрес/i, '/uslugi/pregaryane/', 'Помощ при професионално прегаряне и житейски кризи'],
+  [/отношени|връзк|семейств/i, '/uslugi/vzaimootnosheniya/', 'Помощ при проблеми във връзката и семейството'],
+  [/самооцен|самочувств|несигурн/i, '/uslugi/samootsenka/', 'Работа с психолог при ниска самооценка'],
+  [/загуб|раздял|развод|скръб/i, '/uslugi/zaguba-razdyala/', 'Психологическа помощ при загуба и раздяла'],
+  [/развити/i, '/uslugi/lichnostno-razvitie/', 'Личностно развитие с психолог'],
+];
+export function serviceFor(tema) {
+  const hit = SERVICES.find(([re]) => re.test(tema || ''));
+  return hit ? { url: hit[1], text: hit[2] } : { url: '/uslugi/', text: 'Психологическа помощ в София и онлайн' };
+}
+
 export function articlePage(p, others, site) {
   const url = `${site}/statii/${p.slug}/`;
   const abs = u => (/^https?:\/\//.test(u) ? u : site + u);
@@ -78,7 +92,7 @@ export function articlePage(p, others, site) {
     '@graph': [
       { '@type': 'BlogPosting', headline: p.title, description: p.description, inLanguage: 'bg',
         datePublished: p.date, dateModified: (p.updated_at || p.date).slice(0, 10), mainEntityOfPage: url, image: ogImage,
-        author: { '@type': 'Person', name: 'Аделина Станева', jobTitle: 'Психолог', url: `${site}/za-men/` },
+        author: { '@type': 'Person', '@id': `${site}/#adelina`, name: 'Аделина Станева', jobTitle: 'Психолог', url: `${site}/za-men/` },
         publisher: { '@type': 'Person', name: 'Аделина Станева', url: `${site}/` } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Начало', item: `${site}/` },
@@ -102,6 +116,8 @@ export function articlePage(p, others, site) {
     TOC: tocHtml,
     BODY: html.trim(),
     TEMA_QS: p.tema ? `?tema=${encodeURIComponent(p.tema)}` : '',
+    SERVICE_URL: serviceFor(p.tema).url,
+    SERVICE_TEXT: esc(serviceFor(p.tema).text),
     MORE: more,
   });
   return more ? page : page.replace(/\n<section class="more"[\s\S]*?<\/section>/, '');

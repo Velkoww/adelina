@@ -1036,3 +1036,8 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .qbar i,.iq-bar i{background:var(--topic-ic)}
 .btn.outline{border-color:var(--topic-ic)}
 .pause .btn{border-color:var(--gold)}
+
+/* Въпроси и свързани страници в подстраниците на услугите */
+.svc-text h3{font-size:clamp(19px,2vw,22px);line-height:1.3;margin:26px 0 8px}
+.svc-text li a,.svc-also a,.art-svc a{color:var(--ink);text-underline-offset:4px}
+.svc-also{margin-top:28px}
