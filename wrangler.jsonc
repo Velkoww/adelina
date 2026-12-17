@@ -21,7 +21,7 @@
   "send_email": [{ "name": "EMAIL" }],
   "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "vars": {
-    "SITE_URL": "https://adelina-demo.velkow.workers.dev",
+    "SITE_URL": "https://adelinastaneva.com",
     // Подател на известията (докато Аделина няма свой домейн – от velkoww.com)
     "MAIL_FROM": "noreply@velkoww.com",
     "MAIL_FROM_NAME": "Сайт – Аделина Станева",

@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from services_data import SERVICES
 
-SITE = 'https://adelina-demo.velkow.workers.dev'
+SITE = 'https://adelinastaneva.com'
 TXT = {
   'bg': {'home': 'Начало', 'parent': 'С какво помагам', 'parent_url': '/uslugi/', 'contact': '/kontakt/',
          'cta_h': 'Искате ли да поговорим?',

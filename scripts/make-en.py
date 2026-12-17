@@ -4,7 +4,7 @@ import re, sys, os, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); from en_dict import TR
 ROOT = os.path.dirname(HERE)
-SITE = 'https://adelina-demo.velkow.workers.dev'
+SITE = 'https://adelinastaneva.com'
 PAGES = {'index.html': 'en/index.html', 'uslugi/index.html': 'en/services/index.html', 'za-men/index.html': 'en/about/index.html',
          'tseni/index.html': 'en/prices/index.html', 'kontakt/index.html': 'en/contact/index.html',
          'poveritelnost/index.html': 'en/privacy/index.html', 'biskvitki/index.html': 'en/cookies/index.html', '404.html': 'en/404.html'}
