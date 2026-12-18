@@ -1135,3 +1135,29 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
   .areas .t:hover .tgo::after,.support-panel:hover .tgo::after{transform:translateX(4px)}
 }
 @media(prefers-reduced-motion:reduce){.areas .t:hover,.areas .t:hover .ic,.areas .t:hover .tgo{transform:none}}
+
+/* Topics and services */
+.nav .topic-menu{padding:0;border:0}
+.topic-menu summary{font:inherit;font-weight:600;white-space:nowrap;padding:12px 30px 12px 12px}
+.topic-menu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);top:calc(50% - 5px);right:13px}
+.topic-menu[open] summary::after{transform:rotate(225deg);top:calc(50% - 1px)}
+.links .topic-menu{position:relative}
+.links .topic-panel{position:absolute;top:calc(100% + 10px);left:-120px;width:650px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;padding:24px;background:var(--nav);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);max-height:calc(100dvh - 110px);overflow:auto}
+.nav .topic-panel a{display:block;white-space:normal;line-height:1.4;padding:9px 10px;font-size:15px}
+.topic-panel strong{display:block;padding:4px 10px 10px;font-size:16px}
+.topic-panel>div+div{border-left:1px solid var(--line);padding-left:16px}
+.mnav .topic-panel>div+div{border:0;padding:0;margin-top:12px}
+.mnav .topic-panel{padding:4px 12px 18px}
+.mnav .topic-panel a{font-size:16px}
+.review-sources{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.review-sources a{display:grid;gap:6px;min-width:170px;padding:16px 20px;border-radius:14px;border:1px solid var(--line);text-decoration:none;font-size:15px}
+.review-sources a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.review-sources strong{font-size:18px}
+.method-list{max-width:780px;margin:24px 0}
+.method-list p{max-width:65ch;line-height:1.65}
+.qual .career{display:grid;grid-template-columns:1fr;gap:24px;padding-left:28px;border-left:1px solid var(--line);margin-left:8px;max-width:860px}
+.career .qcard{position:relative}
+.career .qcard::before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid var(--topic-ic);background:var(--bg);left:-38px;top:30px}
+.career .qcard p{line-height:1.68;font-size:16px}
+.career .qcard:hover{transform:none}
+@media(max-width:600px){.review-sources a{flex:1 1 100%}.career .qcard{padding:18px}.mnav .topic-panel strong{font-size:14px}}

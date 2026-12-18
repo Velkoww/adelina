@@ -654,3 +654,70 @@
     actions.hidden = false;
   }
 }
+
+// Keep the original service link usable when scripts are disabled.
+{
+  const en = document.documentElement.lang === 'en';
+  const base = en ? '/en/services/' : '/uslugi/';
+  const topics = en ? [
+    ['anxiety','Anxiety and panic attacks'],['burnout','Burnout'],
+    ['relationships','Relationships'],['self-esteem','Self-esteem'],
+    ['loss','Loss and separation'],['personal-growth','Personal growth']
+  ] : [
+    ['trevozhnost','Тревожност, страхове и панически атаки'],
+    ['depresivni-sastoyaniya','Депресивни състояния и емоционални трудности'],
+    ['vzaimootnosheniya','Партньорски и семейни взаимоотношения'],
+    ['samootsenka','Ниска самооценка и несигурност'],
+    ['lichni-granitsi','Лични граници и асертивност'],
+    ['pregaryane','Стрес, бърнаут и перфекционизъм'],
+    ['zaguba-razdyala','Загуба, раздяла и житейски кризи']
+  ];
+  const services = en ? [
+    [base, 'All services'], ['/en/services/online/', 'Online consultations'], ['/en/about/#methods','Methods']
+  ] : [
+    [base, 'Всички услуги'], ['/uslugi/online/', 'Онлайн консултации'],
+    ['/uslugi/psihiatrichno-lechenie/', 'Подкрепа при психиатрично лечение'],
+    ['/za-men/#metodi','Методи']
+  ];
+  document.querySelectorAll('.links,.mnav').forEach(nav => {
+    const link = nav.querySelector('a[href="' + base + '"]');
+    if (!link) return;
+    const menu = document.createElement('details');
+    menu.className = 'topic-menu';
+    const title = document.createElement('summary');
+    title.textContent = en ? 'Topics' : 'Състояния';
+    const panel = document.createElement('div');
+    panel.className = 'topic-panel';
+    const group = (name, items) => {
+      const col = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = name;
+      col.append(heading);
+      for (const [url, label] of items) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.textContent = label;
+        if (url === location.pathname) a.setAttribute('aria-current','page');
+        col.append(a);
+      }
+      panel.append(col);
+    };
+    group(en ? 'Topics' : 'Състояния',topics.map(([slug,label])=>[base+slug+'/',label]));
+    group(en ? 'Services' : 'Услуги',services);
+    menu.append(title,panel);
+    link.replaceWith(menu);
+    document.addEventListener('click',e => {
+      if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+    });
+    menu.addEventListener('focusout',e => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener('keydown',e => {
+      if (menu.open && e.key === 'Escape') {
+        e.stopPropagation();
+        menu.open = false;
+        title.focus();
+      }
+    });
+  });
+}
