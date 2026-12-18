@@ -304,8 +304,13 @@ a{color:inherit}
   list-style:none;padding:18px 0 0;margin:0;border-top:1px solid var(--line);
   display:grid;gap:10px;text-align:left;font-size:15px;color:var(--soft);
 }
-.me-card .mini-facts li{display:flex;justify-content:space-between;gap:12px}
-.me-card .mini-facts b{color:var(--ink);font-weight:700}
+.me-card .mini-facts{container-type:inline-size}
+.me-card .mini-facts li{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:12px}
+.me-card .mini-facts b{color:var(--ink);font-weight:700;text-align:right;text-wrap:balance}
+@container (max-width:330px){
+  .me-card .mini-facts li{grid-template-columns:1fr;gap:2px;text-align:left}
+  .me-card .mini-facts b{text-align:left;text-wrap:pretty}
+}
 
 @media(max-width:820px){
   .me .wrap,.me.home-me .wrap{grid-template-columns:1fr}
