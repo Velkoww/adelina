@@ -334,7 +334,7 @@
       f.classList.add('quick-request');
       const formats = fmtWrap.querySelectorAll('input');
       formats[format === 'online' ? 1 : 0].checked = true;
-      if (moveFocus) formats[0].focus();
+      if (moveFocus) fmtWrap.querySelector('input:checked').focus();
     };
     const iqReset = () => {
       clearAnswers();
@@ -348,7 +348,10 @@
     skip.type = 'button';
     skip.className = 'qlink skip-intake';
     skip.textContent = T('Продължете без въпросник', 'Continue without questionnaire');
-    skip.addEventListener('click', () => quickRequest('office', true));
+    skip.addEventListener('click', () => {
+      const online = fmtWrap.querySelectorAll('input')[1].checked;
+      quickRequest(online ? 'online' : 'office', true);
+    });
     iq.prepend(skip);
     const restart = document.createElement('button');
     restart.type = 'button';
