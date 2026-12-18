@@ -396,6 +396,7 @@ function drawReqs() {
     <div class="h"><b>${esc(r.name)}</b>${r.status === 'new' ? '<span class="tag">Нова</span>' : ''}<time>${esc(when(r.created_at))}</time></div>
     <dl><dt>Телефон</dt><dd><a href="tel:${esc(r.phone.replace(/[^+\d]/g, ''))}">${esc(r.phone)}</a></dd>
     ${r.email ? `<dt>Имейл</dt><dd><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd>` : ''}
+    <dt>Известие</dt><dd>${r.emailed ? 'Изпратено по имейл' : 'Изпращането не е потвърдено'}</dd>
     <dt>Вид среща</dt><dd>${esc(r.format || '—')}</dd>
     <dt>Удобно време</dt><dd>${esc(r.preferred || 'не е посочено')}</dd></dl>
     ${r.message ? `<div class="m">${esc(r.message)}</div>` : ''}

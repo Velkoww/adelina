@@ -16,15 +16,22 @@ const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
 async function sendMail(env, { to, subject, text, replyTo }) {
   if (!env.EMAIL || !env.MAIL_FROM || !to.length) return false;
-  try {
-    for (const t of to) {
-      await env.EMAIL.send({ to: t, from: { email: env.MAIL_FROM, name: env.MAIL_FROM_NAME || 'Сайт' }, subject, text, ...(replyTo ? { replyTo } : {}) });
+  // Retry only the recipient whose send failed, within waitUntil.
+  const results = await Promise.all([...new Set(to)].map(async recipient => {
+    const message = { to: recipient, from: { email: env.MAIL_FROM, name: env.MAIL_FROM_NAME || 'Сайт' },
+      subject, text, ...(replyTo ? { replyTo } : {}) };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await env.EMAIL.send(message);
+        return true;
+      } catch {
+        if (!attempt) await new Promise(resolve => setTimeout(resolve, 1000));
+      }
     }
-    return true;
-  } catch (e) {
-    console.error('email send failed', e?.message);
+    console.error('Email notification failed after retry');
     return false;
-  }
+  }));
+  return results.every(Boolean);
 }
 
 // Формата за записване: запис в базата + имейл до Аделина
