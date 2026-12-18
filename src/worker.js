@@ -113,7 +113,10 @@ async function publicRoute(req, env, url) {
     if (!m[2]) return Response.redirect(`${url.origin}/statii/${m[1]}/`, 301);
     const post = await env.DB.prepare('SELECT * FROM articles WHERE slug = ? AND draft = 0').bind(m[1]).first();
     if (!post) return notFound(env, req);
-    const others = (await published(env)).filter(o => o.slug !== post.slug);
+    const all = await published(env);
+    const pos = all.findIndex(o => o.slug === post.slug);
+    const others = all.filter(o => o.slug !== post.slug);
+    if (pos >= 0) post.neighbors = [all[pos+1],all[pos-1]];
     return html(articlePage(post, others, site(env, req)));
   }
   if (p === '/api/otzivi') {

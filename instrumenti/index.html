@@ -42,6 +42,15 @@
     .tool-card{background:var(--card);border:1px solid var(--bl);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:none}
     .tool-card h2{font-family:var(--font-display);font-size:1.65rem;margin:0 0 8px;color:var(--ink,#252323)}
     .tool-card>p{color:var(--soft);line-height:1.6}
+    #trend{display:flex;align-items:end;gap:2px;height:94px;border-bottom:1px solid var(--ink)}
+    #trend span{flex:1;background:var(--topic-ic);border-radius:4px 4px 0 0}
+    #journal p{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding-block:10px}
+    #journal{max-height:340px;overflow:auto}
+    @media print{
+      body:not(.journal-print) #journal{display:none}
+      body.journal-print>:not(#printout){display:none!important}
+      #printout{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
     .mood-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 16px}
     .mood{border:1px solid var(--bl);background:transparent;border-radius:14px;padding:12px 4px;cursor:pointer;color:inherit;min-height:78px}
     .mood-ic{display:block;width:30px;height:30px;margin:0 auto 6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.mood-ic .f{fill:currentColor;stroke:none}.mood small{font-size:.75rem}
@@ -125,6 +134,13 @@
           <p class="tool-status" id="mood-status" role="status" aria-live="polite"></p>
           <div class="entries">
             <strong>Последни записи</strong>
+            <div class="utilities">
+              <label>Период <select class="utility" id="period"><option value="7">7 дни</option><option value="30">30 дни</option></select></label>
+              <button type="button" class="utility" id="print-mood">Печат / PDF</button>
+            </div>
+            <div id="trend" aria-label="Последна оценка за деня"></div>
+            <p class="privacy-note">Последна оценка за всеки ден от периода. Празните дни са без запис.</p>
+            <details><summary>История и лични бележки</summary><div id="journal"></div></details>
             <div id="mood-entries"><p class="privacy-note">Все още няма записи.</p></div>
             <button class="tool-btn secondary" id="export-moods" type="button">Изтегли моите записи</button>
             <button class="tool-btn secondary" id="clear-moods" type="button">Изтрий всички записи</button>
@@ -172,7 +188,33 @@
       const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
       const write = (items) => { try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch { return false; } };
       const render = () => {
-        const items = read().slice(-7).reverse();
+        const history = read().reverse();
+        const items = history.slice(0,7);
+        const period = Number(document.getElementById('period').value);
+        const trend = document.getElementById('trend');
+        const journal = document.getElementById('journal');
+        journal.replaceChildren();
+        const latest = new Map();
+        for (const item of history) {
+          const day = new Date(item.date);
+          const key = day.toDateString();
+          if (!latest.has(key)) latest.set(key,item.mood);
+          const line = document.createElement('p');
+          line.textContent = day.toLocaleString('bg-BG') + ' · ' + labels[item.mood] + (item.note ? '\n'+item.note : '');
+          journal.append(line);
+        }
+        trend.replaceChildren();
+        for (let i=period-1;i>=0;i--) {
+          const d = new Date();
+          d.setDate(d.getDate()-i);
+          const score = latest.get(d.toDateString());
+          const bar = document.createElement('span');
+          bar.style.height = (score || 0)*20+'%';
+          bar.title = d.toLocaleDateString('bg-BG')+' · '+(labels[score] || 'без запис');
+          bar.setAttribute('role','img');
+          bar.setAttribute('aria-label',bar.title);
+          trend.append(bar);
+        }
         const host = document.getElementById('mood-entries');
         if (!items.length) { host.innerHTML = '<p class="privacy-note">Все още няма записи.</p>'; return; }
         host.replaceChildren(...items.map(item => {
@@ -204,6 +246,17 @@
       });
       render();
 
+      document.getElementById('period').onchange=render;
+      document.getElementById('print-mood').onclick=()=>{
+        if(!read().length || !confirm('Печатът включва всички записи и личните Ви бележки. Да продължа ли?')) return;
+        const output=document.createElement('section');
+        output.id='printout';
+        output.textContent='Дневник на настроението\n\n'+Array.from(document.querySelectorAll('#journal p'),p=>p.textContent).join('\n\n');
+        document.body.append(output);
+        document.body.classList.add('journal-print');
+        window.addEventListener('afterprint',()=>{output.remove();document.body.classList.remove('journal-print');},{once:true});
+        window.print();
+      };
       const orb=document.getElementById('breath-orb'), caption=document.getElementById('breath-caption'), count=document.getElementById('breath-count');
       const start=document.getElementById('breath-start'), stop=document.getElementById('breath-stop');
       let timer=null, phase=0, remaining=0, running=false;

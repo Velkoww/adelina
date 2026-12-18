@@ -1200,3 +1200,40 @@ h1,h2,h3,.hero .big,.page-head h1,.topics .directions,.areas h3,.support-panel h
  .logo span{font-size:14px}
 }
 .qa button:hover{transform:none}
+
+/* Accessible controls shared by articles, directions and booking */
+:root{scroll-padding-top:104px;scroll-padding-bottom:84px}
+:is(button,a,input,textarea,select,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.utilities{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:18px}
+.utility,.search-bar :is(select,input){font:600 15px/1.45 var(--font-body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:44px;padding:10px 15px;max-width:100%;cursor:pointer;text-decoration:none}
+.utility:hover{border-color:var(--topic-ic)}
+.search-bar :is(select,input){flex:1 1 200px;min-width:0}
+.search-bar input{cursor:text}
+.search-bar [role=status]{width:100%}
+.ar[hidden],.utility[hidden],.qlink[hidden]{display:none!important}
+.go-up{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));right:12px;z-index:9;border-radius:50%;width:46px;height:46px;padding:0;box-shadow:var(--shadow);font-size:21px}
+.reading-line{position:fixed;top:0;left:0;width:100%;height:4px;background:var(--gold);transform-origin:left;z-index:120;pointer-events:none}
+#qbox .qlink{margin:12px 0 0}
+#f small[aria-live]{display:block;font-weight:600;color:var(--topic-ic)}
+#f [aria-invalid=true]{outline:2px solid var(--topic-ic)}
+#f :is(input,textarea){scroll-margin-block:28px}
+.mnav-wrap.open{max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:900px){
+ body:has(input:focus,textarea:focus) .mbar{display:none}
+ .mbar a,.mnav a,.qlink{min-height:44px}
+ input,textarea,select{font-size:16px}
+}
+@media(max-height:500px) and (orientation:landscape){.mbar,.go-up{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .utility,.ar,.btn{transition:box-shadow .2s,border-color .2s,background-color .2s,transform .2s}
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:.16s}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+ .utility,.utilities,.reading-line,.article-actions,.art-cta,.more,.cc,.cookie-banner,.go-up{display:none!important}
+ .art-body h2,.art-body h3{break-after:avoid}
+ .art-body p{orphans:3;widows:3}
+}

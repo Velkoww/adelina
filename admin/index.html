@@ -111,7 +111,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
   <div class="row"><h1 style="flex:1">Заявки</h1>
     <div class="tabs filt" style="margin:0"><button type="button" class="on" data-f="all">Всички</button><button type="button" data-f="new">Нови</button><button type="button" data-f="done">Обработени</button></div></div>
   <p class="hint">Заявките се изтриват автоматично 12 месеца след изпращането им.</p>
-  <div class="card" style="margin-top:14px" id="reqList"></div>
+  <p id="requestStats" role="status"></p><div class="card" style="margin-top:14px" id="reqList"></div>
 </section>
 
 <!-- ОТЗИВИ -->
@@ -124,6 +124,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 
 <!-- СПИСЪК -->
 <section id="vList" hidden>
+  <button type="button" id="exportArticles" class="btn o s">Изтегли статии и чернови (JSON)</button>
+  <span id="exportStatus" role="status"></span>
   <div class="row"><h1 style="flex:1">Статии</h1><button class="btn" id="btnNew">+ Нова статия</button></div>
   <div class="card" style="margin-top:18px"><ul class="list" id="list"></ul></div>
 </section>
@@ -267,6 +269,23 @@ $('#fSetPw').onsubmit = async e => {
 };
 
 /* ---- списък ---- */
+$('#exportArticles').onclick = async function(){
+  this.disabled=true;
+  const status=$('#exportStatus');
+  try {
+    const data=[];
+    for(const entry of await call('/articles')){
+      status.textContent='Изтегляне на статия '+(data.length+1);
+      data.push(await call('/articles/'+entry.id));
+    }
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='articles-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    status.textContent='Статии: '+data.length+' (с връзки към снимките)';
+  } catch(e){status.textContent=e.message;} finally{this.disabled=false;}
+};
 async function loadList() {
   if (dirty && !confirm('Има незапазени промени. Да се откажа ли от тях?')) return;
   dirty = false; show('vList');
@@ -389,6 +408,8 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const when = iso => new Intl.DateTimeFormat('bg-BG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Sofia' }).format(new Date(iso.replace(' ', 'T') + 'Z'));
 function updateCount() { const n = reqs.filter(r => r.status === 'new').length; $('#newCnt').hidden = !n; $('#newCnt').textContent = n; }
 function drawReqs() {
+  const count = reqs.filter(r=>r.status==='new').length;
+  $('#requestStats').textContent = 'Заредени заявки: '+reqs.length+' · Нови: '+count+' · Обработени: '+(reqs.length-count);
   const box = $('#reqList');
   const list = reqs.filter(r => reqFilter === 'all' || r.status === reqFilter);
   if (!list.length) { box.innerHTML = '<p class="hint" style="margin:0">Няма заявки.</p>'; return; }

@@ -163,10 +163,11 @@
       'Имам усещането, че няма с кого да споделя.'
     ];
     const QA = EN ? ['Rarely', 'Sometimes', 'Often'] : ['Рядко', 'Понякога', 'Често'];
-    let qi = 0, qs = 0;
+    let qi = 0, qs = 0; const answers = [];
     const qdraw = () => {
       if (qi < QQ.length) {
         qb.innerHTML = `<div class="qbar"><i style="--qp:${qi / QQ.length}"></i></div><div class="qn">${T('Въпрос', 'Question')} ${qi + 1} ${T('от', 'of')} ${QQ.length}. ${T('През последните две седмици', 'Over the last two weeks')}</div><p class="qq">${QQ[qi]}</p><div class="qa">${QA.map((a, k) => `<button type="button" data-k="${k}">${a}</button>`).join('')}</div>`;
+        if (qi) qb.insertAdjacentHTML('beforeend', '<button type="button" class="qlink" data-back>← ' + T('Предишен въпрос','Previous question') + '</button>');
         return;
       }
       const r = EN ? (qs <= 3
@@ -184,9 +185,12 @@
     qb.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.id === 'qre') { qi = 0; qs = 0; }
-      else if (b.dataset.k) { qs += +b.dataset.k; qi++; }
+      if (b.id === 'qre') { qi = 0; qs = 0; answers.length = 0; }
+      else if (b.hasAttribute('data-back') && qi) { qi--; qs -= answers.pop(); }
+      else if (b.dataset.k) { answers.push(+b.dataset.k); qs += +b.dataset.k; qi++; }
       qdraw();
+      const heading = qb.querySelector('.qq,h3');
+      if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); heading.scrollIntoView({block:'nearest'}); }
     });
     qdraw();
   }
@@ -213,7 +217,21 @@
     const done = document.getElementById('done');
     const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    const resetTime = document.createElement('button');
+    resetTime.type = 'button';
+    resetTime.className = 'qlink';
+    resetTime.textContent = T('Изчистете предпочитания час и дата','Clear preferred date and time');
+    resetTime.hidden = true;
+    slots.after(resetTime);
+    resetTime.onclick = () => {
+      sd = sh = null;
+      days.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed','false'));
+      if (bkm) bkm.textContent = '';
+      drawSlots();
+      days.focus();
+    };
     const drawSlots = () => {
+      resetTime.hidden = !sd;
       if (!sd) {
         slots.innerHTML = `<p class="no">${T('Изберете ден, за да видите часовете.', 'Choose a day to see the times.')}</p>`;
         return;
@@ -234,8 +252,8 @@
     slots.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b || b.disabled) return;
-      sh = +b.dataset.h;
-      slots.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      sh = sh === +b.dataset.h ? null : +b.dataset.h;
+      slots.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', sh !== null && x === b));
     });
     drawSlots();
 
@@ -376,9 +394,25 @@
     const fs = document.getElementById('fs');
     if (fc) fc.addEventListener('change', () => fc.closest('label').removeAttribute('aria-invalid'));
 
+    for (const field of [fn,fp,fe].filter(Boolean)) {
+      const hint = document.createElement('small');
+      hint.id = field.id + '-validation';
+      hint.setAttribute('aria-live','polite');
+      field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'),hint.id].filter(Boolean).join(' '));
+      field.after(hint);
+      const validate = () => {
+        const bad = field === fp ? fp.value.replace(/\D/g,'').length < 9 :
+          field === fn ? !fn.value.trim() : field.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
+        field.setAttribute('aria-invalid',String(!!bad));
+        hint.textContent = !bad ? '' : field === fp ? T('Въведете поне 9 цифри.','Enter at least 9 digits.') :
+          field === fn ? T('Въведете име.','Enter a name.') : T('Проверете имейла.','Check your email.');
+      };
+      field.addEventListener('blur',validate);
+      field.addEventListener('input',()=>{ if(field.value || hint.textContent || field.hasAttribute('aria-invalid')) validate(); });
+    }
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!iq.hidden) return;
+      if (!iq.hidden || fs.disabled) return;
       if (hp && hp.value.trim()) return; /* honeypot защита срещу ботове */
       const n = fn.value.trim();
       const p = fp.value.trim();
@@ -410,6 +444,8 @@
       const iqHead = [iqA.topic != null ? T('Тема: ', 'Topic: ') + iqLabel('topic') : '', iqA.history != null ? T('Опит с психолог: ', 'Experience with a psychologist: ') + iqLabel('history') : ''].filter(Boolean).join('\n');
       const msgVal = [iqHead, fm ? fm.value.trim() : ''].filter(Boolean).join('\n\n');
       const pr = sd ? `${DN[sd.getDay()]}, ${sd.getDate()} ${MN[sd.getMonth()]}${sh != null ? T(' около ', ' around ') + sh + ':00' : ''}` : '';
+      const info = [n, p, em, fmtVal, pr, msgVal, T('40 € · 60 минути. Часът подлежи на потвърждение.', '€40 · 60 minutes. Appointment subject to confirmation.')];
+      if (!confirm(info.filter(Boolean).join('\n') + '\n\n' + T('Да изпратя ли заявката?', 'Send this request?'))) return;
       fs.disabled = true;
       const label = fs.textContent;
       fs.textContent = T('Изпращане…', 'Sending…');
@@ -721,3 +757,118 @@
     });
   });
 }
+
+// Navigation, reading and contact controls.
+(() => {
+  const $ = sel => document.querySelector(sel);
+  const en = document.documentElement.lang === 'en';
+  const t = (bg, english) => en ? english : bg;
+  function make(tag, label, cls) {
+    const n = document.createElement(tag);
+    if (label) n.textContent = label;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function button(label, fn) {
+    const b = make('button',label,'utility');
+    b.type = 'button';
+    b.onclick = fn;
+    return b;
+  }
+  const main = $('main');
+  if (!main) return;
+  const top = button('↑', () => {
+    window.scrollTo(0,0);
+    main.tabIndex = -1;
+    main.focus({preventScroll:true});
+  });
+  top.classList.add('go-up');
+  top.setAttribute('aria-label', t('Към началото на страницата','Back to top'));
+  document.body.append(top);
+  const article = $('.art-body');
+  const progress = make('div','','reading-line');
+  if (article) document.body.append(progress);
+  function update() {
+    top.hidden = scrollY < innerHeight || !!document.querySelector('input:focus,textarea:focus,dialog[open],#mn[aria-expanded=true]');
+    if (article) {
+      const r = article.getBoundingClientRect();
+      progress.style.transform = 'scaleX(' + Math.max(0,Math.min(1,(innerHeight-r.top)/r.height)) + ')';
+    }
+  }
+  for(const event of ['scroll','resize','focusin','focusout','click']) window.addEventListener(event,update,{passive:true});
+  update();
+  if (article) {
+    const tools = $('[data-article-actions]') || article.querySelector('.wrap');
+    tools.append(button('Печат / PDF',()=>window.print()));
+    const key = 'read:'+location.pathname;
+    const mark = button('Запомни мястото на това устройство',()=>{
+      try {
+        if (localStorage.getItem(key)) localStorage.removeItem(key);
+        else localStorage.setItem(key,String(Math.round(scrollY)));
+        sync();
+      } catch { mark.textContent='Съхранението е недостъпно'; }
+    });
+    const resume = button('Продължете четенето',()=>window.scrollTo(0,Number(resume.dataset.y)));
+    function sync(){
+      const y = localStorage.getItem(key);
+      resume.hidden = y === null;
+      resume.dataset.y = y || '0';
+      mark.textContent = y === null ? 'Запомни мястото на това устройство' : 'Изтрий отметката';
+    }
+    try {
+      sync();
+      const bar=make('div','','utilities');
+      bar.append(resume,mark);
+      article.querySelector('.wrap').prepend(bar);
+    } catch {}
+  }
+  const cards = [...document.querySelectorAll('.alist .ar')];
+  if (location.pathname==='/statii/' && cards.length) {
+    const bar=make('div','','utilities search-bar');
+    const search=make('input'), filter=make('select'), count=make('span');
+    count.setAttribute('role','status');
+    search.type='search';
+    search.placeholder='Търсене в статиите';
+    search.setAttribute('aria-label',search.placeholder);
+    filter.setAttribute('aria-label','Тема');
+    const topic = c => c.querySelector('.tp')?.textContent.trim() || '';
+    filter.add(new Option('Всички теми',''));
+    for (const name of new Set(cards.map(topic).filter(Boolean))) filter.add(new Option(name,name));
+    function draw(){
+      let n=0;
+      for(const c of cards){
+        c.hidden = !!(filter.value && filter.value!==topic(c)) || !c.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+        if (!c.hidden) n++;
+      }
+      count.textContent=n ? 'Показани статии: '+n : 'Няма съвпадения. Пробвайте друга дума или тема.';
+    }
+    search.oninput=filter.onchange=draw;
+    bar.append(search,filter,button('Изчисти',()=>{search.value=filter.value='';draw();search.focus();}),count);
+    $('.alist').before(bar);
+    draw();
+  }
+  const map=$('.map[data-src]');
+  if(map){
+    const address='ул. „Гургулят“ № 2, София';
+    const q=encodeURIComponent(address);
+    const bar=make('div','','utilities');
+    const status=make('span');
+    status.setAttribute('role','status');
+    for (const [label,url] of [['Google Maps','https://www.google.com/maps/dir/?api=1&destination='+q],['Waze','https://waze.com/ul?q='+q],['Apple Maps','https://maps.apple.com/?daddr='+q]]){
+      const a=make('a',label,'utility');
+      a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+      bar.append(a);
+    }
+    function copy(label,value){
+      bar.append(button(label,async()=>{
+        try {await navigator.clipboard.writeText(value);status.textContent=t('Копирано: ','Copied: ')+value;}
+        catch {window.prompt(label,value);}
+      }));
+    }
+    copy(t('Копирайте адреса','Copy address'),address);
+    const tel=$('a[href^="tel:"]');
+    if(tel) copy(t('Копирайте телефона','Copy phone'),tel.getAttribute('href').slice(4));
+    bar.append(status);
+    map.before(bar);
+  }
+})();

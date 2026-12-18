@@ -24,3 +24,15 @@ for (const d of fs.readdirSync(path.join(OUT, 'statii'), { withFileTypes: true }
   if (d.isDirectory()) fs.rmSync(path.join(OUT, 'statii', d.name), { recursive: true, force: true });
 }
 console.log('Готово: dist/');
+
+// Discover the two primary fonts before CSS parsing. Keep each page's language subset.
+for (const name of fs.readdirSync(OUT, {recursive:true})) {
+  if (!name.endsWith('.html') || name.startsWith('admin1311')) continue;
+  const file = path.join(OUT,name);
+  const page = fs.readFileSync(file,'utf8');
+  const subset = /<html[^>]+lang="en"/.test(page) ? 'latin' : 'cyrillic';
+  const hints = ['manrope','lora'].map(font =>
+    `<link rel="preload" href="/assets/fonts/${font}-${subset}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`
+  ).join('\n');
+  if (page.includes('/assets/fonts.css')) fs.writeFileSync(file,page.replace('</title>', '</title>\n'+hints));
+}
