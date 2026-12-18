@@ -1161,3 +1161,37 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .career .qcard p{line-height:1.68;font-size:16px}
 .career .qcard:hover{transform:none}
 @media(max-width:600px){.review-sources a{flex:1 1 100%}.career .qcard{padding:18px}.mnav .topic-panel strong{font-size:14px}}
+
+/* Practice identity and consultation pages */
+:root{--font-display:Lora,Georgia,serif;--font-body:Manrope,system-ui,sans-serif}
+body,button,input,textarea,select,.links a,.mnav a,.btn,summary{font-family:var(--font-body)}
+h1,h2,h3,.hero .big,.page-head h1,.topics .directions,.areas h3,.support-panel h3,.booking-title,.reflection h1{
+  font-family:var(--font-display);font-weight:500;line-height:1.2;letter-spacing:-.018em;
+  overflow-wrap:normal;word-break:normal;hyphens:none
+}
+.logo i,.logo i:hover,.me-card .mark:has(.lgm){color:#f0d49b;background:#722f40;border-color:#c6a575}
+.story-section .wrap{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.45fr);gap:clamp(24px,5vw,84px)}
+.story-section h2{font-size:clamp(26px,2.65vw,38px);margin:0}
+.story-section#experience{background:var(--rose)}
+.story p,.terms p,.faq details p{line-height:1.75;margin:0 0 1em}
+.story p:last-child,.terms p:last-child,.faq details p:last-child{margin-bottom:0}
+.story p{font-size:clamp(16px,1.35vw,19px)}
+.terms{border-inline-start:3px solid var(--gold);padding:4px 0 4px 20px;margin:26px 0;font-size:16px;text-align:left}
+.terms strong{display:block;color:var(--bi);margin-bottom:8px}
+.steps .st{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps .st div::after{display:none}
+.reflection h1{font-size:clamp(28px,4vw,48px)}
+.faq summary{word-break:normal;line-height:1.5}
+@media(prefers-reduced-motion:no-preference){
+ .faq details[open] p{animation:answer-in .22s ease-out}
+ @keyframes answer-in{from{opacity:0;transform:translateY(-4px)}}
+}
+@media(max-width:900px){.story-section .wrap,.steps .st{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .hero .big,.page-head h1,.reflection h1{font-size:clamp(24px,6.6vw,36px)}
+ main h2,.story-section h2,.topics .directions,.booking-title{font-size:clamp(22px,6.1vw,30px)}
+ .steps .st div{padding-left:0;padding-top:64px}
+ .steps .st h3,.areas h3{font-size:20px}
+ .logo span{font-size:14px}
+}
+.qa button:hover{transform:none}
