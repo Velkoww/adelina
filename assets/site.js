@@ -146,7 +146,7 @@
     });
   }
 
-  /* 5. Въпросник (с прехвърляне на резултата към /kontakt/?tema=...) */
+  /* 5. Въпросник */
   const qb = document.getElementById('qbox');
   if (qb) {
     const QQ = EN ? [
@@ -179,7 +179,7 @@
         : qs <= 6
           ? ['Носите доста напрежение', 'Това е честа реакция при натоварен период. Разговорът с психолог може да ви помогне да намерите начин да го облекчите, преди да се натрупа.', 'Напрежение и стрес (след краткия тест)']
           : ['Изглежда, че ви е трудно', 'Не е нужно да се справяте сами. Запишете час или ми се обадете – ще намерим време да поговорим. Ако имате мисли да си навредите, обадете се веднага на 112.', 'Повишено напрежение и тревожност (след краткия тест)'];
-      qb.innerHTML = `<div class="qbar"><i style="--qp:1"></i></div><div class="qr"><h3>${r[0]}</h3><p>${r[1]}</p><a class="btn" href="${T('/kontakt/', '/en/contact/')}?tema=${encodeURIComponent(r[2])}">${T('Запишете час', 'Book a session')}</a><button type="button" class="qlink" id="qre">${T('Отначало', 'Start over')}</button></div>`;
+      qb.innerHTML = `<div class="qbar"><i style="--qp:1"></i></div><div class="qr"><h3>${r[0]}</h3><p>${r[1]}</p><a class="btn" href="${T('/kontakt/', '/en/contact/')}#bk">${T('Запишете час', 'Book a session')}</a><button type="button" class="qlink" id="qre">${T('Отначало', 'Start over')}</button></div>`;
     };
     qb.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -191,7 +191,7 @@
     qdraw();
   }
 
-  /* 6. Форма за записване (URL ?tema=..., достъпна валидация и honeypot) */
+  /* 6. Форма за записване (достъпна валидация и honeypot) */
   const f = document.getElementById('f');
   const days = document.getElementById('days');
   const slots = document.getElementById('slots');
@@ -201,7 +201,6 @@
     const fm = document.getElementById('fm');
     const hp = document.getElementById('hp');
 
-    /* Темата от URL (?tema=...) се маркира във въпроса „Какво ви води?“ – виж 6а */
 
     const DN = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
     const MN = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
@@ -243,11 +242,14 @@
     /* 6а. Три въпроса преди данните (структура по 21st „Appointment Intake Match“) */
     const IQ = [
       { k: 'topic', q: T('Какво ви води?', 'What brings you here?'), d: T('Изберете най-близкото. Така ще се подготвя за първия разговор.', 'Pick the closest one. It helps me prepare for our first conversation.'), c: [
-        [T('Тревожност, панически атаки или стрес', 'Anxiety, panic attacks or stress')],
-        [T('Житейска криза или прегаряне', 'A life crisis or burnout')],
-        [T('Трудности във взаимоотношенията', 'Relationship difficulties')],
+        [T('Тревожност, страхове и панически атаки', 'Anxiety, fears and panic attacks')],
+        [T('Депресивни състояния и емоционални трудности', 'Low mood and emotional difficulties')],
+        [T('Партньорски и семейни взаимоотношения', 'Partner and family relationships')],
         [T('Ниска самооценка и несигурност', 'Low self-esteem and insecurity')],
-        [T('Загуба или раздяла', 'Loss or separation')],
+        [T('Лични граници и асертивност', 'Personal boundaries and assertiveness')],
+        [T('Стрес, бърнаут и перфекционизъм', 'Stress, burnout and perfectionism')],
+        [T('Загуба, раздяла и житейски кризи', 'Loss, separation and life crises')],
+        [T('Психологическа подкрепа при психиатрично лечение', 'Psychological support during psychiatric treatment')],
         [T('Друго / не съм сигурен(на)', 'Something else / not sure')],
       ] },
       { k: 'history', q: T('Били ли сте при психолог досега?', 'Have you seen a psychologist before?'), c: [
@@ -318,14 +320,45 @@
       if (!e.target.closest('.iq-edit')) return;
       iqStep = 0; iq.hidden = false; iqSum.hidden = true; f.classList.add('iq-on'); iqShow();
     });
-    /* ?tema=... от услуга/въпросник: маркира най-близката тема */
-    try {
-      const tm = (new URLSearchParams(location.search).get('tema') || '').toLowerCase();
-      const hit = tm && IQ[0].c.findIndex((c) => c[0].toLowerCase().split(/[ ,]+/).some((w) => w.length > 5 && tm.includes(w.slice(0, 6))));
-      if (hit >= 0 && tm) { iq.querySelectorAll('.iq-s[data-i="0"] input')[hit].checked = true; iqA.topic = hit; }
-    } catch (e) {}
+    // A quick request never sends answers from the optional questionnaire.
+    const clearAnswers = () => {
+      Object.keys(iqA).forEach(key => delete iqA[key]);
+      iq.querySelectorAll('input').forEach(input => { input.checked = false; });
+      iqStep = 0;
+    };
+    const quickRequest = (format, moveFocus) => {
+      clearAnswers();
+      iq.hidden = true;
+      iqSum.hidden = true;
+      f.classList.remove('iq-on');
+      f.classList.add('quick-request');
+      const formats = fmtWrap.querySelectorAll('input');
+      formats[format === 'online' ? 1 : 0].checked = true;
+      if (moveFocus) formats[0].focus();
+    };
+    const iqReset = () => {
+      clearAnswers();
+      f.classList.remove('quick-request');
+      iq.hidden = false;
+      iqSum.hidden = true;
+      f.classList.add('iq-on');
+      iqShow();
+    };
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'qlink skip-intake';
+    skip.textContent = T('Продължете без въпросник', 'Continue without questionnaire');
+    skip.addEventListener('click', () => quickRequest('office', true));
+    iq.prepend(skip);
+    const restart = document.createElement('button');
+    restart.type = 'button';
+    restart.className = 'qlink restart-intake';
+    restart.textContent = T('Към въпросника', 'Use the questionnaire');
+    restart.addEventListener('click', () => { iqReset(); skip.focus(); });
+    fmtWrap.after(restart);
     iqShow();
-    const iqReset = () => { Object.keys(iqA).forEach((k) => delete iqA[k]); iq.querySelectorAll('input').forEach((x) => { x.checked = false; }); iqStep = 0; iq.hidden = false; iqSum.hidden = true; f.classList.add('iq-on'); iqShow(); };
+    const requestedFormat = new URLSearchParams(location.search).get('format');
+    if (['online', 'office'].includes(requestedFormat)) quickRequest(requestedFormat, false);
 
     [fn, fp].forEach((el) => {
       if (!el) return;
@@ -342,6 +375,7 @@
 
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!iq.hidden) return;
       if (hp && hp.value.trim()) return; /* honeypot защита срещу ботове */
       const n = fn.value.trim();
       const p = fp.value.trim();
@@ -588,5 +622,32 @@
     a.title = EN ? 'Български' : 'English';
     a.setAttribute('aria-label', EN ? 'Български' : 'English version');
     acts.insertBefore(a, acts.firstChild);
+  }
+}
+
+// Use the canonical address only, without campaign parameters or fragments.
+{
+  const actions = document.querySelector('[data-article-actions]');
+  if (actions) {
+    const url = document.querySelector('link[rel="canonical"]').href;
+    const status = actions.querySelector('[role="status"]');
+    const share = actions.querySelector('[data-share]');
+    share.hidden = !navigator.share;
+    share.addEventListener('click', async () => {
+      try { await navigator.share({ title: document.title, url }); }
+      catch (err) { if (err.name !== 'AbortError') status.textContent = 'Можете да копирате връзката.'; }
+    });
+    actions.querySelector('[data-copy]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Връзката е копирана.';
+      } catch {
+        const field = actions.querySelector('input');
+        field.hidden = false;
+        field.value = url;
+        field.select();
+      }
+    });
+    actions.hidden = false;
   }
 }

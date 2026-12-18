@@ -1078,3 +1078,60 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .support-panel:hover .tgo{color:#d8c4a5}
 @media(max-width:960px){.topics .areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.topics .areas{grid-template-columns:1fr;gap:14px}.topics .areas .t{padding:20px;min-height:auto}.page-head h1{overflow-wrap:anywhere}}
+
+/* Monogram uses the existing theme foreground and ring. */
+.logo i:has(.lgm[viewBox="0 0 48 48"])::before,
+.me-card .mark:has(.lgm[viewBox="0 0 48 48"])::before{content:none}
+.logo .lgm[viewBox="0 0 48 48"],.me-card .mark .lgm[viewBox="0 0 48 48"]{display:block;width:86%;height:auto}
+.nav .acts .ib,.mnav a{min-width:44px;min-height:44px}
+.mnav-wrap.open .mnav-inner{overflow-y:auto;max-height:calc(100dvh - 9rem);overscroll-behavior:contain}
+.hero .big,.page-head h1,.topics h2,.areas h3,.support-panel h3,.booking-title{overflow-wrap:anywhere;text-wrap:balance}
+.hero .intro,.approach p,.me .lead,.svc-text p,.areas p,.support-panel p{text-wrap:pretty}
+.areas .t .tgo,.support-panel .tgo{margin-top:auto;padding-top:12px}
+.areas .t .tgo::after,.support-panel .tgo::after{content:" →";display:inline-block}
+.areas .t p{margin-bottom:0}
+.areas .t:focus-visible,.support-panel:focus-visible{outline-offset:4px}
+.approach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);margin-top:clamp(48px,7vw,100px);align-items:start}
+.approach .svc-h{margin:0;font-size:clamp(28px,3vw,42px);line-height:1.13}
+.approach .svc-note{line-height:1.72;max-width:65ch}
+.approach .svc-note+.svc-note,.me .lead+.lead{margin-top:1.1em}
+.booking-title{font-size:clamp(24px,2.1vw,32px);line-height:1.2;margin:0 0 8px}
+.booking-info{margin:0 0 16px;line-height:1.5}
+.js .bkf.quick-request .fmt{display:flex}
+.bkf:not(.quick-request) .restart-intake,.bkf[hidden],.bkf [hidden],.article-actions [hidden]{display:none!important}
+.bkf .skip-intake,.bkf .restart-intake{margin:0;justify-self:start;text-align:start;text-underline-offset:4px}
+.bkf,.bkf>*:not(.hp),.iq-c,.iq-c label,.contact .wrap>*,.contact .bk{min-width:0}
+.iq-nav,.article-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.article-actions{margin-block:28px}
+.article-actions input{width:100%;font-size:16px}
+.bkf .iq-next{white-space:normal;line-height:1.35}
+.bkf input,.bkf textarea{font-size:max(16px,1rem)}
+@media(min-width:961px){
+  .areas .t:last-child{display:grid;grid-template-columns:auto 1fr auto;gap:8px 24px;align-items:center}
+  .areas .t:last-child .ic{grid-row:1/3;margin:0}
+  .areas .t:last-child h3{margin:0}
+  .areas .t:last-child p{grid-column:2}
+  .areas .t:last-child .tgo{grid-column:3;grid-row:1/3;margin:auto;padding:0}
+  .support-panel{padding-inline:clamp(36px,5vw,74px)}
+}
+@media(max-width:900px){.approach{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .nav .wrap{gap:8px;padding:10px 4vw}
+  .hero .cta,.page-head .cta,.notfound .cta{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero .cta .btn,.page-head .cta .btn,.notfound .cta .btn{width:100%;white-space:normal;line-height:1.35;text-align:center;justify-content:center}
+  .hero .intro,.intro p,.approach .svc-note,.me .lead{font-size:17px;line-height:1.58}
+  .contact .bk{padding:18px 14px}
+  .contact .bkf{padding:10px 0}
+  .iq-c span{padding:12px;min-height:46px}
+  .iq-nav .iq-next{flex:1}
+  .iq-nav .iq-back[style*="hidden"]{display:none}
+  .mbar a{font-size:clamp(13px,3.55vw,15px);gap:4px}
+  .mbar{gap:6px;padding-inline:8px}
+}
+@media(max-width:370px){.mbar a svg{display:none}.nav .acts{gap:2px}.nav .wrap{padding-inline:10px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .areas .tgo::after,.support-panel .tgo::after{transition:transform .2s ease}
+  .areas .t:hover .tgo::after,.support-panel:hover .tgo::after{transform:translateX(4px)}
+}
+@media(prefers-reduced-motion:reduce){.areas .t:hover,.areas .t:hover .ic,.areas .t:hover .tgo{transform:none}}
