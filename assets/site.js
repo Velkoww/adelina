@@ -258,7 +258,7 @@
         [T('Вече работя с Аделина', 'I already work with Adelina')],
       ] },
       { k: 'meet', q: T('Как предпочитате да се срещнем?', 'How would you like to meet?'), c: [
-        [T('На живо в кабинета', 'In person at the office'), T('Петте кьошета, ул. „Свиленица“', 'Pette Kyosheta, Svilenitsa St.'), 0],
+        [T('На живо в кабинета', 'In person at the office'), T('ул. „Гургулят“ № 2, до НДК', '2 Gurgulyat St., near NDK'), 0],
         [T('Онлайн', 'Online'), T('Видеоразговор от вкъщи или от друг град', 'Video call from home or another city'), 1],
         [T('Още не знам', 'Not sure yet'), T('Ще решим заедно по телефона', 'We will decide together on the phone'), -1],
       ] },
@@ -297,8 +297,8 @@
       const first = iqA.history === 0;
       iqSum.innerHTML = `<p class="iq-k">${T('Вашата заявка', 'Your request')}</p><h3>${sess}</h3>` +
         `<p class="iq-d">${first ? T('На първата среща ще поговорим какво ви води и как бихме могли да работим. Не е нужно да се подготвяте.', 'In the first session we will talk about what brings you here and how we could work together. No preparation needed.') : T('Ще продължим от там, докъдето сте стигнали.', 'We will continue from where you are now.')}</p>` +
-        `<dl><div><dt>${T('Тема', 'Topic')}</dt><dd>${iqLabel('topic')}</dd></div>${meet[2] !== 1 ? `<div><dt>${T('Кабинет', 'Office')}</dt><dd>${T('ул. „Свиленица“, Петте кьошета', 'Svilenitsa St., Pette Kyosheta')}</dd></div>` : ''}<div><dt>${T('Продължителност', 'Length')}</dt><dd>${T('50 минути', '50 minutes')}</dd></div><div><dt>${T('Цена', 'Price')}</dt><dd>40 €</dd></div></dl>` +
-        (meet[2] !== 1 ? `<a class="iq-map" href="https://www.google.com/maps/place/?q=place_id:ChIJZTbUB7-FqkAR9RsbqujwOuU" target="_blank" rel="noopener">${T('Упътване до кабинета в Google Maps', 'Directions to the office in Google Maps')}</a>` : '') +
+        `<dl><div><dt>${T('Тема', 'Topic')}</dt><dd>${iqLabel('topic')}</dd></div>${meet[2] !== 1 ? `<div><dt>${T('Кабинет', 'Office')}</dt><dd>${T('ул. „Гургулят“ № 2, до НДК', '2 Gurgulyat St., near NDK')}</dd></div>` : ''}<div><dt>${T('Продължителност', 'Length')}</dt><dd>${T('50 минути', '50 minutes')}</dd></div><div><dt>${T('Цена', 'Price')}</dt><dd>40 €</dd></div></dl>` +
+        (meet[2] !== 1 ? `<a class="iq-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D1%83%D0%BB.+%D0%93%D1%83%D1%80%D0%B3%D1%83%D0%BB%D1%8F%D1%82+2%2C+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F%2C+%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F" target="_blank" rel="noopener">${T('Упътване до кабинета в Google Maps', 'Directions to the office in Google Maps')}</a>` : '') +
         `<button type="button" class="qlink iq-edit">${T('Промени отговорите', 'Change my answers')}</button>`;
       iq.hidden = true;
       iqSum.hidden = false;
