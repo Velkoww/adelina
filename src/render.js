@@ -70,6 +70,10 @@ const fill = (tpl, vars) => tpl.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in va
 
 // Тема на статията → подстраница на услуга (вътрешна връзка в края на статията)
 const SERVICES = [
+  [/първа среща|първа консултация/i, '/uslugi/#kak', 'Как протича работата с психолог'],
+  [/лични граници|асертивност/i, '/uslugi/lichni-granitsi/', 'Лични граници и асертивност'],
+  [/депресив/i, '/uslugi/depresivni-sastoyaniya/', 'Депресивни състояния'],
+  [/онлайн/i, '/uslugi/online/', 'Онлайн консултации'],
   [/тревож|паник|панич/i, '/uslugi/trevozhnost/', 'Помощ при тревожност, панически атаки и стрес'],
   [/прегар|бърнаут|криз|стрес/i, '/uslugi/pregaryane/', 'Помощ при професионално прегаряне и житейски кризи'],
   [/отношени|връзк|семейств/i, '/uslugi/vzaimootnosheniya/', 'Помощ при проблеми във връзката и семейството'],
@@ -90,9 +94,9 @@ export function articlePage(p, others, site) {
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, inLanguage: 'bg',
+      { '@type': 'BlogPosting', headline: p.title, url, '@id': url + '#article', articleSection: p.tema || undefined, description: p.description || p.excerpt, inLanguage: 'bg',
         datePublished: p.date, dateModified: (p.updated_at || p.date).slice(0, 10), mainEntityOfPage: url, image: ogImage,
-        author: { '@type': 'Person', '@id': `${site}/#adelina`, name: 'Аделина Станева', jobTitle: 'Психолог', url: `${site}/za-men/` },
+        author: { '@type': 'Person', '@id': `${site}/#adelina`, name: 'Аделина Станева', jobTitle: 'Психолог', image: site + '/portrait.webp', url: `${site}/za-men/` },
         publisher: { '@type': 'Person', name: 'Аделина Станева', url: `${site}/` } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Начало', item: `${site}/` },

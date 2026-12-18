@@ -29,6 +29,8 @@
 <meta name="twitter:description" content="{{DESCRIPTION}}">
 <meta name="twitter:image" content="{{OG_IMAGE}}">
 <meta name="twitter:image:alt" content="Аделина Станева – психолог в София">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-cyrillic-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/lora-cyrillic-wght-normal.woff2">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/statii.css">
@@ -74,7 +76,7 @@
     <h1>{{TITLE}}</h1>
     <p class="lead">{{LEAD}}</p>
     <div class="art-meta">
-      <span class="who"><picture><source srcset="/portrait.webp" type="image/webp"><img src="/portrait.jpg" alt="" width="42" height="42"></picture>Аделина Станева, психолог</span>
+      <a class="who" rel="author" href="/za-men/"><picture><source srcset="/portrait.webp" type="image/webp"><img src="/portrait.jpg" alt="" width="42" height="42"></picture>Аделина Станева, психолог</a>
       <time datetime="{{DATE_ISO}}">{{DATE_BG}}</time>
       <span>{{READTIME}} мин четене</span>
     </div>
@@ -97,7 +99,7 @@
       <div>
         <b>Аделина Станева</b>
         <p>Психолог в София, до НДК. Работи с хора, които преживяват тревожност, панически атаки, стрес, житейски кризи и трудности във взаимоотношенията.</p>
-        <a href="/za-men/">Повече за мен</a>
+        <a href="/za-men/">Повече за мен</a> · <a href="/za-men/#career">Образование и подготовка</a>
       </div>
     </div>
     <aside class="art-cta rv">
