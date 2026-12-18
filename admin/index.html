@@ -124,6 +124,18 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 
 <!-- СПИСЪК -->
 <section id="vList" hidden>
+<details id="pages" class="card">
+ <summary>Страници, въпроси и SEO</summary>
+ <p>Полетата важат за избраната страница и език. За възстановяване изберете версия, прегледайте и публикувайте.</p>
+ <label>Страница<select id="pageTarget"><option>/</option><option>/uslugi/</option><option>/uslugi/trevozhnost/</option><option>/uslugi/pregaryane/</option><option>/uslugi/vzaimootnosheniya/</option><option>/uslugi/samootsenka/</option><option>/uslugi/zaguba-razdyala/</option><option>/uslugi/lichnostno-razvitie/</option><option>/za-men/</option><option>/tseni/</option><option>/kontakt/</option><option>/en/</option><option>/en/services/</option><option>/en/services/anxiety/</option><option>/en/services/burnout/</option><option>/en/services/relationships/</option><option>/en/services/self-esteem/</option><option>/en/services/loss/</option><option>/en/services/personal-growth/</option><option>/en/about/</option><option>/en/prices/</option><option>/en/contact/</option><option>/uslugi/depresivni-sastoyaniya/</option><option>/uslugi/lichni-granitsi/</option><option>/uslugi/psihiatrichno-lechenie/</option><option>/uslugi/online/</option><option>/en/services/online/</option><option>/vaprosnik/</option><option>/en/questionnaire/</option></select></label>
+ <label>История<select id="pageHistory"></select></label>
+ <div id="pageFields" style="max-height:50vh;overflow:auto"></div>
+ <p id="pageStatus" role="status"></p>
+ <button class="btn o" id="pagePreview">Преглед на разликите</button>
+ <button class="btn o" id="pageDraft">Запази чернова</button>
+ <button class="btn" id="pagePublish">Публикувай</button>
+</details>
+<dialog id="copyPreview" style="max-width:min(760px,90vw)"><form method="dialog"><button class="btn">Затвори</button></form><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></dialog>
   <button type="button" id="exportArticles" class="btn o s">Изтегли статии и чернови (JSON)</button>
   <span id="exportStatus" role="status"></span>
   <div class="row"><h1 style="flex:1">Статии</h1><button class="btn" id="btnNew">+ Нова статия</button></div>
@@ -267,6 +279,78 @@ $('#fSetPw').onsubmit = async e => {
     msg('#pwMsg', 'Паролата е сменена.', true);
   } catch (err) { msg('#pwMsg', err.message); }
 };
+
+(() => {
+  const panel=$('#pages');
+  const target=$('#pageTarget'), history=$('#pageHistory'), fields=$('#pageFields'), status=$('#pageStatus');
+  let current=null, changed=false;
+  async function load(id=''){
+    if(changed && !confirm('Да отхвърля ли незаписаните редакции?')) {
+      target.value=current.path;
+      return;
+    }
+    current=null;
+    fields.replaceChildren();
+    status.textContent='Зареждане…';
+    const path=target.value;
+    try {
+      const result=await call('/pages?path='+encodeURIComponent(path)+'&id='+encodeURIComponent(id));
+      if(target.value!==path) return;
+      current={...result,path};
+      changed=false;
+      history.replaceChildren(new Option('Избери версия',''),new Option('Оригинал от сайта','0'));
+      for(const row of current.history) history.add(new Option('#'+row.id+' · '+row.created+' UTC · '+row.editor+(row.published?' · публикувана':' · чернова'),row.id));
+      history.value=id;
+      for(const [key,value] of Object.entries(current.fields)){
+        const label=document.createElement('label');
+        label.textContent=key.split('|')[0];
+        const area=document.createElement('textarea');
+        area.rows=value.length>120?5:2;
+        area.maxLength=5000;
+        area.value=current.edits[key]??value;
+        area.dataset.key=key;
+        area.oninput=()=>{changed=true;};
+        label.append(area);
+        fields.append(label);
+      }
+      status.textContent='Промените се показват на сайта само след публикуване.';
+    }catch(err){status.textContent=err.message;}
+  }
+  function changes(){
+    const out={};
+    for(const el of fields.querySelectorAll('textarea')){
+      const key=el.dataset.key;
+      if(el.value.trim()!==current.fields[key])out[key]=el.value.trim();
+    }
+    return out;
+  }
+  panel.ontoggle=()=>{if(panel.open && !current)load();};
+  target.onchange=()=>load();
+  history.onchange=()=>load(history.value);
+  for(const button of panel.querySelectorAll('button')){
+    button.onclick=async()=>{
+      if(!current)return;
+      const edits=changes();
+      if(button.id==='pagePreview'){
+        $('#copyPreview pre').textContent=Object.entries(edits).map(([k,v])=>current.fields[k]+'\n→ '+v).join('\n\n') || 'Оригинално съдържание';
+        $('#copyPreview').showModal();
+        return;
+      }
+      const publish=button.id==='pagePublish';
+      if(publish && !confirm('Публикуване на избраната версия за '+current.path+'?'))return;
+      const path=current.path;
+      panel.querySelectorAll('button,textarea,select').forEach(el=>el.disabled=true);
+      try {
+        await call('/pages?path='+encodeURIComponent(path),{method:'POST',body:{edits,latest:current.latest,publish}});
+        changed=false;
+        await load();
+        if(current)status.textContent=publish?'Публикувано.':'Запазена чернова.';
+      } catch(err){status.textContent=err.message;}
+      finally{panel.querySelectorAll('button,textarea,select').forEach(el=>el.disabled=false);}
+    };
+  }
+  window.addEventListener('beforeunload',event=>{if(changed){event.preventDefault();event.returnValue='';}});
+})();
 
 /* ---- списък ---- */
 $('#exportArticles').onclick = async function(){

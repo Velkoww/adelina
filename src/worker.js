@@ -1,3 +1,4 @@
+import { editable, renderCopy, publishedCopy } from './pages.js';
 // Worker на сайта: статичните страници идват от dist/, статиите – от D1, панелът е на скрит адрес.
 import { articlePage, injectList, injectSitemap, renderBody, slugify, readtime } from './render.js';
 import * as A from './auth.js';
@@ -104,7 +105,9 @@ async function publicRoute(req, env, url) {
   if (p === '/' || p === '/statii/') {
     const [page, posts] = await Promise.all([asset(env, req, p), published(env)]);
     if (!page.ok) return page;
-    return html(injectList(await page.text(), p === '/' ? posts.slice(0, 3) : posts));
+    const raw = await page.text();
+    const copy = p === '/' ? await publishedCopy(env.DB,p,raw) : raw;
+    return html(injectList(copy, p === '/' ? posts.slice(0, 3) : posts));
   }
   if (p === '/statii') return Response.redirect(url.origin + '/statii/', 301);
 
@@ -192,6 +195,34 @@ async function api(req, env, url) {
   }
   // Докато не смени първоначалната парола, нищо друго не е позволено
   if (me.must_change) return json({ error: 'Първо сменете паролата си.' }, 403);
+
+  if (p === '/pages' && ['GET','POST'].includes(req.method)) {
+    const path = url.searchParams.get('path') || '';
+    if (!editable.test(path)) return json({error:'Неподдържана страница.'},400);
+    const page = await env.ASSETS.fetch(new URL(path,req.url).href);
+    if (!page.ok || !page.headers.get('content-type')?.includes('text/html')) return json({error:'Липсва страница.'},404);
+    const {fields} = renderCopy(await page.text());
+    const {results} = await env.DB.prepare('SELECT id,created,editor,published FROM page_revisions WHERE path=? ORDER BY id DESC LIMIT 25').bind(path).all();
+    const latest = results[0]?.id || 0;
+    if(req.method==='GET'){
+      const id=Number(url.searchParams.get('id') || latest);
+      const row = id ? await env.DB.prepare('SELECT edits FROM page_revisions WHERE id=? AND path=?').bind(id,path).first() : null;
+      return json({fields,latest,history:results,edits:row ? JSON.parse(row.edits) : {}});
+    }
+    const data=await body(req);
+    if (!data?.edits || typeof data.edits!=='object' || Object.keys(data.edits).length>300) return json({error:'Невалидни данни.'},422);
+    const edits={};
+    for(const [key,value] of Object.entries(data.edits)){
+      if(!Object.hasOwn(fields,key) || typeof value!=='string' || !value.trim() || value.length>5000) return json({error:'Невалидно поле или променена версия.'},422);
+      if(value.trim()!==fields[key]) edits[key]=value.trim();
+    }
+    const payload=JSON.stringify(edits);
+    if(payload.length>100000) return json({error:'Твърде много текст.'},413);
+    const result=await env.DB.prepare('INSERT INTO page_revisions(path,edits,published,editor) SELECT ?,?,?,? WHERE COALESCE((SELECT MAX(id) FROM page_revisions WHERE path=?),0)=?')
+      .bind(path,payload,data.publish===true?1:0,me.username,path,Number(data.latest)).run();
+    if(!result.meta.changes) return json({error:'Има по-нова версия. Презаредете страницата.'},409);
+    return json({ok:true});
+  }
 
   // --- статии ---
   if (p === '/articles' && req.method === 'GET') {
@@ -301,6 +332,12 @@ export default {
       }
       const r = await publicRoute(req, env, url);
       if (r) return r;
+      if (editable.test(url.pathname) && ['GET','HEAD'].includes(req.method)) {
+        const original=await env.ASSETS.fetch(new URL(url.pathname,req.url).href);
+        if (!original.ok || !original.headers.get('content-type')?.includes('text/html')) return original;
+        const output=html(await publishedCopy(env.DB,url.pathname,await original.text()));
+        return req.method==='HEAD' ? new Response(null,{headers:output.headers}) : output;
+      }
       const res = await env.ASSETS.fetch(req);
       // Английска 404 страница за адреси под /en/
       if (res.status === 404 && url.pathname.startsWith('/en/')) {
