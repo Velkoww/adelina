@@ -27,7 +27,7 @@ export function card(p) {
   const excerpt = p.excerpt || p.description || '';
   // Целият ред е един линк (заглавието се разтяга върху реда с ::after) – една спирка с Tab
   const topic = p.tema ? `<span class="tp">${esc(p.tema)}</span>` : '';
-  const img = p.image ? `<div class="cv"><img decoding="async" fetchpriority="high" src="${esc(p.image)}" alt="" loading="lazy"></div>` : '';
+  const img = p.image ? `<div class="cv"><img decoding="async" src="${esc(p.image)}" alt="" loading="lazy"></div>` : '';
   return `<article class="ar c-${ck}"><div class="am">${topic}<span>${readtime(p)} мин четене</span></div><div class="ab"><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p></div>${img}</article>`;
 }
 
