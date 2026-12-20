@@ -37,3 +37,6 @@ The current site remains a demo and must stay marked `noindex` until the launch 
 - Replaced generic Superdoc homepage links with the confirmed phone contact until a direct, verified booking profile URL is supplied.
 - Removed unverified article author and publication-date fields from BlogPosting structured data.
 - Preserved the demo noindex safeguard and the confirmed address, phone, Viber, and working hours.
+
+## SEO audit (20 December 2026)
+See [SEO-AUDIT-2026-12-20.md](SEO-AUDIT-2026-12-20.md) for verified live findings and the updated 30/60/90-day plan. Before deploying the audit branch, back up D1 and review migration 0006. Keep GA_ID empty until the owner has reviewed the privacy restrictions and measurement settings. Run `npm run check:seo` and `npm run check:seo:runtime` (Node 22.15+). Once Adelina has approved launch, remove noindex from the public HTML and dynamic article template only, run `npm run check:seo -- --launch`, then confirm live responses before submitting the sitemap. Error and admin pages stay noindex.

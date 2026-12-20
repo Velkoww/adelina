@@ -6,10 +6,24 @@ const PANEL = '/admin1311';
 const API = PANEL + '/api';
 const MAX_IMAGE = 1_500_000;   // байта (снимките се смаляват в браузъра преди качване)
 
+// _headers applies to static assets, not responses created in the Worker.
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=31536000',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'SAMEORIGIN',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), payment=(), usb=(), geolocation=()',
+};
 const json = (data, status = 200, headers = {}) =>
-  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
-const html = (body, status = 200) =>
-  new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
+  new Response(JSON.stringify(data), { status, headers: { ...SECURITY_HEADERS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', ...headers } });
+const html = (body, status = 200) => {
+  const headers = { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' };
+  // Preserve the template's demo directive in a response header as well.
+  // Removing the meta tag on approved launch removes the header automatically.
+  if (status >= 400) headers['x-robots-tag'] = 'noindex, nofollow';
+  else if (/<meta name="robots" content="noindex(?:, nofollow)?">/i.test(body)) headers['x-robots-tag'] = 'noindex';
+  return new Response(body, { status, headers });
+};
 const site = (env, req) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
 
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
@@ -125,13 +139,13 @@ async function publicRoute(req, env, url) {
   }
   if (p === '/sitemap.xml') {
     const [sm, posts] = await Promise.all([asset(env, req, '/sitemap.xml'), published(env)]);
-    return new Response(injectSitemap(await sm.text(), posts, site(env, req)), { headers: { 'content-type': 'application/xml; charset=utf-8' } });
+    return new Response(injectSitemap(await sm.text(), posts, site(env, req)), { headers: { ...SECURITY_HEADERS, 'content-type': 'application/xml; charset=utf-8' } });
   }
   const im = p.match(/^\/media\/(\d+)$/);
   if (im) {
     const row = await env.DB.prepare('SELECT mime, data FROM images WHERE id = ?').bind(Number(im[1])).first();
     if (!row) return notFound(env, req);
-    return new Response(new Uint8Array(row.data), { headers: { 'content-type': row.mime, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+    return new Response(new Uint8Array(row.data), { headers: { ...SECURITY_HEADERS, 'content-type': row.mime, 'cache-control': 'public, max-age=31536000, immutable' } });
   }
   return null;
 }

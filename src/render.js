@@ -66,6 +66,7 @@ export function renderBody(md, site) {
   return { html, tocHtml };
 }
 
+const serializeSchema = data => JSON.stringify(data).replace(/</g, '\\u003c');
 const fill = (tpl, vars) => tpl.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
 
 // Тема на статията → подстраница на услуга (вътрешна връзка в края на статията)
@@ -91,13 +92,17 @@ export function articlePage(p, others, site) {
   const abs = u => (/^https?:\/\//.test(u) ? u : site + u);
   const { html, tocHtml } = renderBody(p.body, site);
   const ogImage = p.image ? abs(p.image) : `${site}/og-image.jpg`;
+  const imageAlt = p.image ? p.image_alt : 'Аделина Станева – психолог в София';
+  const baseTitle = p.seo_title || p.title;
+  const seoTitle = /Аделина Станева$/.test(baseTitle) ? baseTitle : baseTitle + ' | Аделина Станева';
+  const description = p.description || p.excerpt || p.lead || p.title;
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'BlogPosting', headline: p.title, url, '@id': url + '#article', articleSection: p.tema || undefined, description: p.description || p.excerpt, inLanguage: 'bg',
-        datePublished: p.date, dateModified: (p.updated_at || p.date).slice(0, 10), mainEntityOfPage: url, image: ogImage,
+      { '@type': 'BlogPosting', headline: p.title, url, '@id': url + '#article', articleSection: p.tema || undefined, description, inLanguage: 'bg',
+        datePublished: p.date, dateModified: (p.updated_at || p.date).slice(0, 10), mainEntityOfPage: url, isPartOf: { '@id': `${site}/#site` }, image: ogImage,
         author: { '@type': 'Person', '@id': `${site}/#adelina`, name: 'Аделина Станева', jobTitle: 'Психолог', image: site + '/portrait.webp', url: `${site}/za-men/` },
-        publisher: { '@type': 'Person', name: 'Аделина Станева', url: `${site}/` } },
+        publisher: { '@id': `${site}/#adelina` } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Начало', item: `${site}/` },
         { '@type': 'ListItem', position: 2, name: 'Статии', item: `${site}/statii/` },
@@ -107,11 +112,16 @@ export function articlePage(p, others, site) {
   const more = [...others].sort((a,b)=>Number(b.tema===p.tema)-Number(a.tema===p.tema)).slice(0, 3).map(card).join('');
   const page = fill(TPL, {
     TITLE: esc(p.title),
-    SEO_TITLE: esc(p.seo_title || p.title),
-    DESCRIPTION: esc(p.description || p.excerpt),
+    SEO_TITLE: esc(seoTitle),
+    DESCRIPTION: esc(description),
     URL: url,
     OG_IMAGE: esc(ogImage),
-    JSONLD: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
+    OG_IMAGE_META: [
+      ...(!p.image ? ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:image:type" content="image/jpeg">'] : []),
+      ...(imageAlt ? [`<meta property="og:image:alt" content="${esc(imageAlt)}">`] : []),
+    ].join('\n'),
+    TWITTER_IMAGE_ALT: imageAlt ? `<meta name="twitter:image:alt" content="${esc(imageAlt)}">` : '',
+    JSONLD: serializeSchema(jsonld),
     LEAD: esc(p.lead),
     DATE_ISO: p.date,
     DATE_BG: bgDate(p.date),
@@ -129,7 +139,19 @@ export function articlePage(p, others, site) {
 
 export function injectList(html, posts) {
   const list = posts.length ? posts.map(card).join('') : '<p class="lead">Скоро тук ще има статии.</p>';
-  return html.replace(/<!-- STATII:START -->[\s\S]*?<!-- STATII:END -->/, `<!-- STATII:START -->${list}<!-- STATII:END -->`);
+  const updated = html.replace(/<!-- STATII:START -->[\s\S]*?<!-- STATII:END -->/, () => `<!-- STATII:START -->${list}<!-- STATII:END -->`);
+  // The article index is backed by D1. Never leave removed/draft posts in its JSON-LD.
+  return updated.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (original, open, raw, close) => {
+    const data = JSON.parse(raw);
+    const collection = data['@graph']?.find(n => n['@type'] === 'CollectionPage');
+    if (!collection) return original;
+    const origin = new URL(collection.url).origin;
+    collection.hasPart = posts.map(p => ({
+      '@type': 'BlogPosting', '@id': `${origin}/statii/${p.slug}/#article`,
+      headline: p.title, url: `${origin}/statii/${p.slug}/`,
+    }));
+    return open + serializeSchema(data) + close;
+  });
 }
 
 export function injectSitemap(xml, posts, site) {
