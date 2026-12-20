@@ -583,6 +583,10 @@
   /* 8. Бисквитки и Google Analytics – GA се зарежда САМО след „Приемам“.
      Впишете ID-то на GA4 (G-XXXXXXX). Банерът се показва винаги; докато ID-то е празно, GA не се зарежда. */
   const GA_ID = '';
+  // Mental-health topics, the questionnaire, journal, booking and reviews must not
+  // be sent to a third-party analytics provider. This is a conservative allowlist,
+  // not a substitute for reviewing the GA property and consent with the site owner.
+  const GA_PATHS = new Set(['/', '/en/', '/za-men/', '/en/about/', '/tseni/', '/en/prices/', '/uslugi/', '/en/services/']);
   const CK = 'cookie-consent';
   const YEAR = 365 * 24 * 3600 * 1000;
   const readConsent = () => {
@@ -594,19 +598,26 @@
   const saveConsent = (a) => { try { localStorage.setItem(CK, JSON.stringify({ a, t: Date.now() })); } catch (e) {} };
   let gaLoaded = false;
   const loadGA = () => {
-    if (!GA_ID || gaLoaded) return;
+    if (!GA_ID || gaLoaded || !GA_PATHS.has(location.pathname)) return;
+    window['ga-disable-' + GA_ID] = false;
     gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID, { anonymize_ip: true });
+    window.gtag('config', GA_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: '',
+    });
     const sc = document.createElement('script');
     sc.async = true;
     sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
     document.head.appendChild(sc);
   };
   const clearGA = () => {
+    if (GA_ID) window['ga-disable-' + GA_ID] = true;
     const host = location.hostname.split('.').slice(-2).join('.');
     document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
       [location.hostname, '.' + location.hostname, '.' + host].forEach((d) => {

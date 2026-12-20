@@ -5,7 +5,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "wrangler d1 migrations apply adelina --local && wrangler dev",
-    "deploy": "wrangler d1 migrations apply adelina --remote && wrangler deploy"
+    "deploy": "wrangler d1 migrations apply adelina --remote && wrangler deploy",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:seo:runtime": "node scripts/check-runtime-seo.mjs"
   },
   "dependencies": {
     "marked": "18.4.1"

@@ -69,7 +69,7 @@ def page(lang, s):
     h = re.sub(r'<link rel="alternate" hreflang="x-default" href="[^"]*">', f'<link rel="alternate" hreflang="x-default" href="{bg_url}">', h, count=1)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', 'url': url, 'name': title, 'description': desc, 'inLanguage': lang,
-         'about': {'@id': f'{url}#usluga'}, 'breadcrumb': {'@id': f'{url}#bc'}},
+         'about': {'@id': f'{url}#usluga'}, 'mainEntity': {'@id': f'{url}#usluga'}, 'isPartOf': {'@id': f'{SITE}/#site'}, 'breadcrumb': {'@id': f'{url}#bc'}},
         {'@type': 'Service', '@id': f'{url}#usluga', 'name': name, 'description': lead,
          'serviceType': 'Психологическа консултация' if lang == 'bg' else 'Psychological counselling',
          'url': url,

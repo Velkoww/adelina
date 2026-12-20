@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fbf8f5">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t}var d=t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches;document.querySelector('meta[name="theme-color"]').content=d?"#252323":"#fbf8f5"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{SEO_TITLE}} | Аделина Станева</title>
+<title>{{SEO_TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <!-- ДЕМО: махнете noindex при официалното пускане на сайта -->
 <meta name="robots" content="noindex">
@@ -16,19 +16,16 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:site_name" content="Аделина Станева – психолог">
-<meta property="og:title" content="{{SEO_TITLE}} | Аделина Станева">
+<meta property="og:title" content="{{SEO_TITLE}}">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:image" content="{{OG_IMAGE}}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Аделина Станева – психолог в София">
+{{OG_IMAGE_META}}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{SEO_TITLE}} | Аделина Станева">
+<meta name="twitter:title" content="{{SEO_TITLE}}">
 <meta name="twitter:description" content="{{DESCRIPTION}}">
 <meta name="twitter:image" content="{{OG_IMAGE}}">
-<meta name="twitter:image:alt" content="Аделина Станева – психолог в София">
+{{TWITTER_IMAGE_ALT}}
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-cyrillic-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/lora-cyrillic-wght-normal.woff2">
 <link rel="stylesheet" href="/assets/fonts.css">
