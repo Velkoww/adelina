@@ -62,7 +62,7 @@ await safe('/en/not-a-real-page/',404);
 assert.equal((await req('/statii/parva-sreshta-s-psiholog')).status,301);
 const count=x=>[...x.matchAll(/<loc>/g)].length;
 const sitemap=await safe('/sitemap.xml');
-assert.equal(count(sitemap),38);
+assert.equal(count(sitemap),41);
 db.prepare("UPDATE articles SET draft = 1 WHERE slug='priznatsi-na-pregaryane'").run();
 const newIndex=await safe('/statii/');
 const collection=schema(newIndex).find(x=>x['@type']==='CollectionPage');
