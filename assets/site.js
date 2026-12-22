@@ -260,12 +260,12 @@
     /* 6а. Три въпроса преди данните (структура по 21st „Appointment Intake Match“) */
     const IQ = [
       { k: 'topic', q: T('Какво ви води?', 'What brings you here?'), d: T('Изберете най-близкото. Така ще се подготвя за първия разговор.', 'Pick the closest one. It helps me prepare for our first conversation.'), c: [
-        [T('Тревожност, страхове и панически атаки', 'Anxiety, fears and panic attacks')],
+        [T('Тревожност, паник атаки и страхове', 'Anxiety, fears and panic attacks')],
         [T('Депресивни състояния и емоционални трудности', 'Low mood and emotional difficulties')],
         [T('Партньорски и семейни взаимоотношения', 'Partner and family relationships')],
         [T('Ниска самооценка и несигурност', 'Low self-esteem and insecurity')],
-        [T('Лични граници и асертивност', 'Personal boundaries and assertiveness')],
-        [T('Стрес, бърнаут и перфекционизъм', 'Stress, burnout and perfectionism')],
+        [T('Асертивност и лични граници', 'Personal boundaries and assertiveness')],
+        [T('Бърнаут, стрес и перфекционизъм', 'Stress, burnout and perfectionism')],
         [T('Загуба, раздяла и житейски кризи', 'Loss, separation and life crises')],
         [T('Психологическа подкрепа при психиатрично лечение', 'Psychological support during psychiatric treatment')],
         [T('Друго / не съм сигурен(на)', 'Something else / not sure')],
@@ -708,21 +708,23 @@
   const base = en ? '/en/services/' : '/uslugi/';
   const topics = en ? [
     ['anxiety','Anxiety and panic attacks'],['burnout','Burnout'],
-    ['relationships','Relationships'],['self-esteem','Self-esteem'],
+    ['low-mood','Low mood'],['relationships','Relationships'],['self-esteem','Self-esteem'],
+    ['assertiveness','Assertiveness and boundaries'],
     ['loss','Loss and separation'],['personal-growth','Personal growth']
   ] : [
-    ['trevozhnost','Тревожност, страхове и панически атаки'],
+    ['trevozhnost','Тревожност, паник атаки и страхове'],
     ['depresivni-sastoyaniya','Депресивни състояния и емоционални трудности'],
     ['vzaimootnosheniya','Партньорски и семейни взаимоотношения'],
     ['samootsenka','Ниска самооценка и несигурност'],
-    ['lichni-granitsi','Лични граници и асертивност'],
-    ['pregaryane','Стрес, бърнаут и перфекционизъм'],
+    ['lichni-granitsi','Асертивност и лични граници'],
+    ['pregaryane','Бърнаут, стрес и перфекционизъм'],
     ['zaguba-razdyala','Загуба, раздяла и житейски кризи']
   ];
   const services = en ? [
-    [base, 'All services'], ['/en/services/online/', 'Online consultations'], ['/en/about/#methods','Methods']
+    [base, 'All services'], ['/en/services/online/', 'Online consultations'],
+    ['/en/services/psychiatric-treatment/', 'Support alongside psychiatric treatment'], ['/en/about/#methods','Methods']
   ] : [
-    [base, 'Всички услуги'], ['/uslugi/online/', 'Онлайн консултации'],
+    [base, 'Всички услуги'], ['/uslugi/online/', 'Онлайн психолог'],
     ['/uslugi/psihiatrichno-lechenie/', 'Подкрепа при психиатрично лечение'],
     ['/za-men/#metodi','Методи']
   ];

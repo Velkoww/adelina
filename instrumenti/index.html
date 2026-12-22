@@ -248,7 +248,7 @@
 
       document.getElementById('period').onchange=render;
       document.getElementById('print-mood').onclick=()=>{
-        if(!read().length || !confirm('Печатът включва всички записи и личните Ви бележки. Да продължа ли?')) return;
+        if(!read().length || !confirm('Печатът включва всички записи и личните ви бележки. Да продължа ли?')) return;
         const output=document.createElement('section');
         output.id='printout';
         output.textContent='Дневник на настроението\n\n'+Array.from(document.querySelectorAll('#journal p'),p=>p.textContent).join('\n\n');
