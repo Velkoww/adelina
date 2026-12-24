@@ -263,9 +263,9 @@
         [T('Тревожност, паник атаки и страхове', 'Anxiety, fears and panic attacks')],
         [T('Депресивни състояния и емоционални трудности', 'Low mood and emotional difficulties')],
         [T('Партньорски и семейни взаимоотношения', 'Partner and family relationships')],
-        [T('Ниска самооценка и несигурност', 'Low self-esteem and insecurity')],
+        [T('Самооценка и перфекционизъм', 'Self-esteem and perfectionism')],
         [T('Асертивност и лични граници', 'Personal boundaries and assertiveness')],
-        [T('Бърнаут, стрес и перфекционизъм', 'Stress, burnout and perfectionism')],
+        [T('Бърнаут и хроничен стрес', 'Burnout and chronic stress')],
         [T('Загуба, раздяла и житейски кризи', 'Loss, separation and life crises')],
         [T('Психологическа подкрепа при психиатрично лечение', 'Psychological support during psychiatric treatment')],
         [T('Друго / не съм сигурен(на)', 'Something else / not sure')],
@@ -715,9 +715,9 @@
     ['trevozhnost','Тревожност, паник атаки и страхове'],
     ['depresivni-sastoyaniya','Депресивни състояния и емоционални трудности'],
     ['vzaimootnosheniya','Партньорски и семейни взаимоотношения'],
-    ['samootsenka','Ниска самооценка и несигурност'],
+    ['samootsenka','Самооценка и перфекционизъм'],
     ['lichni-granitsi','Асертивност и лични граници'],
-    ['pregaryane','Бърнаут, стрес и перфекционизъм'],
+    ['pregaryane','Бърнаут и хроничен стрес'],
     ['zaguba-razdyala','Загуба, раздяла и житейски кризи']
   ];
   const services = en ? [
