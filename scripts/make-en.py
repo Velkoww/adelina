@@ -1,65 +1,91 @@
-# Генерира английските страници в en/ от българските с речника в scripts/en_dict.py.
-# Пускане:  python3 scripts/make-en.py   (после проверете дали не са останали думи на кирилица)
-import re, sys, os, urllib.parse
+# Генерира английските страници в en/ като огледало на българските, с речника в scripts/en_dict.py.
+# Пускане:  python3 scripts/make-en.py
+# Спира с грешка и нищо не записва, ако за някой български текст няма превод.
+# Статиите (/statii/) са само на български, затова връзките към тях отпадат.
+import re, sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); from en_dict import TR
+sys.path.insert(0, HERE)
+from en_dict import TR
+from en_tools import TOOLS
 ROOT = os.path.dirname(HERE)
 SITE = 'https://adelinastaneva.com'
-PAGES = {'index.html': 'en/index.html', 'uslugi/index.html': 'en/services/index.html', 'za-men/index.html': 'en/about/index.html',
-         'tseni/index.html': 'en/prices/index.html', 'kontakt/index.html': 'en/contact/index.html',
-         'poveritelnost/index.html': 'en/privacy/index.html', 'biskvitki/index.html': 'en/cookies/index.html', '404.html': 'en/404.html'}
-URLMAP = {'/': '/en/', '/uslugi/': '/en/services/', '/za-men/': '/en/about/', '/tseni/': '/en/prices/', '/kontakt/': '/en/contact/',
-          '/poveritelnost/': '/en/privacy/', '/biskvitki/': '/en/cookies/',
-          '/uslugi/trevozhnost/': '/en/services/anxiety/', '/uslugi/pregaryane/': '/en/services/burnout/',
-          '/uslugi/vzaimootnosheniya/': '/en/services/relationships/', '/uslugi/samootsenka/': '/en/services/self-esteem/',
-          '/uslugi/zaguba-razdyala/': '/en/services/loss/', '/uslugi/lichnostno-razvitie/': '/en/services/personal-growth/'}
-def bgurl(f): return '/' if f == 'index.html' else '/404.html' if f == '404.html' else '/' + f.replace('index.html', '')
-def tr(t):
-    k = t.strip()
-    if k in TR:
-        lead = t[:len(t) - len(t.lstrip())]; trail = t[len(t.rstrip()):]
-        return lead + TR[k] + trail
-    return t
-def maplink(h):
-    path, _, q = h.partition('?')
-    if path in URLMAP:
-        if q.startswith('tema='):
-            tema = urllib.parse.unquote(q[5:])
-            q = 'tema=' + urllib.parse.quote(TR.get(tema, tema))
-        return URLMAP[path] + ('?' + q if q else '')
-    return h
-for src, dst in PAGES.items():
-    s = open(os.path.join(ROOT, src)).read()
-    bg = bgurl(src); en = URLMAP.get(bg, '/en/404.html')
-    # структура: без статии и инструменти
+URLMAP = {
+    '/': '/en/', '/uslugi/': '/en/services/', '/za-men/': '/en/about/', '/tseni/': '/en/prices/', '/kontakt/': '/en/contact/',
+    '/poveritelnost/': '/en/privacy/', '/biskvitki/': '/en/cookies/', '/vaprosnik/': '/en/questionnaire/', '/instrumenti/': '/en/tools/',
+    '/uslugi/trevozhnost/': '/en/services/anxiety/', '/uslugi/depresivni-sastoyaniya/': '/en/services/low-mood/',
+    '/uslugi/vzaimootnosheniya/': '/en/services/relationships/', '/uslugi/samootsenka/': '/en/services/self-esteem/',
+    '/uslugi/lichni-granitsi/': '/en/services/assertiveness/', '/uslugi/pregaryane/': '/en/services/burnout/',
+    '/uslugi/zaguba-razdyala/': '/en/services/loss/', '/uslugi/lichnostno-razvitie/': '/en/services/personal-growth/',
+    '/uslugi/online/': '/en/services/online/', '/uslugi/psihiatrichno-lechenie/': '/en/services/psychiatric-treatment/'}
+IDS = {'metodi': 'methods', 'perfektsionizam': 'perfectionism', 'kak': 'how', 'temi': 'topics'}
+CYR = re.compile('[А-Яа-я]')
+
+def convert(src, bg, en):
+    words = {**TR, **TOOLS} if bg == '/instrumenti/' else TR
+    missing = set()
+    def tr(t):
+        k = t.strip()
+        if not CYR.search(k): return t
+        if k not in words:
+            missing.add(k); return t
+        return t.replace(k, words[k])
+    def link(h):
+        path, tail = re.match(r'([^?#]*)(.*)', h).groups()
+        for b, e in IDS.items(): tail = re.sub(rf'#{b}$', '#' + e, tail)
+        return URLMAP.get(path, path) + tail
+    s = open(os.path.join(ROOT, src), encoding='utf-8').read()
+    # статиите са само на български
     s = re.sub(r'\n<section class="band blog[\s\S]*?</section>', '', s)
-    s = re.sub(r'<nav[\s\S]*?</nav>', lambda m: re.sub(r'<a href="/(?:statii|instrumenti)/"[^>]*>[^<]*</a>\s*', '', m.group(0)), s)
+    s = re.sub(r'<(li|p)>\s*<a [^>]*?href="/statii/[^"]*"[^>]*>[^<]*</a>\s*</\1>', '', s)
+    s = re.sub(r'[ \t]*<a [^>]*?href="/statii/"[^>]*>[^<]*</a>\n?', '', s)
+    s = re.sub(r'<a href="/statii/[^"]*">[^<]*</a> · ', '', s)
+    assert 'href="/statii/' not in s, src
+    # език и адреси
     s = s.replace('<html lang="bg">', '<html lang="en">').replace('content="bg_BG"', 'content="en_GB"')
     s = s.replace('"inLanguage":"bg"', '"inLanguage":"en"')
-    s = re.sub(r'<!-- ДЕМО:[^>]*-->\n?', '<!-- DEMO: remove noindex at launch -->\n', s)
-    # адреси
-    s = s.replace(f'{SITE}{bg}"', f'{SITE}{en}"')
-    for b, e in sorted(URLMAP.items(), key=lambda x: -len(x[0])):
-        s = s.replace(f'"{SITE}{b}"', f'"{SITE}{e}"')
-    s = re.sub(r'href="(/[^"]*)"', lambda m: f'href="{maplink(m.group(1))}"', s)
-    # hreflang
-    s = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n?', '', s)   # махни българския комплект, иначе се дублира
-    alt = f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}">\n<link rel="alternate" hreflang="en" href="{SITE}{en}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{bg}">\n'
-    if src != '404.html': s = s.replace('<link rel="icon"', alt + '<link rel="icon"', 1)
-    # JSON-LD низове
-    s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
-               lambda m: m.group(1) + re.sub(r'"([^"]*)"', lambda q: '"' + tr(q.group(1)) + '"', m.group(2)) + m.group(3), s, flags=re.S)
+    s = re.sub(r'<!-- ДЕМО:.*?-->', '<!-- DEMO: remove noindex at launch -->', s)
+    s = re.sub(r'<!--(?:(?!-->)[\s\S])*?[А-Яа-я](?:(?!-->)[\s\S])*?-->\n?', '', s)
+    s = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n?', '', s)
+    s = re.sub(r'\bid="([^"]*)"', lambda m: f'id="{IDS.get(m[1], m[1])}"', s)
+    s = re.sub(r'(<a [^>]*?href=")([/#][^"]*)"', lambda m: f'{m[1]}{link(m[2])}"', s)
+    if bg != '/404.html':
+        if bg == '/':
+            s = re.sub(rf'(<link rel="canonical" href="|<meta property="og:url" content="){SITE}/"', rf'\1{SITE}/en/"', s)
+        else:
+            s = re.sub(rf'"{SITE}{bg}(#[^"]*)?"', lambda m: f'"{SITE}{en}{m[1] or ""}"', s)
+        s = re.sub(rf'"item":"{SITE}(/[^"]*)"', lambda m: f'"item":"{SITE}{URLMAP.get(m[1], m[1])}"', s)
+        alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in (('bg', bg), ('en', en), ('x-default', bg)))
+        s = s.replace('<link rel="icon"', alt + '<link rel="icon"', 1)
+    # скриптове: структурирани данни и низовете на „Инструменти“
+    keep = []
+    def script(m):
+        t = m[0]
+        if 'application/ld+json' in m[1]:
+            t = m[1] + re.sub(r'"([^"]*)"', lambda q: '"' + tr(q[1]) + '"', m[2]) + '</script>'
+            t = t.replace('"alternateName":"Adelina Staneva"', '"alternateName":"Аделина Станева"')
+            json.loads(re.search(r'>([\s\S]*)</script>', t)[1])
+        elif CYR.search(m[2]):
+            for k in sorted(words, key=len, reverse=True): t = t.replace(k, words[k])
+            t = t.replace('bg-BG', 'en-GB')
+            if CYR.search(t): missing.update(re.findall(r'[^\n]*[А-Яа-я][^\n]*', t))
+        keep.append(t); return f'\0{len(keep) - 1}\0'
+    s = re.sub(r'(<script[^>]*>)([\s\S]*?)</script>', script, s)
     # атрибути и текст
-    s = re.sub(r'(\s(?:content|alt|title|data-title|aria-label|placeholder|value)=")([^"]*)(")', lambda m: m.group(1) + tr(m.group(2)) + m.group(3), s)
-    s = re.sub(r'>([^<>]+)<', lambda m: '>' + tr(m.group(1)) + '<', s)
-    # телефон в международен вид в текста
-    s = re.sub(r'>([^<]*?)088 507 0842', lambda m: '>' + m.group(1) + '+359 88 507 0842', s)
-    s = s.replace('088 507 0842', '+359 88 507 0842')
-    # бележка, че отзивите са преведени
+    s = re.sub(r'(\s(?:content|alt|title|data-[a-z-]+|aria-label|placeholder|value)=")([^"]*)"', lambda m: m[1] + tr(m[2]) + '"', s)
+    s = re.sub(r'>([^<>]+)<', lambda m: '>' + tr(m[1]) + '<', s)
+    s = s.replace('088 507 0842', '+359 88 507 0842').replace('+359 +359', '+359')
     s = re.sub(r'(<div class="rl" id="rl")', '<p class="rtr">Reviews translated from Bulgarian.</p>\n    \\1', s, count=1)
-    os.makedirs(os.path.dirname(os.path.join(ROOT, dst)), exist_ok=True)
-    open(os.path.join(ROOT, dst), 'w').write(s)
-    body = re.sub(r'<script[\s\S]*?</script>|<svg[\s\S]*?</svg>|<!--[\s\S]*?-->', '', s)
-    left = sorted(set(x.strip() for x in re.findall(r'[^<>"]*[А-Яа-яЁё][^<>"]*', body) if x.strip()))
-    ld = re.findall(r'[А-Яа-яЁё][^"]*', ''.join(re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', s)))
-    print(dst, 'left:', left[:8], 'jsonld:', ld[:5])
+    left = re.findall(r'[^<>"\n]*[А-Яа-я„][^<>"\n]*', s)
+    s = re.sub('\0(\\d+)\0', lambda m: keep[int(m[1])], s)
+    return s, missing | set(left)
+
+out, bad = {}, 0
+for bg, en in {**URLMAP, '/404.html': '/en/404.html'}.items():
+    f = lambda u: (u if u.endswith('.html') else u + 'index.html').lstrip('/')
+    out[f(en)], miss = convert(f(bg), bg, en)
+    for x in sorted(miss): bad += 1; print(f'{f(bg)}: липсва превод: {x.strip()[:160]}')
+if bad: sys.exit(1)
+for path, html in out.items():
+    os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
+    open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(html)
+print(len(out), 'английски страници записани')

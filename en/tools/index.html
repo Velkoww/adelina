@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f5">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme-mode-v2");if(t!=="light"&&t!=="dark"&&t!=="system"){localStorage.removeItem("theme");t="system";localStorage.setItem("theme-mode-v2",t)}document.documentElement.dataset.theme=t;var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.querySelector('meta[name="color-scheme"]').content=d?"dark":"light";document.querySelector('meta[name="theme-color"]').content=d?"#252323":"#fbf8f5"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood journal and breathing exercise | Adelina Staneva</title>
+<meta name="description" content="Note your mood, review your entries for 7 or 30 days or take a short breathing break. The journal is kept in this browser.">
+<!-- DEMO: remove noindex at launch -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://adelinastaneva.com/en/tools/">
+<link rel="alternate" hreflang="bg" href="https://adelinastaneva.com/instrumenti/">
+<link rel="alternate" hreflang="en" href="https://adelinastaneva.com/en/tools/">
+<link rel="alternate" hreflang="x-default" href="https://adelinastaneva.com/instrumenti/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Adelina Staneva – psychologist">
+<meta property="og:title" content="Mood journal and breathing exercise | Adelina Staneva">
+<meta property="og:description" content="Note your mood, review your entries for 7 or 30 days or take a short breathing break. The journal is kept in this browser.">
+<meta property="og:url" content="https://adelinastaneva.com/en/tools/">
+<meta property="og:image" content="https://adelinastaneva.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Adelina Staneva – psychologist in Sofia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mood journal and breathing exercise | Adelina Staneva">
+<meta name="twitter:description" content="Note your mood, review your entries for 7 or 30 days or take a short breathing break. The journal is kept in this browser.">
+<meta name="twitter:image" content="https://adelinastaneva.com/og-image.jpg">
+<meta name="twitter:image:alt" content="Adelina Staneva – psychologist in Sofia">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://adelinastaneva.com/en/tools/","name":"Tools for personal well-being – Adelina Staneva","inLanguage":"en","isPartOf":{"@id":"https://adelinastaneva.com/#site"}}</script>
+<style>
+    
+    .tools-wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    .tools-intro{max-width:720px;margin:0 auto 34px;text-align:center}
+    .tools-intro h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:10px 0 14px;color:var(--ink,#252323)}
+    .tools-intro p{line-height:1.7;color:var(--soft)}
+    .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+    .tool-card{background:var(--card);border:1px solid var(--bl);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:none}
+    .tool-card h2{font-family:var(--font-display);font-size:1.65rem;margin:0 0 8px;color:var(--ink,#252323)}
+    .tool-card>p{color:var(--soft);line-height:1.6}
+    #trend{display:flex;align-items:end;gap:2px;height:94px;border-bottom:1px solid var(--ink)}
+    #trend span{flex:1;background:var(--topic-ic);border-radius:4px 4px 0 0}
+    #journal p{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding-block:10px}
+    #journal{max-height:340px;overflow:auto}
+    @media print{
+      body:not(.journal-print) #journal{display:none}
+      body.journal-print>:not(#printout){display:none!important}
+      #printout{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
+    .mood-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 16px}
+    .mood{border:1px solid var(--bl);background:transparent;border-radius:14px;padding:12px 4px;cursor:pointer;color:inherit;min-height:78px}
+    .mood-ic{display:block;width:30px;height:30px;margin:0 auto 6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.mood-ic .f{fill:currentColor;stroke:none}.mood small{font-size:.75rem}
+    .mood[aria-pressed=true]{border:2px solid var(--topic-ic);background:var(--rose)}
+    .tool-label{display:block;font-weight:650;margin:16px 0 7px}
+    .tool-input{width:100%;border:1px solid var(--bl);border-radius:12px;padding:12px 14px;background:transparent;color:inherit;font:inherit;min-height:48px}
+    .tool-btn{border:0;border-radius:10px;background:var(--accent-bg);color:var(--accent-ink);min-height:48px;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer;margin:14px 8px 0 0}
+    .tool-btn.secondary{background:transparent;color:inherit;border:1px solid var(--bl)}
+    .tool-status{min-height:26px;margin-top:12px;color:var(--soft);font-size:.92rem}
+    .entries{margin-top:22px;border-top:1px solid var(--bl);padding-top:16px}
+    .entry{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+    .entry span:last-child{color:var(--soft);text-align:right}
+    .breath-area{display:grid;place-items:center;min-height:255px;text-align:center}
+    .breath-orb{width:128px;height:128px;margin:0 auto;border-radius:50%;background:var(--gold);box-shadow:none;transform:scale(1);transition:transform 4s ease-in-out}
+    .breath-orb.expand{transform:scale(1.45);transition-duration:4s}
+    .breath-caption{font-weight:650;margin-top:36px}
+    .privacy-note{font-size:.85rem;line-height:1.6;color:var(--soft);margin-top:18px}
+    
+    @media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+    .breath-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}.breath-btns .tool-btn{margin:0}
+    @media(max-width:560px){.mood-options{grid-template-columns:1fr;gap:8px}.mood{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 16px;text-align:left}.mood-ic{margin:0;width:26px;height:26px}.mood small{font-size:1rem}}
+    @media(prefers-reduced-motion:reduce){.breath-orb{transition:none!important}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/en/"><i><svg class="lgm" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 38v-2l3-1L17 9h2l10 26 3 1v2H20v-2l4-1-3-8H12l-3 8 4 1v2zm10-14h7l-3.4-9Z"/><path fill="currentColor" d="M42 11v7h-2c-1-5-3-7-7-7-6 0-7 7-1 10l5 2c11 5 7 16-3 16-4 0-7-1-9-3v-7h2c1 5 4 8 8 8 6 0 7-7 0-10l-5-2C20 20 24 9 34 9q5 0 8 2Z"/></svg></i><span>Adelina Staneva</span></a>
+    <nav class="links" aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/services/">How I help</a><a href="/en/about/">About me</a><a href="/en/prices/">Prices</a><a href="/en/tools/" aria-current="page">Tools</a><a href="/en/contact/">Book</a></nav>
+    <div class="acts">
+      <button class="ib th" id="th" type="button" aria-label="Light or dark theme" title="Light / dark theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="ib vb" href="viber://chat?number=%2B359885070842" aria-label="Message on Viber" title="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></svg></a>
+      <a class="ib ph" href="tel:+359885070842" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <button class="ib mn" id="mn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav-wrap" id="mnav-wrap" aria-hidden="true" inert>
+    <div class="mnav-inner">
+      <nav class="mnav" aria-label="Mobile navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/services/">How I help</a>
+        <a href="/en/about/">About me</a>
+        <a href="/en/prices/">Prices</a>
+        <a href="/en/tools/" aria-current="page">Tools</a>
+        <a href="/en/contact/">Book</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="/en/">Home</a></li><li aria-current="page">Tools</li></ol>
+    <h1>Breathing exercise and mood journal</h1>
+    <p class="lead">Two simple tools for self-observation and a short pause. They do not give a diagnosis or replace talking to a professional.</p>
+  </div>
+</section>
+<section class="band light">
+  <div class="tools-wrap">
+      <div class="tools-grid">
+        <section class="tool-card" aria-labelledby="mood-title">
+          <h2 id="mood-title">Mood journal</h2>
+          <p>Note how you feel today. There is no right or wrong answer.</p>
+          <div class="mood-options" role="group" aria-label="Choose a mood">
+            <button class="mood" type="button" data-mood="1" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M8.5 16.5c2-2.2 5-2.2 7 0"/></svg><small>Difficult</small></button>
+            <button class="mood" type="button" data-mood="2" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M9 16c1.8-1 4.2-1 6 0"/></svg><small>Not very good</small></button>
+            <button class="mood" type="button" data-mood="3" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M9 15.5h6"/></svg><small>Neutral</small></button>
+            <button class="mood" type="button" data-mood="4" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M9 14.8c1.8 1.4 4.2 1.4 6 0"/></svg><small>Good</small></button>
+            <button class="mood" type="button" data-mood="5" aria-pressed="false"><svg class="mood-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M8.3 14c2 2.8 5.4 2.8 7.4 0"/></svg><small>Great</small></button>
+          </div>
+          <label class="tool-label" for="mood-note">What may have influenced it?</label>
+          <textarea class="tool-input" id="mood-note" rows="3" maxlength="500" placeholder="Optional – a few words about your day…"></textarea>
+          <button class="tool-btn" id="save-mood" type="button">Save entry</button>
+          <p class="tool-status" id="mood-status" role="status" aria-live="polite"></p>
+          <div class="entries">
+            <strong>Recent entries</strong>
+            <div class="utilities">
+              <label>Period <select class="utility" id="period"><option value="7">7 days</option><option value="30">30 days</option></select></label>
+              <button type="button" class="utility" id="print-mood">Print / PDF</button>
+            </div>
+            <div id="trend" aria-label="Latest rating for each day"></div>
+            <p class="privacy-note">The latest rating for each day in the period. Empty days have no entry.</p>
+            <details><summary>History and personal notes</summary><div id="journal"></div></details>
+            <div id="mood-entries"><p class="privacy-note">No entries yet.</p></div>
+            <button class="tool-btn secondary" id="export-moods" type="button">Download my entries</button>
+            <button class="tool-btn secondary" id="clear-moods" type="button">Delete all entries</button>
+          </div>
+          <p class="privacy-note">Privacy: entries are stored only in this browser's local storage. They are not sent to a server. They may be lost if you clear your browser data. Do not enter names or other sensitive information.</p>
+        </section>
+        <section class="tool-card" aria-labelledby="breath-title">
+          <h2 id="breath-title">A short breathing break</h2>
+          <p>Follow a rhythm that is comfortable for you. If you feel dizzy or uncomfortable, stop the exercise and breathe naturally.</p>
+          <div class="breath-area">
+            <div>
+              <div class="breath-orb" id="breath-orb" aria-hidden="true"></div>
+              <p class="breath-caption" id="breath-caption" aria-live="polite">Ready?</p>
+              <p class="tool-status" id="breath-count">Press “Start” for a short session.</p>
+            </div>
+          </div>
+          <div class="breath-btns"><button class="tool-btn" id="breath-start" type="button">Start</button>
+          <button class="tool-btn secondary" id="breath-stop" type="button" disabled>Stop</button></div>
+          <p class="privacy-note">This is a general exercise for taking a pause, not medical advice. Breathe naturally and without forcing it.</p>
+        </section>
+      </div>
+      <p class="privacy-note" style="text-align:center;margin:28px auto 0;max-width:760px">The tools are for personal use and do not replace a consultation. They are not a crisis service and are not monitored by a professional. In immediate danger, call 112.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adelina Staneva – psychologist</span>
+    <nav class="flinks" aria-label="Quick navigation"><a href="/en/">Home</a><a href="/en/services/">How I help</a><a href="/en/about/">About me</a><a href="/en/prices/">Prices</a><a href="/en/tools/">Tools</a><a href="/en/contact/">Book</a></nav>
+    <span class="flegal"><a href="/en/privacy/">Privacy</a><a href="/en/cookies/">Cookies</a></span>
+    <span>Website: <a href="https://velkoww.com" target="_blank" rel="noopener">velkoww.com</a></span>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Quick links">
+  <a href="tel:+359885070842"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call</a>
+  <a class="v" href="viber://chat?number=%2B359885070842"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></svg> Viber</a>
+  <a class="z" href="/en/contact/">Book</a>
+</nav>
+<script>
+    (() => {
+      const KEY = 'adelina-mood-journal-v1';
+      const labels = {1:'Difficult',2:'Not very good',3:'Neutral',4:'Good',5:'Great'};
+      let selected = 0;
+      const status = document.getElementById('mood-status');
+      const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+      const write = (items) => { try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch { return false; } };
+      const render = () => {
+        const history = read().reverse();
+        const items = history.slice(0,7);
+        const period = Number(document.getElementById('period').value);
+        const trend = document.getElementById('trend');
+        const journal = document.getElementById('journal');
+        journal.replaceChildren();
+        const latest = new Map();
+        for (const item of history) {
+          const day = new Date(item.date);
+          const key = day.toDateString();
+          if (!latest.has(key)) latest.set(key,item.mood);
+          const line = document.createElement('p');
+          line.textContent = day.toLocaleString('en-GB') + ' · ' + labels[item.mood] + (item.note ? '\n'+item.note : '');
+          journal.append(line);
+        }
+        trend.replaceChildren();
+        for (let i=period-1;i>=0;i--) {
+          const d = new Date();
+          d.setDate(d.getDate()-i);
+          const score = latest.get(d.toDateString());
+          const bar = document.createElement('span');
+          bar.style.height = (score || 0)*20+'%';
+          bar.title = d.toLocaleDateString('en-GB')+' · '+(labels[score] || 'no entry');
+          bar.setAttribute('role','img');
+          bar.setAttribute('aria-label',bar.title);
+          trend.append(bar);
+        }
+        const host = document.getElementById('mood-entries');
+        if (!items.length) { host.innerHTML = '<p class="privacy-note">No entries yet.</p>'; return; }
+        host.replaceChildren(...items.map(item => {
+          const row = document.createElement('div'); row.className='entry';
+          const a = document.createElement('span'); a.textContent = labels[item.mood];
+          const b = document.createElement('span'); b.textContent = new Date(item.date).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+          row.append(a,b); return row;
+        }));
+      };
+      document.querySelectorAll('[data-mood]').forEach(btn => btn.addEventListener('click', () => {
+        selected = Number(btn.dataset.mood);
+        document.querySelectorAll('[data-mood]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        status.textContent = 'Selected mood: ' + labels[selected] + '.';
+      }));
+      document.getElementById('save-mood').addEventListener('click', () => {
+        if (!selected) { status.textContent = 'Please choose a mood first.'; return; }
+        const items = read(); items.push({mood:selected,note:document.getElementById('mood-note').value.trim(),date:new Date().toISOString()});
+        status.textContent = write(items) ? 'Entry saved in this browser only.' : 'The entry could not be saved. Please check your browser settings.';
+        if (status.textContent.startsWith('Entry')) { selected=0; document.getElementById('mood-note').value=''; document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed','false')); }
+        render();
+      });
+      document.getElementById('export-moods').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(read(),null,2)],{type:'application/json'});
+        const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='mood-journal.json'; a.click(); URL.revokeObjectURL(url);
+      });
+      document.getElementById('clear-moods').addEventListener('click', () => {
+        if (!confirm('Delete all entries saved in this browser?')) return;
+        localStorage.removeItem(KEY); render(); status.textContent='All entries have been deleted.';
+      });
+      render();
+
+      document.getElementById('period').onchange=render;
+      document.getElementById('print-mood').onclick=()=>{
+        if(!read().length || !confirm('The printout includes all entries and your personal notes. Continue?')) return;
+        const output=document.createElement('section');
+        output.id='printout';
+        output.textContent='Mood journal\n\n'+Array.from(document.querySelectorAll('#journal p'),p=>p.textContent).join('\n\n');
+        document.body.append(output);
+        document.body.classList.add('journal-print');
+        window.addEventListener('afterprint',()=>{output.remove();document.body.classList.remove('journal-print');},{once:true});
+        window.print();
+      };
+      const orb=document.getElementById('breath-orb'), caption=document.getElementById('breath-caption'), count=document.getElementById('breath-count');
+      const start=document.getElementById('breath-start'), stop=document.getElementById('breath-stop');
+      let timer=null, phase=0, remaining=0, running=false;
+      const phases=[{name:'Breathe in calmly',seconds:4,expand:true},{name:'Breathe out slowly',seconds:6,expand:false}];
+      const showPhase=()=>{const p=phases[phase];remaining=p.seconds;caption.textContent=p.name;count.textContent=remaining+' sec';orb.classList.toggle('expand',p.expand);};
+      const end=()=>{clearInterval(timer);timer=null;running=false;orb.classList.remove('expand');caption.textContent='Ready?';count.textContent='You can start again whenever you like.';start.disabled=false;stop.disabled=true;start.textContent='Start again';};
+      start.addEventListener('click',()=>{if(running)return;running=true;phase=0;start.disabled=true;stop.disabled=false;showPhase();timer=setInterval(()=>{remaining--;count.textContent=remaining+' sec';if(remaining<=0){phase=(phase+1)%phases.length;showPhase();}},1000);});
+      stop.addEventListener('click',end);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)end();});
+    })();
+  </script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

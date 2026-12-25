@@ -260,14 +260,14 @@
     /* 6а. Три въпроса преди данните (структура по 21st „Appointment Intake Match“) */
     const IQ = [
       { k: 'topic', q: T('Какво ви води?', 'What brings you here?'), d: T('Изберете най-близкото. Така ще се подготвя за първия разговор.', 'Pick the closest one. It helps me prepare for our first conversation.'), c: [
-        [T('Тревожност, паник атаки и страхове', 'Anxiety, fears and panic attacks')],
-        [T('Депресивни състояния и емоционални трудности', 'Low mood and emotional difficulties')],
-        [T('Партньорски и семейни взаимоотношения', 'Partner and family relationships')],
+        [T('Тревожност, паник атаки и страхове', 'Anxiety, panic attacks and fears')],
+        [T('Депресивни състояния и емоционални трудности', 'Depressive states and emotional difficulties')],
+        [T('Партньорски и семейни взаимоотношения', 'Couple and family relationships')],
         [T('Самооценка и перфекционизъм', 'Self-esteem and perfectionism')],
-        [T('Асертивност и лични граници', 'Personal boundaries and assertiveness')],
+        [T('Асертивност и лични граници', 'Assertiveness and personal boundaries')],
         [T('Бърнаут и хроничен стрес', 'Burnout and chronic stress')],
         [T('Загуба, раздяла и житейски кризи', 'Loss, separation and life crises')],
-        [T('Психологическа подкрепа при психиатрично лечение', 'Psychological support during psychiatric treatment')],
+        [T('Психологическа подкрепа при психиатрично лечение', 'Psychological support alongside psychiatric treatment')],
         [T('Друго / не съм сигурен(на)', 'Something else / not sure')],
       ] },
       { k: 'history', q: T('Били ли сте при психолог досега?', 'Have you seen a psychologist before?'), c: [
@@ -654,7 +654,7 @@
 
   /* 9. Превключване БГ / EN – бутон към съответната страница на другия език */
   const PAIRS = [['/', '/en/'], ['/uslugi/', '/en/services/'], ['/za-men/', '/en/about/'], ['/tseni/', '/en/prices/'],
-    ['/kontakt/', '/en/contact/'], ['/poveritelnost/', '/en/privacy/'], ['/biskvitki/', '/en/cookies/']];
+    ['/kontakt/', '/en/contact/'], ['/poveritelnost/', '/en/privacy/'], ['/biskvitki/', '/en/cookies/'], ['/instrumenti/', '/en/tools/']];
   const acts = document.querySelector('header .acts');
   if (acts) {
     const path = location.pathname.replace(/index\.html$/, '');
@@ -707,10 +707,13 @@
   const en = document.documentElement.lang === 'en';
   const base = en ? '/en/services/' : '/uslugi/';
   const topics = en ? [
-    ['anxiety','Anxiety and panic attacks'],['burnout','Burnout'],
-    ['low-mood','Low mood'],['relationships','Relationships'],['self-esteem','Self-esteem'],
-    ['assertiveness','Assertiveness and boundaries'],
-    ['loss','Loss and separation'],['personal-growth','Personal growth']
+    ['anxiety','Anxiety, panic attacks and fears'],
+    ['low-mood','Depressive states and emotional difficulties'],
+    ['relationships','Couple and family relationships'],
+    ['self-esteem','Self-esteem and perfectionism'],
+    ['assertiveness','Assertiveness and personal boundaries'],
+    ['burnout','Burnout and chronic stress'],
+    ['loss','Loss, separation and life crises']
   ] : [
     ['trevozhnost','Тревожност, паник атаки и страхове'],
     ['depresivni-sastoyaniya','Депресивни състояния и емоционални трудности'],
@@ -721,7 +724,7 @@
     ['zaguba-razdyala','Загуба, раздяла и житейски кризи']
   ];
   const services = en ? [
-    [base, 'All services'], ['/en/services/online/', 'Online consultations'],
+    [base, 'All services'], ['/en/services/online/', 'Online psychologist'],
     ['/en/services/psychiatric-treatment/', 'Support alongside psychiatric treatment'], ['/en/about/#methods','Methods']
   ] : [
     [base, 'Всички услуги'], ['/uslugi/online/', 'Онлайн психолог'],
