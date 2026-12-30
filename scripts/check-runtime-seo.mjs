@@ -46,11 +46,11 @@ const safe=async(path,status=200)=>{
   const response=await req(path);assert.equal(response.status,status,path);
   for(const name of ['strict-transport-security','x-content-type-options','x-frame-options','referrer-policy','permissions-policy'])
     assert(response.headers.get(name),path+' missing '+name);
-  if(response.headers.get('content-type').includes('html')) assert(response.headers.get('x-robots-tag')?.includes('noindex'),path+' noindex header');
+  if(response.headers.get('content-type').includes('html')) assert.equal(!!response.headers.get('x-robots-tag')?.includes('noindex'),status>=400,path+' noindex header');
   return response.text();
 };
 const home=await safe('/');
-assert(home.includes('content="noindex"'));
+assert(!home.includes('content="noindex"'));
 const sample=await safe('/statii/parva-sreshta-s-psiholog/');
 assert(sample.includes('60 минути') && sample.includes('кабинета до НДК'));
 assert(!sample.includes('50 минути') && !sample.includes('Петте кьошета'));
@@ -62,7 +62,7 @@ await safe('/en/not-a-real-page/',404);
 assert.equal((await req('/statii/parva-sreshta-s-psiholog')).status,301);
 const count=x=>[...x.matchAll(/<loc>/g)].length;
 const sitemap=await safe('/sitemap.xml');
-assert.equal(count(sitemap),41);
+assert.equal(count(sitemap),42);
 db.prepare("UPDATE articles SET draft = 1 WHERE slug='priznatsi-na-pregaryane'").run();
 const newIndex=await safe('/statii/');
 const collection=schema(newIndex).find(x=>x['@type']==='CollectionPage');

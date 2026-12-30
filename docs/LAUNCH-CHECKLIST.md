@@ -1,6 +1,6 @@
 # Adelina site — launch checklist
 
-The current site remains a demo and must stay marked `noindex` until the launch requirements below are completed. Do not remove the demo safeguards or publish unsupported claims.
+Public `noindex` was removed on 30.12.2026 at Denis's request; the public pages are indexable. Error pages and the admin panel stay `noindex`. Do not publish unsupported claims.
 
 ## Confirmed public business details
 - Phone number, email address, and working hours have been confirmed by the user as real. Keep these details; verify their displayed values and links across all pages before launch.
@@ -20,7 +20,6 @@ The current site remains a demo and must stay marked `noindex` until the launch 
 
 ## Technical tasks before launch
 - Choose and connect the production domain; update canonical, Open Graph, sitemap, and structured data URLs.
-- Keep robots noindex until all content and legal checks are complete.
 - Configure a real booking/form endpoint or use a verified booking provider. Test delivery, spam protection, validation, and error states before collecting personal data.
 - Publish a privacy notice explaining the controller, data collected, purposes, legal basis, recipients/processors, retention, and contact/rights process. Have the responsible business owner review it.
 - Add cookie consent only if non-essential cookies/trackers are introduced.

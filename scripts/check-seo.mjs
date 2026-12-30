@@ -1,9 +1,9 @@
 // Run from the repository root before deployment: npm run check:seo
-// Use --launch only after Adelina has explicitly approved removing public noindex.
+// The site is launched: public pages must be indexable. Use --demo to check for noindex instead.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const site = 'https://adelinastaneva.com';
-const launch = process.argv.includes('--launch');
+const launch = !process.argv.includes('--demo');
 const urls = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const pages = new Map(), titles = new Set(), descriptions = new Set(), alternateSets = new Map();
 assert(urls.length > 0, 'empty sitemap');

@@ -43,7 +43,6 @@ def convert(src, bg, en):
     # език и адреси
     s = s.replace('<html lang="bg">', '<html lang="en">').replace('content="bg_BG"', 'content="en_GB"')
     s = s.replace('"inLanguage":"bg"', '"inLanguage":"en"')
-    s = re.sub(r'<!-- ДЕМО:.*?-->', '<!-- DEMO: remove noindex at launch -->', s)
     s = re.sub(r'<!--(?:(?!-->)[\s\S])*?[А-Яа-я](?:(?!-->)[\s\S])*?-->\n?', '', s)
     s = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n?', '', s)
     s = re.sub(r'\bid="([^"]*)"', lambda m: f'id="{IDS.get(m[1], m[1])}"', s)
