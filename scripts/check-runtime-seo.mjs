@@ -54,7 +54,7 @@ assert(!home.includes('content="noindex"'));
 assert.equal((await req('/statii/parva-sreshta-s-psiholog/')).status,302);
 const sample=articlePage(row(),[],site);
 const ordered=['trevozhnostta','dostatachen-sam','lyubov-ili-zavisimost','lichni-granitsi','kogato-umat-ne-namira-pokoy','svobodata-da-badesh-sebe-si','sled-bolkata'];
-const orderedPhotos=["05","12","71","80","40","52","60"];
+const orderedPhotos=["05","12","90","80","40","52","60"];
 const index=await safe('/statii/');
 assert.deepEqual(schema(index).find(x=>x['@type']==='CollectionPage').hasPart.map(x=>x.url),ordered.map(x=>site+'/statii/'+x+'/'));
 for(const slug of ordered){

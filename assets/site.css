@@ -1277,3 +1277,5 @@ h1,h2,h3,.hero .big,.page-head h1,.topics .directions,.areas h3,.support-panel h
  .alist .cv img{transition:transform .35s ease}
  .alist .ar:hover .cv img{transform:scale(1.035)}
 }
+
+img[src="/assets/journal/lyubov-ili-zavisimost-90.webp"]{object-position:50% 30%}
