@@ -76,9 +76,11 @@ async function newRequest(req, env, ctx) {
 }
 
 const PUBLIC_COLS = 'slug, title, seo_title, description, excerpt, lead, color, tema, image, image_alt, date, updated_at';
+const series = ["trevozhnostta", "dostatachen-sam", "lyubov-ili-zavisimost", "lichni-granitsi", "kogato-umat-ne-namira-pokoy", "svobodata-da-badesh-sebe-si", "sled-bolkata"];
+const rank = p => series.includes(p.slug) ? series.indexOf(p.slug) : series.length;
 async function published(env) {
   const { results } = await env.DB.prepare(`SELECT ${PUBLIC_COLS}, length(body) AS blen FROM articles WHERE draft = 0 ORDER BY date DESC, title`).all();
-  return results.map(p => ({ ...p, readtime: Math.max(1, Math.ceil((p.blen || 0) / 1100)) }));
+  return results.sort((a,b) => rank(a)-rank(b)).map(p => ({ ...p, readtime: Math.max(1, Math.ceil((p.blen || 0) / 1100)) }));
 }
 
 async function asset(env, req, path) {
@@ -126,6 +128,9 @@ async function publicRoute(req, env, url) {
   if (m) {
     if (!m[2]) return Response.redirect(`${url.origin}/statii/${m[1]}/`, 301);
     const post = await env.DB.prepare('SELECT * FROM articles WHERE slug = ? AND draft = 0').bind(m[1]).first();
+    if (!post && ['priznatsi-na-pregaryane','blizak-s-trevozhnost','parva-sreshta-s-psiholog'].includes(m[1])) {
+      return Response.redirect(url.origin + '/statii/', 302);
+    }
     if (!post) return notFound(env, req);
     const all = await published(env);
     const pos = all.findIndex(o => o.slug === post.slug);
@@ -167,7 +172,7 @@ function cleanArticle(d) {
   a.draft = d.draft === true || d.draft === 1 || d.draft === '1' ? 1 : 0;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) a.date = new Date().toISOString().slice(0, 10);
   if (!['roza', 'slivova', 'zlatna', 'tamna'].includes(a.color)) a.color = 'roza';
-  if (a.image && !/^(\/media\/\d+|https:\/\/)/.test(a.image)) a.image = '';
+  if (a.image && !/^(\/assets\/journal\/[a-z0-9-]+\.webp$|\/media\/\d+|https:\/\/)/.test(a.image)) a.image = '';
   return a;
 }
 
@@ -314,6 +319,11 @@ export default {
         return new Response(r.body, { status: r.status, headers: h });
       }
       const r = await publicRoute(req, env, url);
+      if (r && url.hostname.endsWith('.workers.dev') && r.headers.get('content-type')?.includes('text/html')) {
+        const preview = new Response(r.body, r);
+        preview.headers.set('X-Robots-Tag', 'noindex, nofollow');
+        return preview;
+      }
       if (r) return r;
       const res = await env.ASSETS.fetch(req);
       // Английска 404 страница за адреси под /en/

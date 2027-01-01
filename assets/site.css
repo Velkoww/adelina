@@ -1241,3 +1241,41 @@ h1,h2,h3,.hero .big,.page-head h1,.topics .directions,.areas h3,.support-panel h
 .focus li{padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--bi);font-weight:600}
 .focus li::first-letter{text-transform:uppercase}
 .approach .focus{margin-top:12px}
+
+/* Author collection, home and related reading */
+.journal-head.page-head{padding-block:26px 30px;text-align:center}
+.journal-head .crumbs{margin-bottom:14px;justify-content:center}
+.journal-head h1{font-size:clamp(34px,4vw,54px);max-width:none;margin:0 auto}
+.journal-head .lead{margin:10px auto 0;font-size:18px}
+.band.blog-index{padding-block:22px 56px}
+.blog-index .wrap>.lead{font-size:15px;margin:0 0 12px;max-width:none}
+.blog-index .search-bar{gap:8px;margin:0 0 18px;align-items:center}
+.blog-index .search-bar input{flex:1 1 190px}
+.blog-index .search-bar [role=status]{width:auto;font-size:14px}
+.journal-topics{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%}
+.journal-topics .utility{padding:7px 13px;border-radius:30px;min-height:40px}
+.journal-topics [aria-pressed=true]{color:var(--on-dark);background:var(--plum2)}
+.alist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);border:0}
+.alist article.ar,.blog-index .alist .ar:first-child{display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);color:var(--ink)}
+.alist .ar .cv{width:100%;aspect-ratio:16/10;border-radius:0}
+.alist .ar .am{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 20px 0;gap:6px;font-size:13px}
+.alist .ar .tp{letter-spacing:.045em;text-transform:uppercase;font-size:12px}
+.alist .ar .ab{padding:14px 20px 20px}
+.alist .ar .ab h3,.blog-index .alist .ar:first-child h3{margin:0 0 12px;max-width:none;font-size:clamp(22px,1.9vw,28px);line-height:1.19;text-wrap:pretty}
+.alist .ar .ab p,.blog-index .alist .ar:first-child p{font-size:16px;line-height:1.55}
+.journal-foot{display:grid;gap:12px;margin-top:auto;padding:0 20px 22px}
+.journal-foot small{color:var(--soft);font-size:14px}
+.journal-foot span{font-weight:650;color:var(--topic-ic,var(--ink))}
+.alist .ar h3 a::after{z-index:1}
+@media(min-width:961px){
+ .blog-index .alist:not(.filtered) .ar:has(a[href="/statii/sled-bolkata/"]){grid-column:1/-1;display:grid;grid-template-columns:46% 1fr}
+ .blog-index .alist:not(.filtered) .ar:has(a[href="/statii/sled-bolkata/"]) .cv{grid-column:1;grid-row:1/4;aspect-ratio:auto;height:100%}
+}
+@media(max-width:960px){.alist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.alist{grid-template-columns:1fr}.journal-topics .utility{font-size:14px;padding:6px 10px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .alist .cv img{transition:transform .35s ease}
+ .alist .ar:hover .cv img{transform:scale(1.035)}
+}
+
+img[src="/assets/journal/lyubov-ili-zavisimost-90.webp"]{object-position:50% 30%}

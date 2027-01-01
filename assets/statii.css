@@ -64,3 +64,11 @@
 .art-cover .wrap{max-width:820px}
 .art-cover img{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:24px}
 .art-body img.art-img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;border-radius:18px;margin:1.4em auto}
+.art-head.page-head{padding-block:32px}
+.art-head h1{font-size:clamp(32px,4vw,52px);line-height:1.15;text-wrap:balance}
+.art-body .wrap{overflow-wrap:anywhere}
+.art-body h2,.art-body h3{text-wrap:pretty}
+.art-body .toc summary{cursor:pointer;font-size:18px;font-weight:650}
+.art-body .toc ol{margin-top:16px}
+.art-body .toc a:focus-visible{text-decoration:underline}
+.art-body .art-svc{margin-block:30px}
