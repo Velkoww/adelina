@@ -27,8 +27,8 @@ export function card(p) {
   const excerpt = p.excerpt || p.description || '';
   // Целият ред е един линк (заглавието се разтяга върху реда с ::after) – една спирка с Tab
   const topic = p.tema ? `<span class="tp">${esc(p.tema)}</span>` : '';
-  const img = p.image ? `<div class="cv"><img decoding="async" src="${esc(p.image)}" alt="" loading="lazy"></div>` : '';
-  return `<article class="ar c-${ck}"><div class="am">${topic}<span>${readtime(p)} мин четене</span></div><div class="ab"><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p></div>${img}</article>`;
+  const img = p.image ? `<div class="cv"><img decoding="async" src="${esc(p.image)}" alt="${esc(p.image_alt)}" loading="lazy"></div>` : '';
+  return `<article class="ar c-${ck}">${img}<div class="am">${topic}<span>${readtime(p)} мин четене</span></div><div class="ab"><h3><a href="${url}">${esc(p.title)}</a></h3><p>${esc(excerpt)}</p></div><div class="journal-foot"><small>Аделина Станева, психолог</small><span>Прочетете статията →</span></div></article>`;
 }
 
 export function renderBody(md, site) {
@@ -61,7 +61,7 @@ export function renderBody(md, site) {
   });
   const html = marked.parse(String(md || ''));
   const tocHtml = toc.length >= 2
-    ? `<nav class="toc" aria-label="Съдържание"><b>Съдържание</b><ol>${toc.map(t => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ol></nav>\n    `
+    ? `<nav class="toc" aria-label="Съдържание"><details><summary>Съдържание</summary><ol>${toc.map(t => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ol></details></nav>\n    `
     : '';
   return { html, tocHtml };
 }
@@ -100,7 +100,7 @@ export function articlePage(p, others, site) {
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'BlogPosting', headline: p.title, url, '@id': url + '#article', articleSection: p.tema || undefined, description, inLanguage: 'bg',
+      { '@type': 'BlogPosting', headline: p.title, alternativeHeadline: p.lead || undefined, url, '@id': url + '#article', articleSection: p.tema || undefined, description, inLanguage: 'bg',
         datePublished: p.date, dateModified: (p.updated_at || p.date).slice(0, 10), mainEntityOfPage: url, isPartOf: { '@id': `${site}/#site` }, image: ogImage,
         author: { '@type': 'Person', '@id': `${site}/#adelina`, name: 'Аделина Станева', jobTitle: 'Психолог', image: site + '/portrait.webp', url: `${site}/za-men/` },
         publisher: { '@id': `${site}/#adelina` } },
@@ -129,7 +129,7 @@ export function articlePage(p, others, site) {
     READTIME: String(readtime(p)),
     COVER: p.image ? `<div class="art-cover"><div class="wrap"><img decoding="async" fetchpriority="high" src="${esc(p.image)}" alt="${esc(p.image_alt || '')}"></div></div>\n` : '',
     TOC: tocHtml,
-    BODY: html.trim() + '<nav class="utilities" aria-label="Съседни статии">' + (p.neighbors || []).map((item,i)=>item ? `<a class="utility" href="/statii/${encodeURIComponent(item.slug)}/">${i ? 'По-нова' : 'По-стара'} · ${esc(item.title)}</a>` : '').join('') + '</nav>',
+    BODY: html.trim() + '<nav class="utilities" aria-label="Съседни статии">' + (p.neighbors || []).map((item,i)=>item ? `<a class="utility" href="/statii/${encodeURIComponent(item.slug)}/">${i ? 'Предишна' : 'Следваща'} · ${esc(item.title)}</a>` : '').join('') + '</nav>',
     TEMA_QS: p.tema ? `?tema=${encodeURIComponent(p.tema)}` : '',
     SERVICE_URL: serviceFor(p.tema).url,
     SERVICE_TEXT: esc(serviceFor(p.tema).text),

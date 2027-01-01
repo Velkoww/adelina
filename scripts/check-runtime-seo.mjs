@@ -51,7 +51,16 @@ const safe=async(path,status=200)=>{
 };
 const home=await safe('/');
 assert(!home.includes('content="noindex"'));
-const sample=await safe('/statii/parva-sreshta-s-psiholog/');
+assert.equal((await req('/statii/parva-sreshta-s-psiholog/')).status,302);
+const sample=articlePage(row(),[],site);
+const ordered=['trevozhnostta','dostatachen-sam','lyubov-ili-zavisimost','lichni-granitsi','kogato-umat-ne-namira-pokoy','svobodata-da-badesh-sebe-si','sled-bolkata'];
+const index=await safe('/statii/');
+assert.deepEqual(schema(index).find(x=>x['@type']==='CollectionPage').hasPart.map(x=>x.url),ordered.map(x=>site+'/statii/'+x+'/'));
+for(const slug of ordered){
+  const page=await safe('/statii/'+slug+'/');
+  assert(page.includes('href="'+site+'/statii/'+slug+'/"'));
+  assert(schema(page).some(x=>x['@type']==='BlogPosting' && x.image===site+'/assets/journal/'+slug+'.webp'));
+}
 assert(sample.includes('60 минути') && sample.includes('кабинета до НДК'));
 assert(!sample.includes('50 минути') && !sample.includes('Петте кьошета'));
 assert(schema(sample).some(x=>x['@type']==='BlogPosting' && x.author['@id']===site+'/#adelina'));
@@ -62,14 +71,14 @@ await safe('/en/not-a-real-page/',404);
 assert.equal((await req('/statii/parva-sreshta-s-psiholog')).status,301);
 const count=x=>[...x.matchAll(/<loc>/g)].length;
 const sitemap=await safe('/sitemap.xml');
-assert.equal(count(sitemap),42);
-db.prepare("UPDATE articles SET draft = 1 WHERE slug='priznatsi-na-pregaryane'").run();
+assert.equal(count(sitemap),46);
+db.prepare("UPDATE articles SET draft = 1 WHERE slug='trevozhnostta'").run();
 const newIndex=await safe('/statii/');
 const collection=schema(newIndex).find(x=>x['@type']==='CollectionPage');
-assert.equal(collection.hasPart.length,2);
-assert(!newIndex.includes('/statii/priznatsi-na-pregaryane/'),'draft post escaped into index');
-assert(! (await safe('/sitemap.xml')).includes('/statii/priznatsi-na-pregaryane/'));
-await safe('/statii/priznatsi-na-pregaryane/',404);
+assert.equal(collection.hasPart.length,6);
+assert(!newIndex.includes('/statii/trevozhnostta/'),'draft post escaped into index');
+assert(! (await safe('/sitemap.xml')).includes('/statii/trevozhnostta/'));
+await safe('/statii/trevozhnostta/',404);
 const custom=articlePage({...row(),seo_title:'Статия | Аделина Станева',image:'/media/111',image_alt:'Описание на снимката'},[],site);
 assert(custom.includes('<title>Статия | Аделина Станева</title>'));
 assert(custom.includes('og:image:alt" content="Описание на снимката"'));

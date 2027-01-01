@@ -36,3 +36,14 @@ for (const name of fs.readdirSync(OUT, {recursive:true})) {
   ).join('\n');
   if (page.includes('/assets/fonts.css')) fs.writeFileSync(file,page.replace('</title>', '</title>\n'+hints));
 }
+
+// A branch preview must not compete with the public domain.
+const branch = process.env.WORKERS_CI_BRANCH || process.env.CF_PAGES_BRANCH;
+if (process.env.SITE_PREVIEW === '1' || (branch && branch !== 'main')) {
+  for (const name of fs.readdirSync(OUT, {recursive:true})) {
+    if (!name.endsWith('.html')) continue;
+    const file = path.join(OUT, name);
+    const page = fs.readFileSync(file, 'utf8');
+    if (!page.includes('name="robots"')) fs.writeFileSync(file, page.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>'));
+  }
+}

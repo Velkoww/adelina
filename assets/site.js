@@ -841,25 +841,31 @@
   const cards = [...document.querySelectorAll('.alist .ar')];
   if (location.pathname==='/statii/' && cards.length) {
     const bar=make('div','','utilities search-bar');
-    const search=make('input'), filter=make('select'), count=make('span');
+    const search=make('input'), topics=make('div','','journal-topics'), count=make('span');
     count.setAttribute('role','status');
+    topics.setAttribute('role','group');
+    topics.setAttribute('aria-label','Теми');
     search.type='search';
     search.placeholder='Търсене в статиите';
     search.setAttribute('aria-label',search.placeholder);
-    filter.setAttribute('aria-label','Тема');
     const topic = c => c.querySelector('.tp')?.textContent.trim() || '';
-    filter.add(new Option('Всички теми',''));
-    for (const name of new Set(cards.map(topic).filter(Boolean))) filter.add(new Option(name,name));
+    const names=['', ...new Set(cards.map(topic).filter(Boolean))];
+    const initial=new URLSearchParams(location.search).get('tema');
+    let active=names.includes(initial) ? initial : '';
+    names.forEach(name => topics.append(button(name || 'Всички',()=>{active=name;draw();})));
     function draw(){
+      const term=search.value.trim().toLowerCase();
+      [...topics.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(names[i]===active)));
+      $('.alist').classList.toggle('filtered',Boolean(term||active));
       let n=0;
       for(const c of cards){
-        c.hidden = !!(filter.value && filter.value!==topic(c)) || !c.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+        c.hidden = Boolean(active && active!==topic(c)) || !c.textContent.toLowerCase().includes(term);
         if (!c.hidden) n++;
       }
       count.textContent=n ? 'Показани статии: '+n : 'Няма съвпадения. Пробвайте друга дума или тема.';
     }
-    search.oninput=filter.onchange=draw;
-    bar.append(search,filter,button('Изчисти',()=>{search.value=filter.value='';draw();search.focus();}),count);
+    search.oninput=draw;
+    bar.append(topics,search,button('Изчисти',()=>{search.value=active='';draw();search.focus();}),count);
     $('.alist').before(bar);
     draw();
   }
